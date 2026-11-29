@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2024-08-12 07:09+0000\n"
 "Last-Translator: Hiep Nguyen <tanhiep26@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/klipperscreen/"
@@ -122,6 +122,10 @@ msgstr "Khóa"
 msgid "Menu"
 msgstr "Menu"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Giao diện"
+
 msgid "Icon Theme"
 msgstr "Chủ đề biểu tượng"
 
@@ -130,6 +134,9 @@ msgstr "Thay đổi cách giao diện hiển thị"
 
 msgid "(default)"
 msgstr "(mặc định)"
+
+msgid "Printing"
+msgstr "Đang in"
 
 msgid "Estimated Time Method"
 msgstr "Phương thức tính thời gian dự kiến"
@@ -149,6 +156,10 @@ msgstr "Nhựa in đã dùng"
 msgid "Slicer"
 msgstr "Phần mềm chia lớp"
 
+#, fuzzy
+msgid "Display"
+msgstr "Hiển thị"
+
 msgid "Screen Power Off Time"
 msgstr "Thời Gian Tắt Màn Hình"
 
@@ -157,9 +168,6 @@ msgstr "Thời gian chờ để màn hình tắt hoặc nguồn tắt"
 
 msgid "Never"
 msgstr "Không bao giờ"
-
-msgid "Printing"
-msgstr "Đang in"
 
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "Thời gian chờ để màn hình tắt hoặc nguồn tắt trong quá trình in"
@@ -170,6 +178,10 @@ msgstr "Thời gian định dạng 24 giờ"
 #, fuzzy
 msgid "Disable for 12hs with am / pm"
 msgstr "Tắt trong 12 giờ với am/pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Hành vi"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -205,6 +217,40 @@ msgstr "Xác nhận Dừng Khẩn cấp"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Yêu cầu xác nhận trước khi dừng lại"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Hành động tắt máy"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "Bỏ qua xác nhận và tắt đích đã chọn. Luôn hỏi khi đang in"
+
+#, fuzzy
+msgid "Ask"
+msgstr "Hỏi"
+
+msgid "Host"
+msgstr "Máy chủ chạy Klipper"
+
+msgid "Printer"
+msgstr "Máy in"
+
+msgid "Both"
+msgstr "Cả hai"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Bắt đầu lại hành động"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Bỏ qua xác nhận và khởi động lại mục tiêu đã chọn. Luôn hỏi khi đang in"
 
 msgid "Hide sensors in Temp."
 msgstr "Ẩn các cảm biến trong nhệt."
@@ -262,6 +308,24 @@ msgid "second"
 msgid_plural "seconds"
 msgstr[0] "giây"
 
+#, fuzzy
+msgid "Others"
+msgstr "Khác"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Bật Add-ons"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Chạy mã bên thứ ba từ thư mục addons khi khởi động. Add-ons không được cung "
+"cấp hoặc xem xét bởi các nhà phát triển KlipperScreen. Có hiệu lực sau khi "
+"khởi động lại."
+
 msgid "Invert X"
 msgstr "Đảo ngược trục X"
 
@@ -288,6 +352,44 @@ msgid "minute"
 msgid_plural "minutes"
 msgstr[0] "phút"
 
+msgid "Invalid password"
+msgstr "Mật khẩu không hợp lệ"
+
+#, fuzzy
+msgid "Insufficient privileges"
+msgstr "Không đủ quyền"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s không được quản lý bởi NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Quét hết thời gian"
+
+#, fuzzy
+msgid "Network not found"
+msgstr "Không tìm thấy mạng"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Hết thời gian kết nối"
+
+msgid "Connection failed"
+msgstr "Kết nối thất bại"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Tên mạng không hợp lệ"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Loại bảo mật không hợp lệ"
+
+#, fuzzy
+msgid "Network disconnected"
+msgstr "Mất kết nối mạng"
+
 #, fuzzy
 msgid "Temperature too low to extrude"
 msgstr "Nhiệt độ quá thấp để đùn"
@@ -306,26 +408,15 @@ msgid_plural "days"
 msgstr[0] "ngày"
 
 #, fuzzy
-msgid "Network not found"
-msgstr "Không tìm thấy mạng"
-
-#, fuzzy
 msgid "Unknown security type"
 msgstr "Loại bảo mật không xác định"
-
-#, fuzzy
-msgid "Insufficient privileges"
-msgstr "Không đủ quyền"
-
-msgid "Invalid password"
-msgstr "Mật khẩu không hợp lệ"
 
 msgid "Couldn't add network"
 msgstr "Không thể kết nối với mạng"
 
 #, fuzzy
-msgid "Failed to delete connection"
-msgstr "Xóa kết nối thất bại"
+msgid "Failed to delete"
+msgstr "Xóa thất bại"
 
 msgid "Starting WiFi Association"
 msgstr "Bắt đầu Liên kết WiFi"
@@ -340,13 +431,6 @@ msgstr "Đang lấy địa chỉ IP"
 #, fuzzy
 msgid "Network connected"
 msgstr "Đã kết nối mạng"
-
-#, fuzzy
-msgid "Network disconnected"
-msgstr "Mất kết nối mạng"
-
-msgid "Connection failed"
-msgstr "Kết nối thất bại"
 
 msgid "No mesh has been loaded"
 msgstr "Không có lưới nào được tải"
@@ -406,6 +490,10 @@ msgstr "Hiệu chuẩn"
 msgid "Clear"
 msgstr "Xóa"
 
+#, fuzzy
+msgid "None"
+msgstr "Không"
+
 msgid "Profile Name:"
 msgstr "Tên mô tả:"
 
@@ -414,6 +502,14 @@ msgstr "Lưu"
 
 msgid "Calibrating"
 msgstr "Đang hiệu chuẩn"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Ghi đè profile lưới %(target)s bằng %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Xóa hồ sơ lưới?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC không được hỗ trợ bởi backend đang thử Stream"
@@ -533,8 +629,12 @@ msgid "Nozzle diameter"
 msgstr "Đường kính vòi phun"
 
 #, fuzzy
-msgid "Last Duration"
-msgstr "Thời gian cuối cùng"
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Thời lượng lần trước"
 
 msgid "Rename/Move:"
 msgstr "Đổi tên/Di chuyển:"
@@ -709,6 +809,10 @@ msgstr "Bắt đầu hiệu chỉnh PID cho:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "Có thể mất hơn 5 phút tùy thuộc vào công suất máy sưởi."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Bắt đầu hiệu chuẩn MPC cho:"
+
 msgid "Temp (°C)"
 msgstr "Nhiệt độ (°C)"
 
@@ -754,20 +858,27 @@ msgstr "Truy vấn Endstops"
 msgid "Invalid position"
 msgstr "Vị trí không hợp lệ"
 
-#, fuzzy
-msgid "Failed to initialize"
-msgstr "Khởi tạo thất bại"
-
 msgid "Interface"
 msgstr "Giao diện"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Không tìm thấy thiết bị mạng nào"
+msgid "Add Network"
+msgstr "Thêm mạng"
+
+#, fuzzy
+msgid "Failed to initialize"
+msgstr "Khởi tạo thất bại"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "Bảng này cần NetworkManager và GObject introspection bindings"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Không có thiết bị mạng khả dụng"
+
+msgid "Hostname"
+msgstr "Tên miền máy chủ"
 
 msgid "Connected"
 msgstr "Đã kết nối"
@@ -795,12 +906,25 @@ msgstr "Xóa mạng"
 msgid "User"
 msgstr "Người dùng"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Mạng ẩn"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Tên mạng (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Mở"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Đang kết nối đến %s"
 
-msgid "Hostname"
-msgstr "Tên miền máy chủ"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Không tìm thấy thiết bị mạng nào"
 
 msgid "Notification log empty"
 msgstr "Nhật ký thông báo trống"
@@ -839,6 +963,10 @@ msgstr "Độ dài rút thêm"
 msgid "Unretract Speed"
 msgstr "Tốc độ rút"
 
+#, fuzzy
+msgid "System language"
+msgstr "Ngôn ngữ hệ thống"
+
 msgid "Printer Connections"
 msgstr "Kết nối máy in"
 
@@ -856,15 +984,6 @@ msgstr "Bạn có chắc chắn muốn tắt hệ thống không?"
 
 msgid "Accept"
 msgstr "Chấp nhận"
-
-msgid "Host"
-msgstr "Máy chủ chạy Klipper"
-
-msgid "Printer"
-msgstr "Máy in"
-
-msgid "Both"
-msgstr "Cả hai"
 
 msgid "Initializing printer..."
 msgstr "Đang khởi tạo máy in..."
@@ -1167,6 +1286,24 @@ msgstr "Klipper đang cố gắng khởi động"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper đã tắt"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on đã tải"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on không tải được"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Đang bật nguồn:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Tắt nguồn:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

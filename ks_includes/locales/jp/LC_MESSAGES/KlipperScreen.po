@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2025-06-20 09:12+0000\n"
 "Last-Translator: kr <Tlake_ichi_ni_san_shi@yahoo.co.jp>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/klipperscreen/"
@@ -123,6 +123,10 @@ msgstr "ロック"
 msgid "Menu"
 msgstr "メニュー"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "外観"
+
 msgid "Icon Theme"
 msgstr "アイコンテーマ"
 
@@ -131,6 +135,9 @@ msgstr "インターフェイスの外観を変更します"
 
 msgid "(default)"
 msgstr "(デフォルト)"
+
+msgid "Printing"
+msgstr "印刷中"
 
 msgid "Estimated Time Method"
 msgstr "予定時刻"
@@ -151,6 +158,10 @@ msgid "Slicer"
 msgstr "スライサー"
 
 #, fuzzy
+msgid "Display"
+msgstr "表示"
+
+#, fuzzy
 msgid "Screen Power Off Time"
 msgstr "画面消灯時間"
 
@@ -160,9 +171,6 @@ msgstr "画面の消灯または電源オフのタイムアウト"
 msgid "Never"
 msgstr "未"
 
-msgid "Printing"
-msgstr "印刷中"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "印刷中における画面の消灯または電源オフによるタイムアウト"
 
@@ -171,6 +179,10 @@ msgstr "24時間表記"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "午前/午後の12時間表記を無効化"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "動作"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -206,6 +218,41 @@ msgstr "緊急停止時に確認する"
 
 msgid "Asks for confirmation before stopping"
 msgstr "停止する前に確認を求めます"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "シャットダウン動作"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"確認を省略して選択したターゲットをシャットダウンします。印刷中は常に確認しま"
+"す"
+
+#, fuzzy
+msgid "Ask"
+msgstr "質問"
+
+msgid "Host"
+msgstr "ホスト"
+
+msgid "Printer"
+msgstr "プリンター"
+
+msgid "Both"
+msgstr "両方"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "再実行"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr "確認を省略して選択した対象を再起動。印刷中は常に確認"
 
 msgid "Hide sensors in Temp."
 msgstr "温度を非表示にする"
@@ -267,6 +314,24 @@ msgid "second"
 msgid_plural "seconds"
 msgstr[0] "秒"
 
+#, fuzzy
+msgid "Others"
+msgstr "その他"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "アドオンを有効化"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"起動時にaddonsフォルダのサードパーティーコードを実行します。アドオンは"
+"KlipperScreen開発者が提供・確認するものではありません。再起動後に有効になりま"
+"す。"
+
 msgid "Invert X"
 msgstr "X軸を反対にする"
 
@@ -295,6 +360,41 @@ msgid "minute"
 msgid_plural "minutes"
 msgstr[0] "分"
 
+msgid "Invalid password"
+msgstr "パスワードが無効です"
+
+msgid "Insufficient privileges"
+msgstr "十分な権限がありません"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s は NetworkManager 未管理"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "スキャンがタイムアウトしました"
+
+msgid "Network not found"
+msgstr "ネットワークが見つかりません"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "接続タイムアウト"
+
+msgid "Connection failed"
+msgstr "接続に失敗しました"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "無効なネットワーク名"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "無効なセキュリティタイプ"
+
+msgid "Network disconnected"
+msgstr "ネットワークを切断しました"
+
 msgid "Temperature too low to extrude"
 msgstr "温度が低すぎるため押し出すことができません"
 
@@ -312,23 +412,15 @@ msgid "day"
 msgid_plural "days"
 msgstr[0] "日"
 
-msgid "Network not found"
-msgstr "ネットワークが見つかりません"
-
 msgid "Unknown security type"
 msgstr "不明なセキュリティタイプ"
-
-msgid "Insufficient privileges"
-msgstr "十分な権限がありません"
-
-msgid "Invalid password"
-msgstr "パスワードが無効です"
 
 msgid "Couldn't add network"
 msgstr "ネットワークを追加できませんでした"
 
-msgid "Failed to delete connection"
-msgstr "接続を削除できませんでした"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "削除失敗"
 
 msgid "Starting WiFi Association"
 msgstr "Wifi接続開始中"
@@ -341,12 +433,6 @@ msgstr "IPアドレスの取得中"
 
 msgid "Network connected"
 msgstr "ネットワークに接続しました"
-
-msgid "Network disconnected"
-msgstr "ネットワークを切断しました"
-
-msgid "Connection failed"
-msgstr "接続に失敗しました"
 
 msgid "No mesh has been loaded"
 msgstr "メッシュが読み込まれていません"
@@ -410,6 +496,10 @@ msgstr "校正"
 msgid "Clear"
 msgstr "クリア"
 
+#, fuzzy
+msgid "None"
+msgstr "なし"
+
 msgid "Profile Name:"
 msgstr "プロファイル:"
 
@@ -418,6 +508,14 @@ msgstr "保存"
 
 msgid "Calibrating"
 msgstr "校正中"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "%(target)s メッシュプロファイルを %(source)s で上書きしますか？"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "メッシュプロファイルを削除しますか？"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTCはストリームを試行するバックエンドではサポートされていません"
@@ -534,8 +632,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "ノズルの直径"
 
-msgid "Last Duration"
-msgstr "最後の持続時間"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"前回所要時間"
 
 #, fuzzy
 msgid "Rename/Move:"
@@ -713,6 +816,10 @@ msgstr "以下の PID キャリブレーションを開始:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "ヒーターの電力によっては5分以上かかる場合もあります。"
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "MPCキャリブレーションを開始:"
+
 msgid "Temp (°C)"
 msgstr "温度 (°C)"
 
@@ -757,19 +864,28 @@ msgstr "エンドストップの確認"
 msgid "Invalid position"
 msgstr "無効な位置"
 
-msgid "Failed to initialize"
-msgstr "初期化に失敗しました"
-
 msgid "Interface"
 msgstr "インターフェース"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "ネットワークデバイスが見つかりませんでした"
+msgid "Add Network"
+msgstr "ネットワーク追加"
+
+msgid "Failed to initialize"
+msgstr "初期化に失敗しました"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr ""
+"このパネルには NetworkManager とその GObject introspection bindings が必要で"
+"す"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "利用可能なネットワークデバイスはありません"
+
+msgid "Hostname"
+msgstr "ホスト名"
 
 msgid "Connected"
 msgstr "接続済み"
@@ -793,12 +909,25 @@ msgstr "ネットワークの削除"
 msgid "User"
 msgstr "ユーザ"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "非公開ネットワーク"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "ネットワーク名 (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "開く"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "%s へ接続中・・・"
 
-msgid "Hostname"
-msgstr "ホスト名"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "ネットワークデバイスが見つかりませんでした"
 
 msgid "Notification log empty"
 msgstr "通知ログがありません"
@@ -837,6 +966,10 @@ msgstr "アンレトラクト追加長さ"
 msgid "Unretract Speed"
 msgstr "非リトラクト速度"
 
+#, fuzzy
+msgid "System language"
+msgstr "システム言語"
+
 msgid "Printer Connections"
 msgstr "プリンター接続状態"
 
@@ -854,15 +987,6 @@ msgstr "システムをシャットダウンしますか？"
 
 msgid "Accept"
 msgstr "承諾する"
-
-msgid "Host"
-msgstr "ホスト"
-
-msgid "Printer"
-msgstr "プリンター"
-
-msgid "Both"
-msgstr "両方"
 
 msgid "Initializing printer..."
 msgstr "プリンタの初期化中..."
@@ -1168,6 +1292,24 @@ msgstr "Klipperは起動中です"
 
 msgid "Klipper has shutdown"
 msgstr "Klipperはシャットダウンしました"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "アドオン読み込み済み"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "アドオンの読み込みに失敗"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "電源投入中:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "電源オフ中:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

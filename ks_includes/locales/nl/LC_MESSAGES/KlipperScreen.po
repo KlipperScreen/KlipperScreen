@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-06-09 10:54+0000\n"
 "Last-Translator: Boris <borisdb@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/klipperscreen/"
@@ -124,6 +124,10 @@ msgstr "Vergrendelen"
 msgid "Menu"
 msgstr "Menu"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Uiterlijk"
+
 msgid "Icon Theme"
 msgstr "Icoon Thema"
 
@@ -132,6 +136,9 @@ msgstr "Wijzigt het uiterlijk van de interface"
 
 msgid "(default)"
 msgstr "(standaard)"
+
+msgid "Printing"
+msgstr "Bezig met printen"
 
 msgid "Estimated Time Method"
 msgstr "Schatting Tijd Methode"
@@ -151,6 +158,10 @@ msgstr "Filament Gebruikt"
 msgid "Slicer"
 msgstr "Slicer"
 
+#, fuzzy
+msgid "Display"
+msgstr "Scherm"
+
 msgid "Screen Power Off Time"
 msgstr "Scherm Uitschakelen Tijd"
 
@@ -160,9 +171,6 @@ msgstr "Timeout voor schermbeveiliging of uitschakelen"
 msgid "Never"
 msgstr "Nooit"
 
-msgid "Printing"
-msgstr "Bezig met printen"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "Timeout voor schermbeveiliging of uitschakelen tijdens printen"
 
@@ -171,6 +179,10 @@ msgstr "24 Uurs Tijd"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "Uitschakelen gedurende 12 uur met am / pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Gedrag"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -206,6 +218,43 @@ msgstr "Bevestig Nood Stop"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Vraagt om bevestiging voor stop"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Afsluitactie"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Slaat bevestiging over en schakelt het geselecteerde doel uit. Vraagt altijd "
+"tijdens het printen"
+
+#, fuzzy
+msgid "Ask"
+msgstr "Vraag"
+
+msgid "Host"
+msgstr "Host"
+
+msgid "Printer"
+msgstr "Printer"
+
+msgid "Both"
+msgstr "Beide"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Actie herstarten"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Sla bevestiging over en herstart geselecteerde target. Vraagt altijd tijdens "
+"printen"
 
 msgid "Hide sensors in Temp."
 msgstr "Verberg sensoren in Temp."
@@ -264,6 +313,24 @@ msgid_plural "seconds"
 msgstr[0] "seconde"
 msgstr[1] "seconden"
 
+#, fuzzy
+msgid "Others"
+msgstr "Anderen"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Add-ons inschakelen"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Voert code van derden uit uit de add-onsmap bij opstarten. Add-ons worden "
+"niet geleverd of beoordeeld door de KlipperScreen-ontwikkelaars. Werkt pas "
+"na een herstart."
+
 msgid "Invert X"
 msgstr "Invert X"
 
@@ -292,6 +359,41 @@ msgid_plural "minutes"
 msgstr[0] "minuut"
 msgstr[1] "minuten"
 
+msgid "Invalid password"
+msgstr "Ongeldig wachtwoord"
+
+msgid "Insufficient privileges"
+msgstr "Onvoldoende rechten"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s wordt niet beheerd door NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Scan time-out"
+
+msgid "Network not found"
+msgstr "Netwerk niet gevonden"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Verbinding time-out"
+
+msgid "Connection failed"
+msgstr "Verbindingsfout"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Ongeldige netwerknaam"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Ongeldig beveiligingstype"
+
+msgid "Network disconnected"
+msgstr "Network verbroken"
+
 msgid "Temperature too low to extrude"
 msgstr "Temperatuur te laag voor extrude"
 
@@ -309,23 +411,15 @@ msgid_plural "days"
 msgstr[0] "dag"
 msgstr[1] "dagen"
 
-msgid "Network not found"
-msgstr "Netwerk niet gevonden"
-
 msgid "Unknown security type"
 msgstr "Onbekend beveiliging type"
-
-msgid "Insufficient privileges"
-msgstr "Onvoldoende rechten"
-
-msgid "Invalid password"
-msgstr "Ongeldig wachtwoord"
 
 msgid "Couldn't add network"
 msgstr "Kan netwerk niet toevoegen"
 
-msgid "Failed to delete connection"
-msgstr "Kan connectie niet verwijderen"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Verwijderen mislukt"
 
 msgid "Starting WiFi Association"
 msgstr "WiFi Association starten"
@@ -338,12 +432,6 @@ msgstr "Zoeken IP adres"
 
 msgid "Network connected"
 msgstr "Netwerk verbonden"
-
-msgid "Network disconnected"
-msgstr "Network verbroken"
-
-msgid "Connection failed"
-msgstr "Verbindingsfout"
 
 msgid "No mesh has been loaded"
 msgstr "Geen mesh geladen"
@@ -400,6 +488,10 @@ msgstr "Kalibreer"
 msgid "Clear"
 msgstr "Leegmaken"
 
+#, fuzzy
+msgid "None"
+msgstr "Geen"
+
 msgid "Profile Name:"
 msgstr "Profiel Naam:"
 
@@ -408,6 +500,14 @@ msgstr "Opslaan"
 
 msgid "Calibrating"
 msgstr "Kalibreren"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Overschrijf mesh profile %(target)s met %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Meshprofiel verwijderen?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC is niet ondersteund door de backend"
@@ -520,8 +620,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Diameter mondstuk"
 
-msgid "Last Duration"
-msgstr "Laatste duur"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Laatste duur"
 
 msgid "Rename/Move:"
 msgstr "Hernoem/beweeg:"
@@ -694,6 +799,10 @@ msgstr "Initieer een PID-kalibratie voor:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "Het kan meer dan 5 minuten duren op basis van de heater power."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "MPC-kalibratie starten voor:"
+
 msgid "Temp (°C)"
 msgstr "Temp (°C)"
 
@@ -736,19 +845,26 @@ msgstr "Eindstops opvragen"
 msgid "Invalid position"
 msgstr "Ongeldige positie"
 
-msgid "Failed to initialize"
-msgstr "Kan niet initialiseren"
-
 msgid "Interface"
 msgstr "Interface"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Geen netwerkapparaten gevonden"
+msgid "Add Network"
+msgstr "Netwerk toevoegen"
+
+msgid "Failed to initialize"
+msgstr "Kan niet initialiseren"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "Dit paneel heeft NetworkManager en GObject-introspectiebindings nodig"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Geen netwerkapparaten beschikbaar"
+
+msgid "Hostname"
+msgstr "Hostnaam"
 
 msgid "Connected"
 msgstr "Verbonden"
@@ -772,12 +888,25 @@ msgstr "Verwijder netwerk"
 msgid "User"
 msgstr "Gebruiker"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Verborgen netwerk"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Netwerknaam (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Open"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Verbinden met %s"
 
-msgid "Hostname"
-msgstr "Hostnaam"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Geen netwerkapparaten gevonden"
 
 msgid "Notification log empty"
 msgstr "Notificatie log is leeg"
@@ -812,6 +941,10 @@ msgstr "Unretract Extra Lengte"
 msgid "Unretract Speed"
 msgstr "Unretract Snelheid"
 
+#, fuzzy
+msgid "System language"
+msgstr "Systeemtaal"
+
 msgid "Printer Connections"
 msgstr "Printer Verbindingen"
 
@@ -829,15 +962,6 @@ msgstr "Weet je zeker dat je het systeem wilt afsluiten?"
 
 msgid "Accept"
 msgstr "Accepteer"
-
-msgid "Host"
-msgstr "Host"
-
-msgid "Printer"
-msgstr "Printer"
-
-msgid "Both"
-msgstr "Beide"
 
 msgid "Initializing printer..."
 msgstr "Initialiseren printer…"
@@ -1138,6 +1262,26 @@ msgstr "Klipper probeert te starten"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper is afgesloten"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on geladen"
+msgstr[1] "Add-ons geladen"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on kon niet laden"
+msgstr[1] "Add-ons konden niet laden"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Inschakelen:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Uitschakelen:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

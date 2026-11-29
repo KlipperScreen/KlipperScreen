@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2024-04-13 16:48+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/klipperscreen/"
@@ -126,6 +126,10 @@ msgstr "Lås"
 msgid "Menu"
 msgstr "Meny"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Utseende"
+
 msgid "Icon Theme"
 msgstr "Ikon tema"
 
@@ -135,6 +139,9 @@ msgstr "Ändrar hur gränssnittet ser ut"
 
 msgid "(default)"
 msgstr "(standard)"
+
+msgid "Printing"
+msgstr "Skriver ut"
 
 msgid "Estimated Time Method"
 msgstr "Beräknad tidsmetod"
@@ -155,6 +162,10 @@ msgstr "Filament används"
 msgid "Slicer"
 msgstr "Slicer"
 
+#, fuzzy
+msgid "Display"
+msgstr "Display"
+
 msgid "Screen Power Off Time"
 msgstr "Avstängningstid för skärmen"
 
@@ -164,9 +175,6 @@ msgstr "Tidsgräns för skärmavstängning eller avstängning"
 
 msgid "Never"
 msgstr "Aldrig"
-
-msgid "Printing"
-msgstr "Skriver ut"
 
 #, fuzzy
 msgid "Timeout for screen black-out or power-off during printing"
@@ -178,6 +186,10 @@ msgstr "24 timmars tid"
 #, fuzzy
 msgid "Disable for 12hs with am / pm"
 msgstr "Inaktivera i 12 timmar med am/pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Beteende"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -215,6 +227,44 @@ msgstr "Bekräfta nödstopp"
 #, fuzzy
 msgid "Asks for confirmation before stopping"
 msgstr "Be om bekräftelse innan stopp"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Avstängningsåtgärd"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Hoppar över bekräftelsen och stänger av markerade mål. Frågar alltid under "
+"utskrift"
+
+#, fuzzy
+msgid "Ask"
+msgstr "Fråga"
+
+msgid "Host"
+msgstr "Värd"
+
+msgid "Printer"
+msgstr "Skrivare"
+
+#, fuzzy
+msgid "Both"
+msgstr "Båda"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Starta om åtgärd"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Hoppar över bekräftelsen och startar om det valda målet. Frågar alltid under "
+"utskrift"
 
 msgid "Hide sensors in Temp."
 msgstr "Dölj sensorer i Temp."
@@ -280,6 +330,24 @@ msgid_plural "seconds"
 msgstr[0] "sekund"
 msgstr[1] "sekunder"
 
+#, fuzzy
+msgid "Others"
+msgstr "Övriga"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Aktivera tillägg"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Kör tredjeparts kod från mappen addons vid start. Tillägg tillhandahålls "
+"inte eller granskas inte av KlipperScreen-utvecklarna. Träder i kraft efter "
+"omstart."
+
 msgid "Invert X"
 msgstr "Invertera X"
 
@@ -308,6 +376,45 @@ msgid_plural "minutes"
 msgstr[0] "minut"
 msgstr[1] "minuter"
 
+msgid "Invalid password"
+msgstr "Felaktigt lösenord"
+
+#, fuzzy
+msgid "Insufficient privileges"
+msgstr "Otillräckliga behörigheter"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s hanteras inte av NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Skanningen tog för lång tid"
+
+#, fuzzy
+msgid "Network not found"
+msgstr "Nätverk ej hittat"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Anslutning timeout"
+
+#, fuzzy
+msgid "Connection failed"
+msgstr "Anslutning misslyckades"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Ogiltigt nätverksnamn"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Ogiltig säkerhetstyp"
+
+#, fuzzy
+msgid "Network disconnected"
+msgstr "Nätverk frånkopplat"
+
 #, fuzzy
 msgid "Temperature too low to extrude"
 msgstr "Temperaturen för låg för att extrudera"
@@ -328,27 +435,16 @@ msgstr[0] "dag"
 msgstr[1] "dagar"
 
 #, fuzzy
-msgid "Network not found"
-msgstr "Nätverk ej hittat"
-
-#, fuzzy
 msgid "Unknown security type"
 msgstr "Okänd säkerhetstyp"
-
-#, fuzzy
-msgid "Insufficient privileges"
-msgstr "Otillräckliga behörigheter"
-
-msgid "Invalid password"
-msgstr "Felaktigt lösenord"
 
 #, fuzzy
 msgid "Couldn't add network"
 msgstr "Kunde inte lägga till nätverk"
 
 #, fuzzy
-msgid "Failed to delete connection"
-msgstr "Misslyckades att ta bort anslutning"
+msgid "Failed to delete"
+msgstr "Kunde inte ta bort"
 
 msgid "Starting WiFi Association"
 msgstr "Startar WiFi Association"
@@ -364,14 +460,6 @@ msgstr "Hämtar IP-adress"
 #, fuzzy
 msgid "Network connected"
 msgstr "Nätverk anslutet"
-
-#, fuzzy
-msgid "Network disconnected"
-msgstr "Nätverk frånkopplat"
-
-#, fuzzy
-msgid "Connection failed"
-msgstr "Anslutning misslyckades"
 
 msgid "No mesh has been loaded"
 msgstr "Ingen mesh har laddats"
@@ -435,6 +523,10 @@ msgstr "Kalibrera"
 msgid "Clear"
 msgstr "Rensa"
 
+#, fuzzy
+msgid "None"
+msgstr "Ingen"
+
 msgid "Profile Name:"
 msgstr "Profilens namn:"
 
@@ -443,6 +535,14 @@ msgstr "Spara"
 
 msgid "Calibrating"
 msgstr "Kalibrerar"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Överskriv %(target)s meshprofil med %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Ta bort meshprofil?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC stöds inte av backend provar Stream"
@@ -563,8 +663,12 @@ msgid "Nozzle diameter"
 msgstr "Mondiameter"
 
 #, fuzzy
-msgid "Last Duration"
-msgstr "Senaste varaktighet"
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Senaste tid"
 
 msgid "Rename/Move:"
 msgstr "Byt namn/flytta:"
@@ -740,6 +844,10 @@ msgstr "Initiera en PID-kalibrering för:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "Det kan ta mer än 5 minuter beroende på värmarens effekt."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Starta en MPC-kalibrering för:"
+
 msgid "Temp (°C)"
 msgstr "Temperatur (°C)"
 
@@ -786,20 +894,27 @@ msgstr "Fråga ändlägesbrytare"
 msgid "Invalid position"
 msgstr "Ogiltig position"
 
-#, fuzzy
-msgid "Failed to initialize"
-msgstr "Misslyckades att initiera"
-
 msgid "Interface"
 msgstr "Gränssnitt"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Inga nätverksenheter hittades"
+msgid "Add Network"
+msgstr "Lägg till nätverk"
+
+#, fuzzy
+msgid "Failed to initialize"
+msgstr "Misslyckades att initiera"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "Detta panel kräver NetworkManager och GObject introspection bindings"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Inga nätverksenheter tillgängliga"
+
+msgid "Hostname"
+msgstr "Värdnamn"
 
 msgid "Connected"
 msgstr "Ansluten"
@@ -827,12 +942,25 @@ msgstr "Ta bort nätverk"
 msgid "User"
 msgstr "Användare"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Dolt nätverk"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Nätverksnamn (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Öppna"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Ansluter till %s"
 
-msgid "Hostname"
-msgstr "Värdnamn"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Inga nätverksenheter hittades"
 
 msgid "Notification log empty"
 msgstr "Aviseringsloggen tom"
@@ -872,6 +1000,10 @@ msgstr "Dra tillbaka, extra längd"
 msgid "Unretract Speed"
 msgstr "Dra tillbaka Hastighet"
 
+#, fuzzy
+msgid "System language"
+msgstr "Systemspråk"
+
 msgid "Printer Connections"
 msgstr "Skrivaranslutningar"
 
@@ -890,16 +1022,6 @@ msgstr "Är du säker på att du vill stänga av systemet?"
 
 msgid "Accept"
 msgstr "Godkänn"
-
-msgid "Host"
-msgstr "Värd"
-
-msgid "Printer"
-msgstr "Skrivare"
-
-#, fuzzy
-msgid "Both"
-msgstr "Båda"
 
 msgid "Initializing printer..."
 msgstr "Initierar skrivaren..."
@@ -1209,6 +1331,26 @@ msgstr "Klipper försöker starta"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper har stängts av"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on laddat"
+msgstr[1] "Add-ons inlästa"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on kunde inte laddas"
+msgstr[1] "Tillägg kunde inte laddas"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Strömsätter:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Stänger av:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2024-11-27 21:00+0000\n"
 "Last-Translator: Sun Zheng <123456789sunzheng@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -124,6 +124,10 @@ msgstr "锁定"
 msgid "Menu"
 msgstr "菜单"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "外观"
+
 msgid "Icon Theme"
 msgstr "外观"
 
@@ -132,6 +136,9 @@ msgstr "调整用户界面外观"
 
 msgid "(default)"
 msgstr "（默认）"
+
+msgid "Printing"
+msgstr "打印中"
 
 msgid "Estimated Time Method"
 msgstr "估算剩余时间方式"
@@ -151,6 +158,10 @@ msgstr "已用耗材"
 msgid "Slicer"
 msgstr "切片软件"
 
+#, fuzzy
+msgid "Display"
+msgstr "显示"
+
 msgid "Screen Power Off Time"
 msgstr "自动息屏"
 
@@ -160,9 +171,6 @@ msgstr "自动息屏的时间"
 msgid "Never"
 msgstr "从不"
 
-msgid "Printing"
-msgstr "打印中"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "打印中自动息屏的时间"
 
@@ -171,6 +179,10 @@ msgstr "使用24小时制"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "禁用以使用12小时制 (AM/PM)"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "行为"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -206,6 +218,39 @@ msgstr "紧急停止需要二次确认"
 
 msgid "Asks for confirmation before stopping"
 msgstr "停止前要求确认"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "关机动作"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "跳过确认并关闭所选目标。打印时始终询问"
+
+#, fuzzy
+msgid "Ask"
+msgstr "询问"
+
+msgid "Host"
+msgstr "主机"
+
+msgid "Printer"
+msgstr "打印机"
+
+msgid "Both"
+msgstr "两个都"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "重启操作"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr "跳过确认并重启所选目标。打印时始终询问"
 
 msgid "Hide sensors in Temp."
 msgstr "在温度显示中隐藏传感器的温度"
@@ -261,6 +306,23 @@ msgid "second"
 msgid_plural "seconds"
 msgstr[0] "秒"
 
+#, fuzzy
+msgid "Others"
+msgstr "其他"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "启用插件"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"启动时运行 addons 文件夹中的第三方代码；Add-ons 不由 KlipperScreen 开发者提供"
+"或审核，重启后生效。"
+
 msgid "Invert X"
 msgstr "反转X轴"
 
@@ -287,6 +349,41 @@ msgid "minute"
 msgid_plural "minutes"
 msgstr[0] "分钟"
 
+msgid "Invalid password"
+msgstr "密码无效"
+
+msgid "Insufficient privileges"
+msgstr "权限不足"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s 未由 NetworkManager 管理"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "扫描超时"
+
+msgid "Network not found"
+msgstr "未找到网络"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "连接超时"
+
+msgid "Connection failed"
+msgstr "连接失败"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "网络名称无效"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "安全类型无效"
+
+msgid "Network disconnected"
+msgstr "网络已断开"
+
 msgid "Temperature too low to extrude"
 msgstr "温度过低无法挤出"
 
@@ -303,23 +400,15 @@ msgid "day"
 msgid_plural "days"
 msgstr[0] "天"
 
-msgid "Network not found"
-msgstr "未找到网络"
-
 msgid "Unknown security type"
 msgstr "未知的安全类型"
-
-msgid "Insufficient privileges"
-msgstr "权限不足"
-
-msgid "Invalid password"
-msgstr "密码无效"
 
 msgid "Couldn't add network"
 msgstr "无法添加网络"
 
-msgid "Failed to delete connection"
-msgstr "删除连接失败"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "删除失败"
 
 msgid "Starting WiFi Association"
 msgstr "开始WiFi连接"
@@ -332,12 +421,6 @@ msgstr "获取IP地址中"
 
 msgid "Network connected"
 msgstr "网络已连接"
-
-msgid "Network disconnected"
-msgstr "网络已断开"
-
-msgid "Connection failed"
-msgstr "连接失败"
 
 msgid "No mesh has been loaded"
 msgstr "未加载网床"
@@ -394,6 +477,10 @@ msgstr "校准"
 msgid "Clear"
 msgstr "清除"
 
+#, fuzzy
+msgid "None"
+msgstr "无"
+
 msgid "Profile Name:"
 msgstr "配置文件名称："
 
@@ -402,6 +489,14 @@ msgstr "保存"
 
 msgid "Calibrating"
 msgstr "正在校准"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "用 %(source)s 覆盖 %(target)s 网格配置？"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "删除网格配置？"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "不支持传送WebRTC至后台"
@@ -514,8 +609,13 @@ msgstr "克"
 msgid "Nozzle diameter"
 msgstr "喷嘴直径"
 
-msgid "Last Duration"
-msgstr "上次用时"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"上次耗时"
 
 msgid "Rename/Move:"
 msgstr "重命名/移动："
@@ -688,6 +788,10 @@ msgstr "启动PID校准："
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "这可能需要5分钟以上的时间，这取决于加热器的功率。"
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "为以下项目启动 MPC 校准："
+
 msgid "Temp (°C)"
 msgstr "温度 （°C）"
 
@@ -730,19 +834,26 @@ msgstr "查询限位开关"
 msgid "Invalid position"
 msgstr "位置无效"
 
-msgid "Failed to initialize"
-msgstr "初始化失败"
-
 msgid "Interface"
 msgstr "接口"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "未发现网络设备"
+msgid "Add Network"
+msgstr "添加网络"
+
+msgid "Failed to initialize"
+msgstr "初始化失败"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "此面板需要 NetworkManager 及其 GObject introspection bindings"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "无可用网络设备"
+
+msgid "Hostname"
+msgstr "主机名"
 
 msgid "Connected"
 msgstr "已连接"
@@ -766,12 +877,25 @@ msgstr "删除网络"
 msgid "User"
 msgstr "用户"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "隐藏网络"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "网络名称 (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "打开"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "连接到 %s"
 
-msgid "Hostname"
-msgstr "主机名"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "未发现网络设备"
 
 msgid "Notification log empty"
 msgstr "通知日志为空"
@@ -806,6 +930,10 @@ msgstr "回料长度"
 msgid "Unretract Speed"
 msgstr "回料速度"
 
+#, fuzzy
+msgid "System language"
+msgstr "系统语言"
+
 msgid "Printer Connections"
 msgstr "已连接的打印机"
 
@@ -823,15 +951,6 @@ msgstr "您确定要关闭系统吗？"
 
 msgid "Accept"
 msgstr "确定"
-
-msgid "Host"
-msgstr "主机"
-
-msgid "Printer"
-msgstr "打印机"
-
-msgid "Both"
-msgstr "两个都"
 
 msgid "Initializing printer..."
 msgstr "正在初始化打印机..."
@@ -1130,6 +1249,24 @@ msgstr "Klipper正在启动"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper已关闭"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on 已加载"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "插件加载失败"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "开机中:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "正在关机:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

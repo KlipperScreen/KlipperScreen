@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-06-24 07:01+0000\n"
 "Last-Translator: Niolay Danov <nikdan@abv.bg>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/klipperscreen/"
@@ -124,6 +124,10 @@ msgstr "Заключване"
 msgid "Menu"
 msgstr "Меню"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Външен вид"
+
 msgid "Icon Theme"
 msgstr "Тема"
 
@@ -132,6 +136,9 @@ msgstr "Променя интерфейсът"
 
 msgid "(default)"
 msgstr "(по подразбиране)"
+
+msgid "Printing"
+msgstr "Печатане"
 
 msgid "Estimated Time Method"
 msgstr "Расчетно време"
@@ -151,6 +158,10 @@ msgstr "Използване на филамента"
 msgid "Slicer"
 msgstr "Слайсер"
 
+#, fuzzy
+msgid "Display"
+msgstr "Дисплей"
+
 msgid "Screen Power Off Time"
 msgstr "Време за изключване на екрана"
 
@@ -159,9 +170,6 @@ msgstr "Време за изчакване за затъмняване на ек
 
 msgid "Never"
 msgstr "Никога"
-
-msgid "Printing"
-msgstr "Печатане"
 
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr ""
@@ -173,6 +181,10 @@ msgstr "24 часово време"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "Деактивирайте за 12 часа с am / pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Поведение"
 
 msgid "Action bar Shortcut"
 msgstr "Бърз достъп на лентата с действия"
@@ -206,6 +218,43 @@ msgstr "Потвърдете аварийно спиране"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Иска потвърждение преди спиране"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Действие при изключване"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Пропуска потвърждението и изключва избраната цел. Винаги пита по време на "
+"печат."
+
+#, fuzzy
+msgid "Ask"
+msgstr "Попитай"
+
+msgid "Host"
+msgstr "Хост"
+
+msgid "Printer"
+msgstr "Принтер"
+
+msgid "Both"
+msgstr "И двете"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Рестартиране на действие"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Прескача потвърждението и рестартира избраната цел. Винаги пита по време на "
+"печат"
 
 msgid "Hide sensors in Temp."
 msgstr "Скрий датчиците в Temp."
@@ -261,6 +310,24 @@ msgid_plural "seconds"
 msgstr[0] "секунда"
 msgstr[1] "секунди"
 
+#, fuzzy
+msgid "Others"
+msgstr "Други"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Включи добавки"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Стартира код на трети страни от папката addons при стартиране. Add-ons не са "
+"предоставени или прегледани от разработчиците на KlipperScreen. Влиза в сила "
+"след рестартиране."
+
 msgid "Invert X"
 msgstr "Инверсиране X"
 
@@ -289,6 +356,41 @@ msgid_plural "minutes"
 msgstr[0] "минута"
 msgstr[1] "минути"
 
+msgid "Invalid password"
+msgstr "Грешна парола"
+
+msgid "Insufficient privileges"
+msgstr "Недостатъчни привилегии"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s не се управлява от NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Сканирането изтече"
+
+msgid "Network not found"
+msgstr "Мрежата не е намерена"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Времето за свързване изтече"
+
+msgid "Connection failed"
+msgstr "Връзката е неуспешна"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Невалидно мрежово име"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Невалиден тип сигурност"
+
+msgid "Network disconnected"
+msgstr "Няма връзка с мрежата"
+
 msgid "Temperature too low to extrude"
 msgstr "Температурата е твърде ниска за екструдиране"
 
@@ -306,23 +408,15 @@ msgid_plural "days"
 msgstr[0] "ден"
 msgstr[1] "дни"
 
-msgid "Network not found"
-msgstr "Мрежата не е намерена"
-
 msgid "Unknown security type"
 msgstr "Неизвестен тип защита"
-
-msgid "Insufficient privileges"
-msgstr "Недостатъчни привилегии"
-
-msgid "Invalid password"
-msgstr "Грешна парола"
 
 msgid "Couldn't add network"
 msgstr "Неуспешно добавяне на мрежа"
 
-msgid "Failed to delete connection"
-msgstr "Неуспешно изтриване на връзката"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Неуспешно изтриване"
 
 msgid "Starting WiFi Association"
 msgstr "Сдвояване"
@@ -335,12 +429,6 @@ msgstr "Получаване на IP адрес"
 
 msgid "Network connected"
 msgstr "Мрежата е свързана"
-
-msgid "Network disconnected"
-msgstr "Няма връзка с мрежата"
-
-msgid "Connection failed"
-msgstr "Връзката е неуспешна"
 
 msgid "No mesh has been loaded"
 msgstr "Не е заредена мрежа"
@@ -396,6 +484,10 @@ msgstr "Калибриране"
 msgid "Clear"
 msgstr "Изчисти"
 
+#, fuzzy
+msgid "None"
+msgstr "Няма"
+
 msgid "Profile Name:"
 msgstr "Име на профила:"
 
@@ -404,6 +496,14 @@ msgstr "Запиши"
 
 msgid "Calibrating"
 msgstr "Калибриране"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Презаписване на mesh профила %(target)s с %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Изтриване на мрежов профил?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC не се поддържа от бекенда, опитващ Stream"
@@ -516,8 +616,13 @@ msgstr "г"
 msgid "Nozzle diameter"
 msgstr "Диаметър на дюзата"
 
-msgid "Last Duration"
-msgstr "Ретракт"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Последна продължителност"
 
 msgid "Rename/Move:"
 msgstr "Преименуване/Преместване:"
@@ -691,6 +796,10 @@ msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ""
 "Може да отнеме повече от 5 минути в зависимост от мощността на нагревателя."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Стартирай MPC калибровка за:"
+
 msgid "Temp (°C)"
 msgstr "Темп (°С)"
 
@@ -730,17 +839,26 @@ msgstr "Запитване на крайните позиции"
 msgid "Invalid position"
 msgstr "Невалидна позиция"
 
-msgid "Failed to initialize"
-msgstr "Неуспешно инициализиране"
-
 msgid "Interface"
 msgstr "Интерфейс"
 
-msgid "No network devices have been found"
-msgstr "Не са открити мрежови устройства"
+#, fuzzy
+msgid "Add Network"
+msgstr "Добави мрежа"
+
+msgid "Failed to initialize"
+msgstr "Неуспешно инициализиране"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr ""
+"Този панел изисква NetworkManager и неговите GObject introspection bindings"
 
 msgid "No network devices available"
 msgstr "Няма налични мрежови устройства"
+
+msgid "Hostname"
+msgstr "Име на хоста"
 
 msgid "Connected"
 msgstr "Свързан"
@@ -764,12 +882,24 @@ msgstr "Премахване на мрежата"
 msgid "User"
 msgstr "Потребител"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Скрита мрежа"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Име на мрежа (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Отвори"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Свързан с  %s"
 
-msgid "Hostname"
-msgstr "Име на хоста"
+msgid "No network devices have been found"
+msgstr "Не са открити мрежови устройства"
 
 msgid "Notification log empty"
 msgstr "Дневникът на известията е празен"
@@ -804,6 +934,10 @@ msgstr "Отмяна на прибиране на допълнителната �
 msgid "Unretract Speed"
 msgstr "Скорост на оттегляне"
 
+#, fuzzy
+msgid "System language"
+msgstr "Системен език"
+
 msgid "Printer Connections"
 msgstr "Свързване на принтер"
 
@@ -821,15 +955,6 @@ msgstr "Сигурни ли сте, че искате да изключите с
 
 msgid "Accept"
 msgstr "Приложи"
-
-msgid "Host"
-msgstr "Хост"
-
-msgid "Printer"
-msgstr "Принтер"
-
-msgid "Both"
-msgstr "И двете"
 
 msgid "Initializing printer..."
 msgstr "Принтера стартира..."
@@ -1101,6 +1226,26 @@ msgstr "Klipper е готов"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper се изключи"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on зареден"
+msgstr[1] "Добавки заредени"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on не се зареди"
+msgstr[1] "Добавките не заредиха"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Включване:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Изключване:"
 
 msgid "Waiting for Moonraker connection to close"
 msgstr "Очакване на затваряне на връзката с Moonraker"

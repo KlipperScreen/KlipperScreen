@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-04-23 15:17-0300\n"
 "Last-Translator: Pouriya Zolghadry <merdasss@yahoo.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/klipperscreen/"
@@ -156,6 +156,10 @@ msgid "Menu"
 msgstr "منو"
 
 #, fuzzy
+msgid "Appearance"
+msgstr "ظاهر"
+
+#, fuzzy
 msgid "Icon Theme"
 msgstr "تم آیکون"
 
@@ -164,6 +168,10 @@ msgstr "تغییر ظاهر رابط کاربری"
 
 msgid "(default)"
 msgstr "(پیشفرض)"
+
+#, fuzzy
+msgid "Printing"
+msgstr "در حال چاپ"
 
 #, fuzzy
 msgid "Estimated Time Method"
@@ -188,6 +196,10 @@ msgid "Slicer"
 msgstr "اسلایسر"
 
 #, fuzzy
+msgid "Display"
+msgstr "نمایش"
+
+#, fuzzy
 msgid "Screen Power Off Time"
 msgstr "زمان خاموشی صفحه"
 
@@ -200,10 +212,6 @@ msgid "Never"
 msgstr "هرگز"
 
 #, fuzzy
-msgid "Printing"
-msgstr "در حال چاپ"
-
-#, fuzzy
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "مهلت زمانی برای سیاه شدن یا خاموش شدن صفحه در حین چاپ"
 
@@ -212,6 +220,10 @@ msgstr "بازه زمانی 24 ساعته"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "فعال‌سازی فرمت ۱۲ ساعته (AM/PM)"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "رفتار"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -254,6 +266,44 @@ msgstr "تایید توقف اضطراری"
 
 msgid "Asks for confirmation before stopping"
 msgstr "دریافت تایید قبل از توقف"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "عملیات خاموش‌سازی"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"تأیید را رد می‌کند و هدف انتخاب‌شده را خاموش می‌کند. همیشه هنگام چاپ سؤال می‌پرسد"
+
+#, fuzzy
+msgid "Ask"
+msgstr "پرس"
+
+#, fuzzy
+msgid "Host"
+msgstr "میزبان"
+
+#, fuzzy
+msgid "Printer"
+msgstr "پرینتر"
+
+msgid "Both"
+msgstr "هر دو"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "بازنشانی عملیات"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"تأیید را رد می‌کند و هدف انتخاب‌شده را دوباره راه‌اندازی می‌کند. حین چاپ همیشه "
+"سؤال می‌پرسد"
 
 #, fuzzy
 msgid "Hide sensors in Temp."
@@ -321,6 +371,24 @@ msgstr[0] "ثانیه"
 msgstr[1] "ثانیه‌ها"
 
 #, fuzzy
+msgid "Others"
+msgstr "سایر"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "فعال‌سازی افزونه‌ها"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"کدهای شخص‌ثالث از پوشه addons در راه‌اندازی اجرا می‌شوند؛ افزونه‌ها توسط "
+"توسعه‌دهندگان KlipperScreen ارائه یا بررسی نمی‌شوند. پس از راه‌اندازی مجدد "
+"اعمال می‌شود."
+
+#, fuzzy
 msgid "Invert X"
 msgstr "معکوس X"
 
@@ -357,6 +425,45 @@ msgstr[0] "دقیقه"
 msgstr[1] "دقیقه‌ها"
 
 #, fuzzy
+msgid "Invalid password"
+msgstr "رمز عبور نامعتبر"
+
+#, fuzzy
+msgid "Insufficient privileges"
+msgstr "امتیازات ناکافی"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s توسط NetworkManager مدیریت نمی‌شود"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "زمان اسکن تمام شد"
+
+#, fuzzy
+msgid "Network not found"
+msgstr "شبکه پیدا نشد"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "مهلت اتصال تمام شد"
+
+msgid "Connection failed"
+msgstr "فرایند اتصال ناموفق بود"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "نام شبکه نامعتبر"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "نوع امنیت نامعتبر"
+
+#, fuzzy
+msgid "Network disconnected"
+msgstr "شبکه قطع شد"
+
+#, fuzzy
 msgid "Temperature too low to extrude"
 msgstr "دما برای اکسترود پایین است"
 
@@ -378,27 +485,15 @@ msgstr[0] "روز"
 msgstr[1] "روزها"
 
 #, fuzzy
-msgid "Network not found"
-msgstr "شبکه پیدا نشد"
-
-#, fuzzy
 msgid "Unknown security type"
 msgstr "نوع امنیت ناشناس"
-
-#, fuzzy
-msgid "Insufficient privileges"
-msgstr "امتیازات ناکافی"
-
-#, fuzzy
-msgid "Invalid password"
-msgstr "رمز عبور نامعتبر"
 
 msgid "Couldn't add network"
 msgstr "اضافه کردن شبکه ناموفق بود"
 
 #, fuzzy
-msgid "Failed to delete connection"
-msgstr "حذف اتصال ناموفق بود"
+msgid "Failed to delete"
+msgstr "حذف ناموفق"
 
 #, fuzzy
 msgid "Starting WiFi Association"
@@ -414,13 +509,6 @@ msgstr "دریافت آدرس IP"
 #, fuzzy
 msgid "Network connected"
 msgstr "شبکه متصل شد"
-
-#, fuzzy
-msgid "Network disconnected"
-msgstr "شبکه قطع شد"
-
-msgid "Connection failed"
-msgstr "فرایند اتصال ناموفق بود"
 
 #, fuzzy
 msgid "No mesh has been loaded"
@@ -490,6 +578,10 @@ msgid "Clear"
 msgstr "پاکسازی"
 
 #, fuzzy
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#, fuzzy
 msgid "Profile Name:"
 msgstr "نام پروفایل:"
 
@@ -499,6 +591,14 @@ msgstr "ذخیره"
 
 msgid "Calibrating"
 msgstr "در حال کالیبره کردن"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "بازنویسی پروفایل مش %(target)s با %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "حذف پروفایل مش؟"
 
 #, fuzzy
 msgid "WebRTC is not supported by the backend trying Stream"
@@ -641,8 +741,12 @@ msgid "Nozzle diameter"
 msgstr "قطر نازل"
 
 #, fuzzy
-msgid "Last Duration"
-msgstr "مدت زمان آخرین"
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"مدت آخر"
 
 #, fuzzy
 msgid "Rename/Move:"
@@ -855,6 +959,10 @@ msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "بسته به توان گرم‌کن ممکن است بیش از ۵ دقیقه طول بکشد."
 
 #, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "شروع کالیبراسیون MPC برای:"
+
+#, fuzzy
 msgid "Temp (°C)"
 msgstr "دما (°C)"
 
@@ -906,20 +1014,28 @@ msgid "Invalid position"
 msgstr "موقعیت نامعتبر"
 
 #, fuzzy
-msgid "Failed to initialize"
-msgstr "شکست در راه‌اندازی"
-
-#, fuzzy
 msgid "Interface"
 msgstr "رابط کاربری"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "هیچ دستگاه شبکه‌ای یافت نشد"
+msgid "Add Network"
+msgstr "افزودن شبکه"
+
+#, fuzzy
+msgid "Failed to initialize"
+msgstr "شکست در راه‌اندازی"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "این پنل به NetworkManager و پیوندهای GObject introspection نیاز دارد"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "هیچ دستگاه شبکه‌ای در دسترس نیست"
+
+#, fuzzy
+msgid "Hostname"
+msgstr "نام میزبان"
 
 msgid "Connected"
 msgstr "متصل شد"
@@ -946,13 +1062,25 @@ msgstr "حذف شبکه"
 msgid "User"
 msgstr "کاربر"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "شبکه مخفی"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "نام شبکه (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "باز"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "در حال اتصال به %s"
 
 #, fuzzy
-msgid "Hostname"
-msgstr "نام میزبان"
+msgid "No network devices have been found"
+msgstr "هیچ دستگاه شبکه‌ای یافت نشد"
 
 #, fuzzy
 msgid "Notification log empty"
@@ -998,6 +1126,10 @@ msgid "Unretract Speed"
 msgstr "سرعت بازگشت"
 
 #, fuzzy
+msgid "System language"
+msgstr "زبان سیستم"
+
+#, fuzzy
 msgid "Printer Connections"
 msgstr "اتصالات پرینتر"
 
@@ -1016,17 +1148,6 @@ msgstr "مطمئنید میخواهید سیستم را خاموش نمایید�
 
 msgid "Accept"
 msgstr "پذیرش"
-
-#, fuzzy
-msgid "Host"
-msgstr "میزبان"
-
-#, fuzzy
-msgid "Printer"
-msgstr "پرینتر"
-
-msgid "Both"
-msgstr "هر دو"
 
 #, fuzzy
 msgid "Initializing printer..."
@@ -1376,6 +1497,26 @@ msgstr "Klipper در حال تلاش برای شروع است"
 #, fuzzy
 msgid "Klipper has shutdown"
 msgstr "Klipper خاموش شد"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "افزونه بارگذاری شده"
+msgstr[1] "افزودنی‌ها بارگذاری شدند"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on بارگذاری نشد"
+msgstr[1] "افزونه‌ها بارگذاری نشدند"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "در حال روشن شدن:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "خاموش شدن:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

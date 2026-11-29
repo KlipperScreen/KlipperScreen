@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-10-13 02:51+0000\n"
 "Last-Translator: 나노 <nns30915@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/klipperscreen/"
@@ -121,6 +121,10 @@ msgstr "잠금"
 msgid "Menu"
 msgstr "메뉴"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "외관"
+
 msgid "Icon Theme"
 msgstr "아이콘 테마"
 
@@ -130,6 +134,9 @@ msgstr "인터페이스 외관을 변경합니다"
 
 msgid "(default)"
 msgstr "(기본)"
+
+msgid "Printing"
+msgstr "출력 중"
 
 msgid "Estimated Time Method"
 msgstr "예상 시간 옵션"
@@ -149,6 +156,10 @@ msgstr "사용된 필라멘트"
 msgid "Slicer"
 msgstr "슬라이서"
 
+#, fuzzy
+msgid "Display"
+msgstr "디스플레이"
+
 msgid "Screen Power Off Time"
 msgstr "화면 절전 시간"
 
@@ -158,9 +169,6 @@ msgstr "화면 꺼짐 또는 전원 종료 대기 시간"
 
 msgid "Never"
 msgstr "결코"
-
-msgid "Printing"
-msgstr "출력 중"
 
 #, fuzzy
 msgid "Timeout for screen black-out or power-off during printing"
@@ -172,6 +180,10 @@ msgstr "24시간제 사용"
 #, fuzzy
 msgid "Disable for 12hs with am / pm"
 msgstr "am/pm 형식으로 12시간 동안 비활성화"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "동작"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -208,6 +220,40 @@ msgstr "비상정지 확인창 표시"
 #, fuzzy
 msgid "Asks for confirmation before stopping"
 msgstr "중지 전 확인 요청"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "종료 동작"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "확인 생략 후 선택 대상 종료. 인쇄 중에는 항상 확인"
+
+#, fuzzy
+msgid "Ask"
+msgstr "물어보기"
+
+msgid "Host"
+msgstr "호스트"
+
+msgid "Printer"
+msgstr "프린터"
+
+msgid "Both"
+msgstr "둘 다"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "작업 재시작"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"확인을 건너뛰고 선택한 대상을 다시 시작합니다. 인쇄 중에는 항상 확인합니다."
 
 msgid "Hide sensors in Temp."
 msgstr "온도 섹션에서 센서 항목 숨김."
@@ -269,6 +315,23 @@ msgid "second"
 msgid_plural "seconds"
 msgstr[0] "초"
 
+#, fuzzy
+msgid "Others"
+msgstr "기타"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "애드온 활성화"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"시작 시 addons 폴더의 외부 코드를 실행합니다. Add-ons은 KlipperScreen 개발자"
+"가 제공·검토하지 않습니다. 재시작 후 적용됩니다."
+
 msgid "Invert X"
 msgstr "X축 반전"
 
@@ -295,6 +358,41 @@ msgid "minute"
 msgid_plural "minutes"
 msgstr[0] "분"
 
+msgid "Invalid password"
+msgstr "잘못된 패스워드"
+
+msgid "Insufficient privileges"
+msgstr "권한 부족"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s는 NetworkManager가 관리하지 않음"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "스캔 시간 초과"
+
+msgid "Network not found"
+msgstr "네트워크를 찾을 수 없음"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "연결 시간 초과"
+
+msgid "Connection failed"
+msgstr "연결 실패"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "잘못된 네트워크 이름"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "잘못된 보안 유형"
+
+msgid "Network disconnected"
+msgstr "네트워크 연결 끊김"
+
 #, fuzzy
 msgid "Temperature too low to extrude"
 msgstr "압출하기에 온도가 너무 낮음"
@@ -312,23 +410,15 @@ msgid "day"
 msgid_plural "days"
 msgstr[0] "일"
 
-msgid "Network not found"
-msgstr "네트워크를 찾을 수 없음"
-
 msgid "Unknown security type"
 msgstr "알 수 없는 보안 유형"
-
-msgid "Insufficient privileges"
-msgstr "권한 부족"
-
-msgid "Invalid password"
-msgstr "잘못된 패스워드"
 
 msgid "Couldn't add network"
 msgstr "네트워크를 추가할 수 없습니다"
 
-msgid "Failed to delete connection"
-msgstr "연결 삭제 실패"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "삭제 실패"
 
 msgid "Starting WiFi Association"
 msgstr "WiFi 연결을 시작하는 중"
@@ -341,12 +431,6 @@ msgstr "IP 주소를 가져오는 중"
 
 msgid "Network connected"
 msgstr "네트워크 연결됨"
-
-msgid "Network disconnected"
-msgstr "네트워크 연결 끊김"
-
-msgid "Connection failed"
-msgstr "연결 실패"
 
 msgid "No mesh has been loaded"
 msgstr "메쉬가 로드되지 않았습니다"
@@ -409,6 +493,10 @@ msgstr "교정"
 msgid "Clear"
 msgstr "초기화"
 
+#, fuzzy
+msgid "None"
+msgstr "없음"
+
 msgid "Profile Name:"
 msgstr "프로필 이름:"
 
@@ -417,6 +505,14 @@ msgstr "저장"
 
 msgid "Calibrating"
 msgstr "교정 중"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "%(target)s 메시 프로필을 %(source)s로 덮어쓸까요?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "메쉬 프로필 삭제?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC는 백엔드 trying Stream에서 지원되지 않습니다"
@@ -530,8 +626,12 @@ msgid "Nozzle diameter"
 msgstr "노즐 구경"
 
 #, fuzzy
-msgid "Last Duration"
-msgstr "마지막 지속 시간"
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"마지막 소요 시간"
 
 msgid "Rename/Move:"
 msgstr "이름 변경/이동:"
@@ -704,6 +804,10 @@ msgstr "PID 보정 대상:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "히터에 따라 5분 이상 걸릴 수 있습니다."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "MPC 캘리브레이션 시작:"
+
 msgid "Temp (°C)"
 msgstr "온도 (°C)"
 
@@ -750,19 +854,27 @@ msgstr "엔드스톱 조회"
 msgid "Invalid position"
 msgstr "유효하지 않은 위치"
 
-msgid "Failed to initialize"
-msgstr "초기화 실패"
-
 msgid "Interface"
 msgstr "인터페이스"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "네트워크 장치를 찾을 수 없습니다"
+msgid "Add Network"
+msgstr "네트워크 추가"
+
+msgid "Failed to initialize"
+msgstr "초기화 실패"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr ""
+"이 패널에는 NetworkManager와 GObject introspection bindings가 필요합니다"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "사용 가능한 네트워크 장치가 없습니다"
+
+msgid "Hostname"
+msgstr "호스트 이름"
 
 msgid "Connected"
 msgstr "연결됨"
@@ -788,12 +900,25 @@ msgstr "네트워크 제거"
 msgid "User"
 msgstr "사용자"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "숨김 네트워크"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "네트워크 이름 (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "열기"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "%s에 연결 중"
 
-msgid "Hostname"
-msgstr "호스트 이름"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "네트워크 장치를 찾을 수 없습니다"
 
 msgid "Notification log empty"
 msgstr "알림 로그가 비어 있음"
@@ -830,6 +955,10 @@ msgstr "필라멘트 언리트렉션 길이"
 msgid "Unretract Speed"
 msgstr "필라멘트 언리트렉션 속도"
 
+#, fuzzy
+msgid "System language"
+msgstr "시스템 언어"
+
 msgid "Printer Connections"
 msgstr "프린터 연결"
 
@@ -847,15 +976,6 @@ msgstr "시스템을 종료하시겠습니까?"
 
 msgid "Accept"
 msgstr "확인"
-
-msgid "Host"
-msgstr "호스트"
-
-msgid "Printer"
-msgstr "프린터"
-
-msgid "Both"
-msgstr "둘 다"
 
 msgid "Initializing printer..."
 msgstr "프린터 초기화 중..."
@@ -1155,6 +1275,24 @@ msgstr "클리퍼 시작하는 중"
 
 msgid "Klipper has shutdown"
 msgstr "클리퍼가 시스템 종료되었습니다"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "애드온 로드됨"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on 로드 실패"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "전원 켜는 중:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "전원 끄는 중:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

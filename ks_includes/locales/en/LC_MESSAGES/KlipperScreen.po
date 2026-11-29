@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -119,6 +119,9 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+msgid "Appearance"
+msgstr ""
+
 msgid "Icon Theme"
 msgstr ""
 
@@ -126,6 +129,9 @@ msgid "Changes how the interface looks"
 msgstr ""
 
 msgid "(default)"
+msgstr ""
+
+msgid "Printing"
 msgstr ""
 
 msgid "Estimated Time Method"
@@ -146,6 +152,9 @@ msgstr ""
 msgid "Slicer"
 msgstr ""
 
+msgid "Display"
+msgstr ""
+
 msgid "Screen Power Off Time"
 msgstr ""
 
@@ -155,9 +164,6 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
-msgid "Printing"
-msgstr ""
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr ""
 
@@ -165,6 +171,9 @@ msgid "24 Hour Time"
 msgstr ""
 
 msgid "Disable for 12hs with am / pm"
+msgstr ""
+
+msgid "Behaviour"
 msgstr ""
 
 msgid "Action bar Shortcut"
@@ -198,6 +207,34 @@ msgid "Confirm Emergency Stop"
 msgstr ""
 
 msgid "Asks for confirmation before stopping"
+msgstr ""
+
+msgid "Shutdown Action"
+msgstr ""
+
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+
+msgid "Ask"
+msgstr ""
+
+msgid "Host"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Both"
+msgstr ""
+
+msgid "Restart Action"
+msgstr ""
+
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
 msgstr ""
 
 msgid "Hide sensors in Temp."
@@ -253,6 +290,18 @@ msgid_plural "seconds"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Others"
+msgstr ""
+
+msgid "Enable Add-ons"
+msgstr ""
+
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+
 msgid "Invert X"
 msgstr ""
 
@@ -281,6 +330,37 @@ msgid_plural "minutes"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Invalid password"
+msgstr ""
+
+msgid "Insufficient privileges"
+msgstr ""
+
+#, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr ""
+
+msgid "Scan timed out"
+msgstr ""
+
+msgid "Network not found"
+msgstr ""
+
+msgid "Connection timed out"
+msgstr ""
+
+msgid "Connection failed"
+msgstr ""
+
+msgid "Invalid network name"
+msgstr ""
+
+msgid "Invalid security type"
+msgstr ""
+
+msgid "Network disconnected"
+msgstr ""
+
 msgid "Temperature too low to extrude"
 msgstr ""
 
@@ -298,22 +378,13 @@ msgid_plural "days"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Network not found"
-msgstr ""
-
 msgid "Unknown security type"
-msgstr ""
-
-msgid "Insufficient privileges"
-msgstr ""
-
-msgid "Invalid password"
 msgstr ""
 
 msgid "Couldn't add network"
 msgstr ""
 
-msgid "Failed to delete connection"
+msgid "Failed to delete"
 msgstr ""
 
 msgid "Starting WiFi Association"
@@ -326,12 +397,6 @@ msgid "Getting IP address"
 msgstr ""
 
 msgid "Network connected"
-msgstr ""
-
-msgid "Network disconnected"
-msgstr ""
-
-msgid "Connection failed"
 msgstr ""
 
 msgid "No mesh has been loaded"
@@ -388,6 +453,9 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
+msgid "None"
+msgstr ""
+
 msgid "Profile Name:"
 msgstr ""
 
@@ -395,6 +463,13 @@ msgid "Save"
 msgstr ""
 
 msgid "Calibrating"
+msgstr ""
+
+#, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr ""
+
+msgid "Delete mesh profile?"
 msgstr ""
 
 msgid "WebRTC is not supported by the backend trying Stream"
@@ -508,7 +583,9 @@ msgstr ""
 msgid "Nozzle diameter"
 msgstr ""
 
-msgid "Last Duration"
+msgid ""
+"\n"
+"Last Duration"
 msgstr ""
 
 msgid "Rename/Move:"
@@ -682,6 +759,9 @@ msgstr ""
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ""
 
+msgid "Initiate an MPC calibration for:"
+msgstr ""
+
 msgid "Temp (°C)"
 msgstr ""
 
@@ -721,16 +801,22 @@ msgstr ""
 msgid "Invalid position"
 msgstr ""
 
-msgid "Failed to initialize"
-msgstr ""
-
 msgid "Interface"
 msgstr ""
 
-msgid "No network devices have been found"
+msgid "Add Network"
+msgstr ""
+
+msgid "Failed to initialize"
+msgstr ""
+
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
 msgstr ""
 
 msgid "No network devices available"
+msgstr ""
+
+msgid "Hostname"
 msgstr ""
 
 msgid "Connected"
@@ -755,11 +841,20 @@ msgstr ""
 msgid "User"
 msgstr ""
 
+msgid "Hidden network"
+msgstr ""
+
+msgid "Network name (SSID)"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
 #, python-format
 msgid "Connecting to %s"
 msgstr ""
 
-msgid "Hostname"
+msgid "No network devices have been found"
 msgstr ""
 
 msgid "Notification log empty"
@@ -795,6 +890,9 @@ msgstr ""
 msgid "Unretract Speed"
 msgstr ""
 
+msgid "System language"
+msgstr ""
+
 msgid "Printer Connections"
 msgstr ""
 
@@ -811,15 +909,6 @@ msgid "Are you sure you wish to shutdown the system?"
 msgstr ""
 
 msgid "Accept"
-msgstr ""
-
-msgid "Host"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Both"
 msgstr ""
 
 msgid "Initializing printer..."
@@ -1091,6 +1180,22 @@ msgid "Klipper is attempting to start"
 msgstr ""
 
 msgid "Klipper has shutdown"
+msgstr ""
+
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Powering on:"
+msgstr ""
+
+msgid "Powering off:"
 msgstr ""
 
 msgid "Waiting for Moonraker connection to close"

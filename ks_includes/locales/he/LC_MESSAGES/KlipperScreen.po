@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Klipperscreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-04-23 21:28+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/klipperscreen/"
@@ -132,6 +132,10 @@ msgstr "נעילה"
 msgid "Menu"
 msgstr "תפריט"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "מראה"
+
 msgid "Icon Theme"
 msgstr "ערכת נושא"
 
@@ -141,6 +145,9 @@ msgstr "משנה את מראה הממשק"
 
 msgid "(default)"
 msgstr "(ברירת מחדל)"
+
+msgid "Printing"
+msgstr "מדפיס"
 
 msgid "Estimated Time Method"
 msgstr "שיטת זמן משוערת"
@@ -161,6 +168,10 @@ msgstr "חומר ששומש"
 msgid "Slicer"
 msgstr "סלייסר"
 
+#, fuzzy
+msgid "Display"
+msgstr "תצוגה"
+
 msgid "Screen Power Off Time"
 msgstr "זמן כיבוי מסך"
 
@@ -172,9 +183,6 @@ msgstr "פסק זמן להשחרת המסך או כיבוי"
 msgid "Never"
 msgstr "לעולם לא"
 
-msgid "Printing"
-msgstr "מדפיס"
-
 #, fuzzy
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "פסק זמן להשחרת המסך או כיבוי במהלך הדפסה"
@@ -185,6 +193,10 @@ msgstr "זמן 24 שעות"
 #, fuzzy
 msgid "Disable for 12hs with am / pm"
 msgstr "השבתה ל-12 שעות עם am/pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "התנהגות"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -224,6 +236,40 @@ msgstr "אשר עצירת חירום"
 #, fuzzy
 msgid "Asks for confirmation before stopping"
 msgstr "שואש לאישור לפני עצירה"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "פעולת כיבוי"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "מדלג על אישור ומכבה את היעד הנבחר. תמיד שואל בזמן הדפסה"
+
+#, fuzzy
+msgid "Ask"
+msgstr "שאל"
+
+msgid "Host"
+msgstr "שרת"
+
+msgid "Printer"
+msgstr "מדפסת"
+
+#, fuzzy
+msgid "Both"
+msgstr "שניהם"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "אתחול פעולה מחדש"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr "מדלג על אישור ומתחיל מחדש את היעד שנבחר. תמיד שואל בזמן הדפסה"
 
 msgid "Hide sensors in Temp."
 msgstr "הסתר חיישנים בטמפ'."
@@ -293,6 +339,23 @@ msgstr[1] "שניות"
 msgstr[2] "שניות"
 msgstr[3] "שניות"
 
+#, fuzzy
+msgid "Others"
+msgstr "אחרים"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "הפעל תוספים"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"מריץ קוד צד-שלישי מתיקיית addons באתחול. התוספים אינם מוצעים או נבדקים על "
+"ידי מפתחי KlipperScreen. נכנס לתוקף לאחר הפעלה מחדש."
+
 msgid "Invert X"
 msgstr "הפוך את X"
 
@@ -327,6 +390,46 @@ msgstr[2] "דקות"
 msgstr[3] "דקות"
 
 #, fuzzy
+msgid "Invalid password"
+msgstr "סיסמה שגויה"
+
+#, fuzzy
+msgid "Insufficient privileges"
+msgstr "הרשעות לא מספיקות"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s לא מנוהל על ידי NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "זמן הסריקה נגמר"
+
+#, fuzzy
+msgid "Network not found"
+msgstr "רשת לא נמצאה"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "תם זמן החיבור"
+
+#, fuzzy
+msgid "Connection failed"
+msgstr "החיבור נכשל"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "שם רשת לא תקין"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "סוג אבטחה לא תקין"
+
+#, fuzzy
+msgid "Network disconnected"
+msgstr "הרשת מנותקת"
+
+#, fuzzy
 msgid "Temperature too low to extrude"
 msgstr "הטמפרטורה נמוכה מדי להזרמה"
 
@@ -348,28 +451,16 @@ msgstr[2] "ימים"
 msgstr[3] "ימים"
 
 #, fuzzy
-msgid "Network not found"
-msgstr "רשת לא נמצאה"
-
-#, fuzzy
 msgid "Unknown security type"
 msgstr "סוג אבטחה לא ידוע"
-
-#, fuzzy
-msgid "Insufficient privileges"
-msgstr "הרשעות לא מספיקות"
-
-#, fuzzy
-msgid "Invalid password"
-msgstr "סיסמה שגויה"
 
 #, fuzzy
 msgid "Couldn't add network"
 msgstr "לא ניתן להוסיף רשת"
 
 #, fuzzy
-msgid "Failed to delete connection"
-msgstr "מחיקת חיבור נכשלה"
+msgid "Failed to delete"
+msgstr "מחיקה נכשלה"
 
 msgid "Starting WiFi Association"
 msgstr "מתחיל איגוד WiFi"
@@ -385,14 +476,6 @@ msgstr "מקבל כתובת IP"
 #, fuzzy
 msgid "Network connected"
 msgstr "הרשת מחוברת"
-
-#, fuzzy
-msgid "Network disconnected"
-msgstr "הרשת מנותקת"
-
-#, fuzzy
-msgid "Connection failed"
-msgstr "החיבור נכשל"
 
 #, fuzzy
 msgid "No mesh has been loaded"
@@ -458,6 +541,10 @@ msgstr "לכייל"
 msgid "Clear"
 msgstr "נקה"
 
+#, fuzzy
+msgid "None"
+msgstr "ללא"
+
 msgid "Profile Name:"
 msgstr "שם פרופיל:"
 
@@ -466,6 +553,14 @@ msgstr "לשמור"
 
 msgid "Calibrating"
 msgstr "מכייל"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "להחליף את פרופיל הרשת %(target)s ב־%(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "למחוק פרופיל רשת?"
 
 #, fuzzy
 msgid "WebRTC is not supported by the backend trying Stream"
@@ -589,8 +684,12 @@ msgid "Nozzle diameter"
 msgstr "קוטר זרבובית"
 
 #, fuzzy
-msgid "Last Duration"
-msgstr "משך אחרון"
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"משך אחרון"
 
 #, fuzzy
 msgid "Rename/Move:"
@@ -773,6 +872,10 @@ msgstr ","
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ","
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "התחל כיול MPC עבור:"
+
 msgid "Temp (°C)"
 msgstr "טמפ' (°C)"
 
@@ -819,20 +922,27 @@ msgstr "שאילתת מגופי קצה"
 msgid "Invalid position"
 msgstr "מיקום לא תקין"
 
-#, fuzzy
-msgid "Failed to initialize"
-msgstr ","
-
 msgid "Interface"
 msgstr "ממשק"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "לא נמצאו מכשירי רשת"
+msgid "Add Network"
+msgstr "הוסף רשת"
+
+#, fuzzy
+msgid "Failed to initialize"
+msgstr ","
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "לוח זה דורש NetworkManager ו־GObject introspection bindings"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "אין מכשירי רשת זמינים"
+
+msgid "Hostname"
+msgstr "שם שרת"
 
 msgid "Connected"
 msgstr "מחובר"
@@ -859,12 +969,25 @@ msgstr ","
 msgid "User"
 msgstr ","
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "רשת מוסתרת"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "שם הרשת (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "פתח"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "מתחבר ל- %s"
 
-msgid "Hostname"
-msgstr "שם שרת"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "לא נמצאו מכשירי רשת"
 
 #, fuzzy
 msgid "Notification log empty"
@@ -908,6 +1031,10 @@ msgstr ","
 msgid "Unretract Speed"
 msgstr ","
 
+#, fuzzy
+msgid "System language"
+msgstr "שפת המערכת"
+
 msgid "Printer Connections"
 msgstr "חיבורי מדפסת"
 
@@ -926,16 +1053,6 @@ msgstr "האם אתה בטוח שברצונך לכבות את המערכת?"
 
 msgid "Accept"
 msgstr "אשר"
-
-msgid "Host"
-msgstr "שרת"
-
-msgid "Printer"
-msgstr "מדפסת"
-
-#, fuzzy
-msgid "Both"
-msgstr "שניהם"
 
 msgid "Initializing printer..."
 msgstr "מאתחל מדפסת..."
@@ -1257,6 +1374,30 @@ msgstr "קליפר מנסה לעלות"
 
 msgid "Klipper has shutdown"
 msgstr "קליפר כבה"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "תוסף נטען"
+msgstr[1] "תוספות נטענו"
+msgstr[2] "תוספים נטענו"
+msgstr[3] "תוספים נטענו"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "התוסף נכשל בטעינה"
+msgstr[1] "Add-ons נכשלו בטעינה"
+msgstr[2] "תוספים לא נטענו"
+msgstr[3] "תוספים נכשלו בטעינה"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "הפעלה:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "כיבוי:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

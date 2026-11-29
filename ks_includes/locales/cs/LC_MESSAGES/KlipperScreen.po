@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Czech\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-05-04 00:09+0000\n"
 "Last-Translator: Michal Bitala <yzeroy14@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/klipperscreen/"
@@ -124,6 +124,10 @@ msgstr "Uzamknout"
 msgid "Menu"
 msgstr "Menu"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Vzhled"
+
 msgid "Icon Theme"
 msgstr "Motiv ikon"
 
@@ -132,6 +136,9 @@ msgstr "Změna vzhledu rozhraní"
 
 msgid "(default)"
 msgstr "(výchozí)"
+
+msgid "Printing"
+msgstr "Probíhá tisk"
 
 msgid "Estimated Time Method"
 msgstr "Výpočet doby tisku"
@@ -151,6 +158,10 @@ msgstr "Spotřebovaný filament"
 msgid "Slicer"
 msgstr "Slicer"
 
+#, fuzzy
+msgid "Display"
+msgstr "Displej"
+
 msgid "Screen Power Off Time"
 msgstr "Čas vypnutí displeje"
 
@@ -160,9 +171,6 @@ msgstr "Časový limit pro zhasnutí obrazovky nebo vypnutí napájení"
 msgid "Never"
 msgstr "Nikdy"
 
-msgid "Printing"
-msgstr "Probíhá tisk"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "Časový limit pro výpadek obrazovky nebo vypnutí napájení během tisku"
 
@@ -171,6 +179,10 @@ msgstr "24 hod formát"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "Vypnout na 12 hodin am / pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Chování"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -206,6 +218,39 @@ msgstr "Potvrzovat Emergency Stop"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Před zastavením si vyžádá potvrzení"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Akce vypnutí"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "Přeskočí potvrzení a vypne zvolený cíl. Při tisku se vždy zeptá."
+
+#, fuzzy
+msgid "Ask"
+msgstr "Zeptej se"
+
+msgid "Host"
+msgstr "Host"
+
+msgid "Printer"
+msgstr "Tiskárna"
+
+msgid "Both"
+msgstr "Oba"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Restart akce"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr "Přeskočí potvrzení a restartuje vybraný cíl. Vždy se ptá během tisku"
 
 msgid "Hide sensors in Temp."
 msgstr "Skrýt senzory v Temp."
@@ -263,6 +308,23 @@ msgstr[0] "sekunda"
 msgstr[1] "sekundy"
 msgstr[2] "sekund"
 
+#, fuzzy
+msgid "Others"
+msgstr "Ostatní"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Povolit doplňky"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Spouští externí kód ze složky addons při spuštění. Add-ons nejsou "
+"poskytovány ani kontrolovány vývojáři KlipperScreen. Účinkuje až po restartu."
+
 msgid "Invert X"
 msgstr "Otočit X"
 
@@ -293,6 +355,41 @@ msgstr[0] "minuta"
 msgstr[1] "minuty"
 msgstr[2] "minut"
 
+msgid "Invalid password"
+msgstr "Špatné heslo"
+
+msgid "Insufficient privileges"
+msgstr "Nedostatečná oprávnění"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s není spravováno NetworkManagerem"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Skenování vypršelo"
+
+msgid "Network not found"
+msgstr "Síť nebyla nalezena"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Připojení vypršelo"
+
+msgid "Connection failed"
+msgstr "Připojení se nezdařilo"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Neplatný název sítě"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Neplatný typ zabezpečení"
+
+msgid "Network disconnected"
+msgstr "Odpojeno od sítě"
+
 msgid "Temperature too low to extrude"
 msgstr "Příliš nízká teplota pro extruzi"
 
@@ -311,23 +408,15 @@ msgstr[0] "den"
 msgstr[1] "dny"
 msgstr[2] "dní"
 
-msgid "Network not found"
-msgstr "Síť nebyla nalezena"
-
 msgid "Unknown security type"
 msgstr "Neznámý typ zabezpečení"
-
-msgid "Insufficient privileges"
-msgstr "Nedostatečná oprávnění"
-
-msgid "Invalid password"
-msgstr "Špatné heslo"
 
 msgid "Couldn't add network"
 msgstr "Nepodařilo se přidat síť"
 
-msgid "Failed to delete connection"
-msgstr "Nepodařilo se odstranit připojení"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Nepodařilo se smazat"
 
 msgid "Starting WiFi Association"
 msgstr "Připojování k WiFi"
@@ -340,12 +429,6 @@ msgstr "Získání IP adresy"
 
 msgid "Network connected"
 msgstr "Připojeno k síti"
-
-msgid "Network disconnected"
-msgstr "Odpojeno od sítě"
-
-msgid "Connection failed"
-msgstr "Připojení se nezdařilo"
 
 msgid "No mesh has been loaded"
 msgstr "Nebyla načtena žádná síť"
@@ -402,6 +485,10 @@ msgstr "Kalibrace"
 msgid "Clear"
 msgstr "Vymazat"
 
+#, fuzzy
+msgid "None"
+msgstr "Žádné"
+
 msgid "Profile Name:"
 msgstr "Jméno profilu:"
 
@@ -410,6 +497,14 @@ msgstr "Uložit"
 
 msgid "Calibrating"
 msgstr "Kalibruji"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Přepsat mesh profil %(target)s pomocí %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Smazat mesh profil?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC není podporováno backendem, který se pokouší spustit Stream"
@@ -522,8 +617,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Průměr trysky"
 
-msgid "Last Duration"
-msgstr "Poslední doba trvání"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Poslední trvání"
 
 msgid "Rename/Move:"
 msgstr "Přejmenovat/Přesunout:"
@@ -696,6 +796,10 @@ msgstr "Spustit PID kalibraci:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "V závislosti na výkonu ohřívače to může trvat déle než 5 minut."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Spustit MPC kalibraci pro:"
+
 msgid "Temp (°C)"
 msgstr "Teplota (°C)"
 
@@ -738,19 +842,26 @@ msgstr "Dotaz koncových spínačů"
 msgid "Invalid position"
 msgstr "Neplatná pozice"
 
-msgid "Failed to initialize"
-msgstr "Inicializace se nezdařila"
-
 msgid "Interface"
 msgstr "Rozhraní"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Nebyla nalezena žádná síťová zařízení"
+msgid "Add Network"
+msgstr "Přidat síť"
+
+msgid "Failed to initialize"
+msgstr "Inicializace se nezdařila"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "Tento panel vyžaduje NetworkManager a jeho GObject introspekční vazby"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Není k dispozici žádná síťová zařízení"
+
+msgid "Hostname"
+msgstr "Hostname"
 
 msgid "Connected"
 msgstr "Připojeno"
@@ -774,12 +885,25 @@ msgstr "Odebrat síť"
 msgid "User"
 msgstr "Uživatel"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Skrytá síť"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Název sítě (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Otevřít"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Připojování k %s"
 
-msgid "Hostname"
-msgstr "Hostname"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Nebyla nalezena žádná síťová zařízení"
 
 msgid "Notification log empty"
 msgstr "Protokol oznámení je prázdný"
@@ -814,6 +938,10 @@ msgstr "Vysunout extra délku"
 msgid "Unretract Speed"
 msgstr "Vysunovací rychlost"
 
+#, fuzzy
+msgid "System language"
+msgstr "Jazyk systému"
+
 msgid "Printer Connections"
 msgstr "Připojení tiskárny"
 
@@ -831,15 +959,6 @@ msgstr "Opravdu chcete vypnout systém?"
 
 msgid "Accept"
 msgstr "Přijmout"
-
-msgid "Host"
-msgstr "Host"
-
-msgid "Printer"
-msgstr "Tiskárna"
-
-msgid "Both"
-msgstr "Oba"
 
 msgid "Initializing printer..."
 msgstr "Startování tiskárny..."
@@ -1142,6 +1261,28 @@ msgstr "Klipper startuje"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper zastaven"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Doplněk načten"
+msgstr[1] "Add-ons načteny"
+msgstr[2] "Doplňky načteny"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on se nepodařilo načíst"
+msgstr[1] "Doplňky se nepodařilo načíst"
+msgstr[2] "Add-ony se nepodařilo načíst"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Zapínání:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Vypínání:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

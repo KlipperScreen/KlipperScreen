@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-08-21 05:52+0000\n"
 "Last-Translator: vjurka <v@jurka.lt>\n"
 "Language-Team: Lithuanian <https://hosted.weblate.org/projects/klipperscreen/"
@@ -125,6 +125,10 @@ msgstr "Užrakinti"
 msgid "Menu"
 msgstr "Meniu"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Išvaizda"
+
 msgid "Icon Theme"
 msgstr "Temos"
 
@@ -133,6 +137,9 @@ msgstr "Pakeičia sąsajos išvaizdą"
 
 msgid "(default)"
 msgstr "(pagal nutylėjimą)"
+
+msgid "Printing"
+msgstr "Spausdinama"
 
 msgid "Estimated Time Method"
 msgstr "Numatomas laikas"
@@ -152,6 +159,10 @@ msgstr "Panaudota plastiko"
 msgid "Slicer"
 msgstr "Slaiseris"
 
+#, fuzzy
+msgid "Display"
+msgstr "Ekranas"
+
 msgid "Screen Power Off Time"
 msgstr "Ekrano išjungimo laikas"
 
@@ -161,9 +172,6 @@ msgstr "Ekrano užtemimo arba maitinimo išjungimo laikas"
 msgid "Never"
 msgstr "Niekada"
 
-msgid "Printing"
-msgstr "Spausdinama"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "Ekrano užtemimo arba maitinimo išjungimo laikas spausdinimo metu"
 
@@ -172,6 +180,10 @@ msgstr "24-laiko formatas"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "Išjungti 12hs su am / pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Elgesys"
 
 msgid "Action bar Shortcut"
 msgstr "Veiksmų juostos trumpinys"
@@ -205,6 +217,43 @@ msgstr "Patvirtinkite avarinį stabdymą"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Klausti patvirtinimo prieš sustabdant"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Išjungimo veiksmas"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Praleidžia patvirtinimą ir išjungia pasirinktą tikslą. Spausdinant visada "
+"klausia."
+
+#, fuzzy
+msgid "Ask"
+msgstr "Paklausti"
+
+msgid "Host"
+msgstr "Hostas"
+
+msgid "Printer"
+msgstr "Spausdintuvas"
+
+msgid "Both"
+msgstr "Abu"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Perkrauti veiksmą"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Praleidžia patvirtinimą ir iš naujo paleidžia pasirinktą tikslą. Spausdinant "
+"visada klausia."
 
 msgid "Hide sensors in Temp."
 msgstr "Slėpti temperatūros daviklius."
@@ -260,6 +309,23 @@ msgstr[0] "sekundė"
 msgstr[1] "sekundės"
 msgstr[2] "sekundžių"
 
+#, fuzzy
+msgid "Others"
+msgstr "Kiti"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Įgalinti papildinius"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Vykdo trečiųjų šalių kodą iš Add-ons aplanko paleidimo metu. Add-ons nėra "
+"tiekiami ar peržiūrimi KlipperScreen kūrėjų. Įsigalioja po perkrovimo."
+
 msgid "Invert X"
 msgstr "X inversija"
 
@@ -290,6 +356,41 @@ msgstr[0] "minutė"
 msgstr[1] "minutės"
 msgstr[2] "minutės"
 
+msgid "Invalid password"
+msgstr "Blogas slaptažodis"
+
+msgid "Insufficient privileges"
+msgstr "Privilegijų nepakanka"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s nėra valdomas NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Skanavimas nespėjo"
+
+msgid "Network not found"
+msgstr "Tinklas nerastas"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Ryšio laikas baigėsi"
+
+msgid "Connection failed"
+msgstr "Prisijungti nepavyko"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Netinkamas tinklo pavadinimas"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Neteisingas saugumo tipas"
+
+msgid "Network disconnected"
+msgstr "Tinklas atjungtas"
+
 msgid "Temperature too low to extrude"
 msgstr "Per maža temperatūra ekstruzijai"
 
@@ -308,23 +409,15 @@ msgstr[0] "diena"
 msgstr[1] "dienos"
 msgstr[2] "dienų"
 
-msgid "Network not found"
-msgstr "Tinklas nerastas"
-
 msgid "Unknown security type"
 msgstr "Nežinomas saugos tipas"
-
-msgid "Insufficient privileges"
-msgstr "Privilegijų nepakanka"
-
-msgid "Invalid password"
-msgstr "Blogas slaptažodis"
 
 msgid "Couldn't add network"
 msgstr "Nepavyko pridėti tinklo"
 
-msgid "Failed to delete connection"
-msgstr "Nepavyko ištrinti ryšio"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Nepavyko ištrinti"
 
 msgid "Starting WiFi Association"
 msgstr "WiFi prisijungimas"
@@ -337,12 +430,6 @@ msgstr "IP adreso gavimas"
 
 msgid "Network connected"
 msgstr "Tinklas prijungtas"
-
-msgid "Network disconnected"
-msgstr "Tinklas atjungtas"
-
-msgid "Connection failed"
-msgstr "Prisijungti nepavyko"
 
 msgid "No mesh has been loaded"
 msgstr "Tinklelis nebuvo įkeltas"
@@ -398,6 +485,10 @@ msgstr "Kalibravimas"
 msgid "Clear"
 msgstr "Išvalyti"
 
+#, fuzzy
+msgid "None"
+msgstr "Nėra"
+
 msgid "Profile Name:"
 msgstr "Profilio vardas:"
 
@@ -406,6 +497,14 @@ msgstr "Išsaugoti"
 
 msgid "Calibrating"
 msgstr "Kalibruojama"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Perrašyti %(target)s mesh profilį su %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Ištrinti tinklelio profilį?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC nepalaikoma, bandoma Stream"
@@ -518,8 +617,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Purkštuko diametras"
 
-msgid "Last Duration"
-msgstr "Paskutinė trukmė"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Paskutinė trukmė"
 
 msgid "Rename/Move:"
 msgstr "Pervadinti/Perkelti:"
@@ -693,6 +797,10 @@ msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ""
 "Priklausomai nuo šildytuvo galios gali užtrukti daugiau kaip 5 minutes."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Inicijuoti MPC kalibravimą:"
+
 msgid "Temp (°C)"
 msgstr "Temperatūra (°С)"
 
@@ -733,17 +841,25 @@ msgstr "Galinių jutiklių užklausos"
 msgid "Invalid position"
 msgstr "Neteisinga pozicija"
 
-msgid "Failed to initialize"
-msgstr "Nepavyko inicijuoti"
-
 msgid "Interface"
 msgstr "Interfeisas"
 
-msgid "No network devices have been found"
-msgstr "Tinklo įrenginių nerasta"
+#, fuzzy
+msgid "Add Network"
+msgstr "Pridėti tinklą"
+
+msgid "Failed to initialize"
+msgstr "Nepavyko inicijuoti"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "Šiam skydeliui reikia NetworkManager ir GObject introspection bindings"
 
 msgid "No network devices available"
 msgstr "Nėra prieinamų tinklo įrenginių"
+
+msgid "Hostname"
+msgstr "Hosto vardas"
 
 msgid "Connected"
 msgstr "Prijungta"
@@ -767,12 +883,24 @@ msgstr "Pašalinti tinklą"
 msgid "User"
 msgstr "Vartotojas"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Paslėptas tinklas"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Tinklo pavadinimas (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Atidaryti"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Prisijungiama prie %s"
 
-msgid "Hostname"
-msgstr "Hosto vardas"
+msgid "No network devices have been found"
+msgstr "Tinklo įrenginių nerasta"
 
 msgid "Notification log empty"
 msgstr "Pranešimų žurnalas tuščias"
@@ -807,6 +935,10 @@ msgstr "Papildomas plastiko padavimo ilgis"
 msgid "Unretract Speed"
 msgstr "Įtraukimo greitis"
 
+#, fuzzy
+msgid "System language"
+msgstr "Sistemos kalba"
+
 msgid "Printer Connections"
 msgstr "Prijungti spausdintuvai"
 
@@ -824,15 +956,6 @@ msgstr "Ar tikrai norite išjungti spausdintuvą?"
 
 msgid "Accept"
 msgstr "Patvirtinti"
-
-msgid "Host"
-msgstr "Hostas"
-
-msgid "Printer"
-msgstr "Spausdintuvas"
-
-msgid "Both"
-msgstr "Abu"
 
 msgid "Initializing printer..."
 msgstr "Printeris kraunasi..."
@@ -1106,6 +1229,28 @@ msgstr "Klipper'is pasiruošęs"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper'is išjungtas"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Papildinys įkeltas"
+msgstr[1] "Priedai įkelti"
+msgstr[2] "Papildiniai įkelti"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on neįkėlėsi"
+msgstr[1] "Add-ons neįkėlėsi"
+msgstr[2] "Add-ons nepavyko įkelti"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Įjungimas:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Išjungimas:"
 
 msgid "Waiting for Moonraker connection to close"
 msgstr "Laukiama Moonraker ryšio uždarymo"

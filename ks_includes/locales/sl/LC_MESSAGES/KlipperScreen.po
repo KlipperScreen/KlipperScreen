@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2024-04-13 16:48+0000\n"
 "Last-Translator: Dominik <dominik.sostar@gmail.com>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/klipperscreen/"
@@ -128,6 +128,10 @@ msgstr "Zakleni"
 msgid "Menu"
 msgstr "Meni"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Izgled"
+
 msgid "Icon Theme"
 msgstr "Tema ikon"
 
@@ -137,6 +141,9 @@ msgstr "Spremeni videz vmesnika"
 
 msgid "(default)"
 msgstr "(privzeto)"
+
+msgid "Printing"
+msgstr "Tiskam"
 
 msgid "Estimated Time Method"
 msgstr "Način predvidenega časa"
@@ -157,6 +164,10 @@ msgstr "Poraba filamenta"
 msgid "Slicer"
 msgstr "Slicer"
 
+#, fuzzy
+msgid "Display"
+msgstr "Prikaz"
+
 msgid "Screen Power Off Time"
 msgstr "Čas izklopa zaslona"
 
@@ -166,9 +177,6 @@ msgstr "Časovna omejitev za izklop zaslona ali napajanja"
 
 msgid "Never"
 msgstr "Nikoli"
-
-msgid "Printing"
-msgstr "Tiskam"
 
 #, fuzzy
 msgid "Timeout for screen black-out or power-off during printing"
@@ -180,6 +188,10 @@ msgstr "24 urni čas"
 #, fuzzy
 msgid "Disable for 12hs with am / pm"
 msgstr "Onemogoči za 12 ur z am/pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Vedenje"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -217,6 +229,42 @@ msgstr "Potrdite zaustavitev v sili"
 #, fuzzy
 msgid "Asks for confirmation before stopping"
 msgstr "Zahteva potrditev pred ustavitvijo"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Dejanje izklopa"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "Preskoči potrditev in izklopi izbrani cilj. Med tiskanjem vedno vpraša"
+
+#, fuzzy
+msgid "Ask"
+msgstr "Vprašaj"
+
+msgid "Host"
+msgstr "Gostitelj"
+
+msgid "Printer"
+msgstr "Tiskalnik"
+
+#, fuzzy
+msgid "Both"
+msgstr "Oboje"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Ponovni zagon dejanja"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Preskoči potrditev in ponovno zažene izbrani cilj. Med tiskanjem vedno "
+"vpraša."
 
 msgid "Hide sensors in Temp."
 msgstr "Skrij senzorje v temp."
@@ -285,6 +333,23 @@ msgstr[1] "sekundi"
 msgstr[2] "sekund"
 msgstr[3] "sekund"
 
+#, fuzzy
+msgid "Others"
+msgstr "Ostali"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Omogoči dodatke"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Zažene kodo tretjih oseb iz mape addons ob zagonu. Dodajalov ne zagotavljajo "
+"ali pregledujejo razvijalci KlipperScreen. Učinkuje po ponovnem zagonu."
+
 msgid "Invert X"
 msgstr "Zrcali X"
 
@@ -317,6 +382,45 @@ msgstr[1] "minuti"
 msgstr[2] "minute"
 msgstr[3] "minut"
 
+msgid "Invalid password"
+msgstr "Napačno geslo"
+
+#, fuzzy
+msgid "Insufficient privileges"
+msgstr "Neustrezne pravice"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s ni upravljan s strani NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Skeniranje je poteklo"
+
+#, fuzzy
+msgid "Network not found"
+msgstr "Omrežje ni najdeno"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Povezava je časovno potekla"
+
+#, fuzzy
+msgid "Connection failed"
+msgstr "Povezava ni uspela"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Neveljavno ime omrežja"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Neveljaven varnostni tip"
+
+#, fuzzy
+msgid "Network disconnected"
+msgstr "Omrežje preklicano"
+
 #, fuzzy
 msgid "Temperature too low to extrude"
 msgstr "Temperatura prenizka za ekstruzijo"
@@ -339,27 +443,16 @@ msgstr[2] "dni"
 msgstr[3] "dni"
 
 #, fuzzy
-msgid "Network not found"
-msgstr "Omrežje ni najdeno"
-
-#, fuzzy
 msgid "Unknown security type"
 msgstr "Neznana vrsta varnosti"
-
-#, fuzzy
-msgid "Insufficient privileges"
-msgstr "Neustrezne pravice"
-
-msgid "Invalid password"
-msgstr "Napačno geslo"
 
 #, fuzzy
 msgid "Couldn't add network"
 msgstr "Ni mogoče dodati omrežja"
 
 #, fuzzy
-msgid "Failed to delete connection"
-msgstr "Brisanje povezave ni uspelo"
+msgid "Failed to delete"
+msgstr "Brisanje ni uspelo"
 
 msgid "Starting WiFi Association"
 msgstr "Zagon povezave WiFi"
@@ -375,14 +468,6 @@ msgstr "Pridobivanje naslova IP"
 #, fuzzy
 msgid "Network connected"
 msgstr "Omrežje povezano"
-
-#, fuzzy
-msgid "Network disconnected"
-msgstr "Omrežje preklicano"
-
-#, fuzzy
-msgid "Connection failed"
-msgstr "Povezava ni uspela"
 
 msgid "No mesh has been loaded"
 msgstr "Mreža ni naložena"
@@ -446,6 +531,10 @@ msgstr "Umerite"
 msgid "Clear"
 msgstr "Počisti"
 
+#, fuzzy
+msgid "None"
+msgstr "Nič"
+
 msgid "Profile Name:"
 msgstr "Ime profila:"
 
@@ -454,6 +543,14 @@ msgstr "Shrani"
 
 msgid "Calibrating"
 msgstr "Umerjam"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Prepiši mrežni profil %(target)s s %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Izbriši profil mreže?"
 
 #, fuzzy
 msgid "WebRTC is not supported by the backend trying Stream"
@@ -576,8 +673,12 @@ msgid "Nozzle diameter"
 msgstr "Premer konice"
 
 #, fuzzy
-msgid "Last Duration"
-msgstr "Zadnja trajanja"
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Zadnje trajanje"
 
 msgid "Rename/Move:"
 msgstr "Preimenuj/Premakni:"
@@ -756,6 +857,10 @@ msgstr "Zaženite kalibracijo PID za:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "Lahko traja več kot 5 minut, odvisno od moči grelnika."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Zaženi MPC kalibracijo za:"
+
 msgid "Temp (°C)"
 msgstr "Temperatura (°C)"
 
@@ -802,20 +907,29 @@ msgstr "Preveri končna stikala"
 msgid "Invalid position"
 msgstr "Neveljaven položaj"
 
-#, fuzzy
-msgid "Failed to initialize"
-msgstr "Inicializacija ni uspela"
-
 msgid "Interface"
 msgstr "Vmesnik"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Ni bilo najdeno nobene mrežne naprave"
+msgid "Add Network"
+msgstr "Dodaj omrežje"
+
+#, fuzzy
+msgid "Failed to initialize"
+msgstr "Inicializacija ni uspela"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr ""
+"Ta plošča potrebuje NetworkManager in njegove GObject-jeve introspekcijske "
+"vezave"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Ni mrežnih naprav na voljo"
+
+msgid "Hostname"
+msgstr "Ime gostitelja"
 
 msgid "Connected"
 msgstr "Povezano"
@@ -843,12 +957,25 @@ msgstr "Odstrani omrežje"
 msgid "User"
 msgstr "Uporabnik"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Skrito omrežje"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Ime omrežja (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Odpri"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Povezujem s/z %s"
 
-msgid "Hostname"
-msgstr "Ime gostitelja"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Ni bilo najdeno nobene mrežne naprave"
 
 msgid "Notification log empty"
 msgstr "Dnevnik obvestil je prazen"
@@ -889,6 +1016,10 @@ msgstr "Odstrani dodatno dolžino"
 msgid "Unretract Speed"
 msgstr "Hitrost ne-umik"
 
+#, fuzzy
+msgid "System language"
+msgstr "Sistemski jezik"
+
 msgid "Printer Connections"
 msgstr "Povezave tiskalnika"
 
@@ -907,16 +1038,6 @@ msgstr "Ali ste prepričani da želite zaustaviti sistem?"
 
 msgid "Accept"
 msgstr "Sprejmi"
-
-msgid "Host"
-msgstr "Gostitelj"
-
-msgid "Printer"
-msgstr "Tiskalnik"
-
-#, fuzzy
-msgid "Both"
-msgstr "Oboje"
 
 msgid "Initializing printer..."
 msgstr "Inicializacija tiskalnika ..."
@@ -1234,6 +1355,30 @@ msgstr "Klipper se skuša zagnati"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper se je ugasnil"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Dodatek naložen"
+msgstr[1] "Naložene razširitve"
+msgstr[2] "Dodatki naloženi"
+msgstr[3] "Dodatki naloženi"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Dodatek ni uspel naložiti"
+msgstr[1] "Dodatki niso uspeli naložiti"
+msgstr[2] "Dodatki se niso naložili"
+msgstr[3] "Dodatki niso naloženi"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Vklapljanje:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Izklapljanje:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

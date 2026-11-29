@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2026-01-10 23:01+0000\n"
 "Last-Translator: Joe <alawadhi3000@hotmail.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/klipperscreen/"
@@ -125,6 +125,10 @@ msgstr "قفل"
 msgid "Menu"
 msgstr "القائِمة"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "المظهر"
+
 msgid "Icon Theme"
 msgstr "موضوع الأيقونة"
 
@@ -133,6 +137,9 @@ msgstr "يغير مظهر الواجهة"
 
 msgid "(default)"
 msgstr "(افتراضي)"
+
+msgid "Printing"
+msgstr "طباعة"
 
 msgid "Estimated Time Method"
 msgstr "طريقة الوقت المقدر"
@@ -152,6 +159,10 @@ msgstr "الخيوط المستخدمة"
 msgid "Slicer"
 msgstr "برنامج التقطيع"
 
+#, fuzzy
+msgid "Display"
+msgstr "عرض"
+
 msgid "Screen Power Off Time"
 msgstr "وقت إيقاف تشغيل الشاشة"
 
@@ -161,9 +172,6 @@ msgstr "مهلة انقطاع الشاشة أو انقطاع التيار الك
 msgid "Never"
 msgstr "أبداً"
 
-msgid "Printing"
-msgstr "طباعة"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "مهلة انقطاع الشاشة أو إيقاف التشغيل أثناء الطباعة"
 
@@ -172,6 +180,10 @@ msgstr "وقت 24 ساعة"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "تعطيل لمدة 12 ساعة مع صباحا / مساء"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "السلوك"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -207,6 +219,39 @@ msgstr "تأكيد التوقف الطارئ"
 
 msgid "Asks for confirmation before stopping"
 msgstr "طلب تأكيد قبل التوقف"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "إجراء إيقاف التشغيل"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr "يتخطى التأكيد ويوقف الهدف المحدد. يُسأل دائمًا أثناء الطباعة"
+
+#, fuzzy
+msgid "Ask"
+msgstr "اسأل"
+
+msgid "Host"
+msgstr "مضيف"
+
+msgid "Printer"
+msgstr "الطابعة"
+
+msgid "Both"
+msgstr "كلاهما"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "إعادة تشغيل الإجراء"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr "يتجاوز التأكيد ويعيد تشغيل الهدف المحدد. يسأل دائمًا أثناء الطباعة"
 
 msgid "Hide sensors in Temp."
 msgstr "إخفاء جهاز استشعار درجة الحرارة."
@@ -267,6 +312,23 @@ msgstr[3] "ثواني"
 msgstr[4] "ثواني"
 msgstr[5] "ثوانٍ"
 
+#, fuzzy
+msgid "Others"
+msgstr "آخرون"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "تفعيل الإضافات"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"تشغيل أكواد أطراف ثالثة من مجلد الإضافات عند بدء التشغيل. الإضافات لا تُقدَّم "
+"ولا تُراجع من مطوّري KlipperScreen. يدخل حيّز التنفيذ بعد إعادة التشغيل."
+
 msgid "Invert X"
 msgstr "عكس X"
 
@@ -303,6 +365,41 @@ msgstr[3] "دقائق"
 msgstr[4] "دقيقة"
 msgstr[5] "دقائق"
 
+msgid "Invalid password"
+msgstr "كلمة سر غير صالحة"
+
+msgid "Insufficient privileges"
+msgstr "امتيازات غير كافية"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s غير مُدار بواسطة NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "انتهت مهلة المسح"
+
+msgid "Network not found"
+msgstr "لم يتم العثور على الشبكة"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "انتهت مهلة الاتصال"
+
+msgid "Connection failed"
+msgstr "فشل الاتصال"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "اسم شبكة غير صالح"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "نوع أمان غير صالح"
+
+msgid "Network disconnected"
+msgstr "الشبكة غير متصلة"
+
 msgid "Temperature too low to extrude"
 msgstr "درجة الحرارة قليلة جدا لبدء التدفق"
 
@@ -324,23 +421,15 @@ msgstr[3] "أيام"
 msgstr[4] "أيام"
 msgstr[5] "أيام"
 
-msgid "Network not found"
-msgstr "لم يتم العثور على الشبكة"
-
 msgid "Unknown security type"
 msgstr "نوع أمان غير معروف"
-
-msgid "Insufficient privileges"
-msgstr "امتيازات غير كافية"
-
-msgid "Invalid password"
-msgstr "كلمة سر غير صالحة"
 
 msgid "Couldn't add network"
 msgstr "لا يمكن إضافة شبكة"
 
-msgid "Failed to delete connection"
-msgstr "فشل في حذف الاتصال"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "فشل في الحذف"
 
 #, fuzzy
 msgid "Starting WiFi Association"
@@ -354,12 +443,6 @@ msgstr "الحصول على عنوان IP"
 
 msgid "Network connected"
 msgstr "متصل بالشبكة"
-
-msgid "Network disconnected"
-msgstr "الشبكة غير متصلة"
-
-msgid "Connection failed"
-msgstr "فشل الاتصال"
 
 msgid "No mesh has been loaded"
 msgstr "لم يتم تحميل أي شبكة"
@@ -416,6 +499,10 @@ msgstr "معايرة"
 msgid "Clear"
 msgstr "ازال"
 
+#, fuzzy
+msgid "None"
+msgstr "بدون"
+
 msgid "Profile Name:"
 msgstr "اسم الملف:"
 
@@ -424,6 +511,14 @@ msgstr "حفظ"
 
 msgid "Calibrating"
 msgstr "يضبط"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "استبدال ملف شبكة %(target)s بملف %(source)s؟"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "حذف ملف الشبكة؟"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC غير مدعوم من قبل الواجهة الخلفية التي تحاول البث"
@@ -536,8 +631,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "قطر الفوهة"
 
-msgid "Last Duration"
-msgstr "المدة الأخيرة"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"المدة الأخيرة"
 
 msgid "Rename/Move:"
 msgstr "إعادة تسمية/نقل:"
@@ -710,6 +810,10 @@ msgstr "بدء معايرة PID:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "قد يستغرق الأمر أكثر من 5 دقائق اعتمادا على طاقة السخان."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "بدء معايرة MPC لـ:"
+
 msgid "Temp (°C)"
 msgstr "الحرارة (°م)"
 
@@ -752,19 +856,26 @@ msgstr "استعلام عن Endstops"
 msgid "Invalid position"
 msgstr "موضع غير صالح"
 
-msgid "Failed to initialize"
-msgstr "فشل في التهيئة"
-
 msgid "Interface"
 msgstr "واجهه المستخدم"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "لم يتم العثور على أجهزة شبكة"
+msgid "Add Network"
+msgstr "إضافة شبكة"
+
+msgid "Failed to initialize"
+msgstr "فشل في التهيئة"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "هذه اللوحة تتطلب NetworkManager وروابط GObject introspection"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "لا توجد أجهزة شبكة متاحة"
+
+msgid "Hostname"
+msgstr "اسم المضيف"
 
 msgid "Connected"
 msgstr "متصل"
@@ -788,12 +899,25 @@ msgstr "قم بإزالة الشبكة"
 msgid "User"
 msgstr "المستخدم"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "شبكة مخفية"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "اسم الشبكة (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "فتح"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "التواصل مع %s"
 
-msgid "Hostname"
-msgstr "اسم المضيف"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "لم يتم العثور على أجهزة شبكة"
 
 msgid "Notification log empty"
 msgstr "سجل الإشعارات فارغ"
@@ -828,6 +952,10 @@ msgstr "طول الإضافة الإضافي"
 msgid "Unretract Speed"
 msgstr "سرعة إلغاء التراجع"
 
+#, fuzzy
+msgid "System language"
+msgstr "لغة النظام"
+
 msgid "Printer Connections"
 msgstr "اتصال الطابعة"
 
@@ -845,15 +973,6 @@ msgstr "هل أنت متأكد أنك تريد إغلاق النظام؟?"
 
 msgid "Accept"
 msgstr "قبول"
-
-msgid "Host"
-msgstr "مضيف"
-
-msgid "Printer"
-msgstr "الطابعة"
-
-msgid "Both"
-msgstr "كلاهما"
 
 msgid "Initializing printer..."
 msgstr "تهيئة الطابعة..."
@@ -1162,6 +1281,34 @@ msgstr "يحاول Klipper البدء"
 
 msgid "Klipper has shutdown"
 msgstr "تم إغلاق Klipper"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "لا إضافات محمّلة"
+msgstr[1] "الإضافات محمّلة"
+msgstr[2] "الإضافات محمّلات"
+msgstr[3] "إضافات محمّلة"
+msgstr[4] "إضافات محملة"
+msgstr[5] "إضافات محمّلات"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "فشل تحميل الإضافة"
+msgstr[1] "الإضافات فشلت في التحميل"
+msgstr[2] "فشلت الإضافات في التحميل"
+msgstr[3] "فشل تحميل الإضافات"
+msgstr[4] "فشلت الإضافات في التحميل"
+msgstr[5] "فشلت الإضافات في التحميل"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "قيد التشغيل:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "إيقاف التشغيل:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

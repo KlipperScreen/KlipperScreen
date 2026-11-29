@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2024-11-29 19:00+0000\n"
 "Last-Translator: \"Zs.Antal\" <antonio092130@icloud.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/klipperscreen/"
@@ -120,6 +120,10 @@ msgstr "Zár"
 msgid "Menu"
 msgstr "Menü"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Megjelenés"
+
 msgid "Icon Theme"
 msgstr "Ikon téma"
 
@@ -128,6 +132,9 @@ msgstr "Megváltoztatja a felület kinézetét"
 
 msgid "(default)"
 msgstr "(alapértelmezett)"
+
+msgid "Printing"
+msgstr "Nyomtatás"
 
 msgid "Estimated Time Method"
 msgstr "Becsült idő módszer"
@@ -147,6 +154,10 @@ msgstr "Használt nyomtatószál"
 msgid "Slicer"
 msgstr "Szeletelő"
 
+#, fuzzy
+msgid "Display"
+msgstr "Kijelző"
+
 msgid "Screen Power Off Time"
 msgstr "Kijelző kikapcsolási ideje"
 
@@ -155,9 +166,6 @@ msgstr "A képernyő elsötétítés / kikapcsolás időkorlátja"
 
 msgid "Never"
 msgstr "Soha"
-
-msgid "Printing"
-msgstr "Nyomtatás"
 
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr ""
@@ -168,6 +176,10 @@ msgstr "24 órás idő"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "Letiltás 12 órára am / pm"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Viselkedés"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -203,6 +215,43 @@ msgstr "Vészleállítás megerősítése"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Megállítás előtt megerősítést kér"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Leállítási művelet"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Kihagyja a megerősítést, és leállítja a kiválasztott célt. Nyomtatás közben "
+"mindig kérdez."
+
+#, fuzzy
+msgid "Ask"
+msgstr "Kérdezz"
+
+msgid "Host"
+msgstr "Gazdagép"
+
+msgid "Printer"
+msgstr "Nyomtató"
+
+msgid "Both"
+msgstr "Mindkettő"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Művelet újraindítása"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Megerősítés nélkül újraindítja a kiválasztott célpontot. Nyomtatás közben "
+"mindig megkérdezi."
 
 msgid "Hide sensors in Temp."
 msgstr "Hőfok szenzorok elrejtése"
@@ -259,6 +308,24 @@ msgid_plural "seconds"
 msgstr[0] "másodperc"
 msgstr[1] "másodperc"
 
+#, fuzzy
+msgid "Others"
+msgstr "Egyéb"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Bővítmények engedélyezése"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Indításkor futtatja az addons mappában lévő külső kódot. A bővítményeket nem "
+"a KlipperScreen fejlesztői biztosítják vagy ellenőrzik. Újraindítás után "
+"érvényesül."
+
 msgid "Invert X"
 msgstr "Fordított X"
 
@@ -287,6 +354,41 @@ msgid_plural "minutes"
 msgstr[0] "perc"
 msgstr[1] "perc"
 
+msgid "Invalid password"
+msgstr "Érvénytelen jelszó"
+
+msgid "Insufficient privileges"
+msgstr "Elégtelen jogosultságok"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s nem kezelve a NetworkManager által"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Szkennelés időtúllépése"
+
+msgid "Network not found"
+msgstr "Nem található hálózat"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Kapcsolat időtúllépése"
+
+msgid "Connection failed"
+msgstr "Kapcsolat sikertelen"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Érvénytelen hálózati név"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Érvénytelen biztonsági típus"
+
+msgid "Network disconnected"
+msgstr "A hálózat szétkapcsolt"
+
 msgid "Temperature too low to extrude"
 msgstr "Extrudálási hőmérséklet túl alacsony"
 
@@ -304,23 +406,15 @@ msgid_plural "days"
 msgstr[0] "nap"
 msgstr[1] "napok"
 
-msgid "Network not found"
-msgstr "Nem található hálózat"
-
 msgid "Unknown security type"
 msgstr "Ismeretlen biztonsági típus"
-
-msgid "Insufficient privileges"
-msgstr "Elégtelen jogosultságok"
-
-msgid "Invalid password"
-msgstr "Érvénytelen jelszó"
 
 msgid "Couldn't add network"
 msgstr "Nem tudtam hozzáadni a hálózatot"
 
-msgid "Failed to delete connection"
-msgstr "Nem sikerült törölni a kapcsolatot"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Nem sikerült törölni"
 
 msgid "Starting WiFi Association"
 msgstr "A WiFi társítás elindítása"
@@ -333,12 +427,6 @@ msgstr "IP-cím beszerzése"
 
 msgid "Network connected"
 msgstr "Hálózat csatlakoztatva"
-
-msgid "Network disconnected"
-msgstr "A hálózat szétkapcsolt"
-
-msgid "Connection failed"
-msgstr "Kapcsolat sikertelen"
 
 msgid "No mesh has been loaded"
 msgstr "Nincs háló betöltve"
@@ -395,6 +483,10 @@ msgstr "Kalibrálás"
 msgid "Clear"
 msgstr "Tisztítás"
 
+#, fuzzy
+msgid "None"
+msgstr "Nincs"
+
 msgid "Profile Name:"
 msgstr "Profil név:"
 
@@ -403,6 +495,15 @@ msgstr "Mentés"
 
 msgid "Calibrating"
 msgstr "Kalibrálás"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr ""
+"Felülírja a(z) %(target)s hálóprofilját a(z) %(source)s hálóprofil(l)al?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Mesh profil törlése?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "A WebRTC-t a Streamet próbáló háttérrendszer nem támogatja"
@@ -515,8 +616,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Fúvóka átmérő"
 
-msgid "Last Duration"
-msgstr "Utolsó időtartam"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Utolsó időtartam"
 
 msgid "Rename/Move:"
 msgstr "Átnevez/Áthelyez:"
@@ -689,6 +795,10 @@ msgstr "PID-kalibráció kezdeményezése:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "A fűtés teljesítményétől függően több mint 5 percig tarthat."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "MPC kalibráció indítása:"
+
 msgid "Temp (°C)"
 msgstr "Hőfok (°C)"
 
@@ -732,19 +842,27 @@ msgstr "Endstopok lekérdezése"
 msgid "Invalid position"
 msgstr "Érvénytelen pozíció"
 
-msgid "Failed to initialize"
-msgstr "Sikertelen inicializálás"
-
 msgid "Interface"
 msgstr "Felület"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Nem található hálózati eszközök"
+msgid "Add Network"
+msgstr "Hálózat hozzáadása"
+
+msgid "Failed to initialize"
+msgstr "Sikertelen inicializálás"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr ""
+"A panelhez NetworkManager és GObject-introspecciós kötések szükségesek."
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Nincsenek elérhető hálózati eszközök"
+
+msgid "Hostname"
+msgstr "Gazdanév"
 
 msgid "Connected"
 msgstr "Csatlakoztatva"
@@ -768,12 +886,25 @@ msgstr "Hálózat eltávolítása"
 msgid "User"
 msgstr "Felhasználó"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Rejtett hálózat"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Hálózat neve (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Nyitás"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Csatlakozás %s"
 
-msgid "Hostname"
-msgstr "Gazdanév"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Nem található hálózati eszközök"
 
 msgid "Notification log empty"
 msgstr "Értesítési napló üres"
@@ -808,6 +939,10 @@ msgstr "Extra visszahúzás hossza"
 msgid "Unretract Speed"
 msgstr "Visszahúzási sebesség"
 
+#, fuzzy
+msgid "System language"
+msgstr "Rendszernyelv"
+
 msgid "Printer Connections"
 msgstr "Nyomtató csatlakozások"
 
@@ -825,15 +960,6 @@ msgstr "Biztos, hogy le szeretnéd állítani a rendszert?"
 
 msgid "Accept"
 msgstr "Elfogad"
-
-msgid "Host"
-msgstr "Gazdagép"
-
-msgid "Printer"
-msgstr "Nyomtató"
-
-msgid "Both"
-msgstr "Mindkettő"
 
 msgid "Initializing printer..."
 msgstr "Nyomtató inicializálása..."
@@ -1134,6 +1260,26 @@ msgstr "A Klipper megpróbál elindulni"
 
 msgid "Klipper has shutdown"
 msgstr "A Klipper leállt"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on betöltve"
+msgstr[1] "Bővítmények betöltve"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on betöltése sikertelen"
+msgstr[1] "Bővítmények nem töltődtek be"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Bekapcsolás:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Kikapcsolás:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"

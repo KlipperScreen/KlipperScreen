@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
 "PO-Revision-Date: 2025-03-15 11:32+0000\n"
 "Last-Translator: Giadej <Giadej@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/klipperscreen/"
@@ -120,6 +120,10 @@ msgstr "Blocca"
 msgid "Menu"
 msgstr "Menù"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Appearance"
+
 msgid "Icon Theme"
 msgstr "Tema icone"
 
@@ -128,6 +132,9 @@ msgstr "Cambia l'aspetto dell'interfaccia"
 
 msgid "(default)"
 msgstr "(predefinito)"
+
+msgid "Printing"
+msgstr "In stampa"
 
 msgid "Estimated Time Method"
 msgstr "Metodo Tempo Stimato"
@@ -147,6 +154,10 @@ msgstr "Filamento Usato"
 msgid "Slicer"
 msgstr "Slicer"
 
+#, fuzzy
+msgid "Display"
+msgstr "Display"
+
 msgid "Screen Power Off Time"
 msgstr "Tempo spegnimento Schermo"
 
@@ -156,9 +167,6 @@ msgstr "Timeout per oscurare o spegnere lo schermo"
 msgid "Never"
 msgstr "Mai"
 
-msgid "Printing"
-msgstr "In stampa"
-
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "Timeout per oscurare o spegnere lo schermo durante la stampa"
 
@@ -167,6 +175,10 @@ msgstr "24 ore"
 
 msgid "Disable for 12hs with am / pm"
 msgstr "Disattiva am/pm per formato 12 ore"
+
+#, fuzzy
+msgid "Behaviour"
+msgstr "Comportamento"
 
 #, fuzzy
 msgid "Action bar Shortcut"
@@ -202,6 +214,43 @@ msgstr "Conferma Arresto di Emergenza"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Chiedi conferma prima di interrompere"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Azione di spegnimento"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Salta la conferma e spegne il target selezionato. Chiede sempre durante la "
+"stampa"
+
+#, fuzzy
+msgid "Ask"
+msgstr "Fragen"
+
+msgid "Host"
+msgstr "Host"
+
+msgid "Printer"
+msgstr "Stampante"
+
+msgid "Both"
+msgstr "Entrambi"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "Riavvia azione"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Salta la conferma e riavvia il target selezionato. Chiede sempre durante la "
+"stampa"
 
 msgid "Hide sensors in Temp."
 msgstr "Nascondi sensori in Temp."
@@ -259,6 +308,24 @@ msgid_plural "seconds"
 msgstr[0] "secondo"
 msgstr[1] "secondi"
 
+#, fuzzy
+msgid "Others"
+msgstr "Altri"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Abilita Add-ons"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Führt beim Start Drittanbieter-Code aus dem Addons-Ordner aus. Add-ons "
+"werden nicht von den KlipperScreen-Entwicklern bereitgestellt oder geprüft. "
+"Gilt nach einem Neustart."
+
 msgid "Invert X"
 msgstr "Inverti X"
 
@@ -287,6 +354,41 @@ msgid_plural "minutes"
 msgstr[0] "minuto"
 msgstr[1] "minuti"
 
+msgid "Invalid password"
+msgstr "Password non valida"
+
+msgid "Insufficient privileges"
+msgstr "Privilegi insufficienti"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s non è gestito da NetworkManager"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Scan scaduto"
+
+msgid "Network not found"
+msgstr "Rete non trovata"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Connessione scaduta"
+
+msgid "Connection failed"
+msgstr "Connessione fallita"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Nome rete non valido"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "无效的安全类型"
+
+msgid "Network disconnected"
+msgstr "Rete disconnessa"
+
 msgid "Temperature too low to extrude"
 msgstr "Temperatura troppo bassa per estrudere"
 
@@ -304,23 +406,15 @@ msgid_plural "days"
 msgstr[0] "giorno"
 msgstr[1] "giorni"
 
-msgid "Network not found"
-msgstr "Rete non trovata"
-
 msgid "Unknown security type"
 msgstr "Tipo di sicurezza sconosciuto"
-
-msgid "Insufficient privileges"
-msgstr "Privilegi insufficienti"
-
-msgid "Invalid password"
-msgstr "Password non valida"
 
 msgid "Couldn't add network"
 msgstr "Impossibile aggiungere la rete"
 
-msgid "Failed to delete connection"
-msgstr "Cancellazione della connessione fallita"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Eliminazione non riuscita"
 
 msgid "Starting WiFi Association"
 msgstr "Avvio Associazione WiFi"
@@ -333,12 +427,6 @@ msgstr "Ottieni indirizzo IP"
 
 msgid "Network connected"
 msgstr "Rete connessa"
-
-msgid "Network disconnected"
-msgstr "Rete disconnessa"
-
-msgid "Connection failed"
-msgstr "Connessione fallita"
 
 msgid "No mesh has been loaded"
 msgstr "Nessuna besh_mesh caricata"
@@ -395,6 +483,10 @@ msgstr "Calibra"
 msgid "Clear"
 msgstr "Pulisci"
 
+#, fuzzy
+msgid "None"
+msgstr "Nessuno"
+
 msgid "Profile Name:"
 msgstr "Nome Profilo:"
 
@@ -403,6 +495,14 @@ msgstr "Salva"
 
 msgid "Calibrating"
 msgstr "Calibrazione"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "Sovrascrivere profilo mesh %(target)s con %(source)s?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Elimina profilo mesh?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC non è supportato dal backend che sta tentando lo stream"
@@ -515,8 +615,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Diametro Ugello"
 
-msgid "Last Duration"
-msgstr "Ultima durata"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Ultima durata"
 
 msgid "Rename/Move:"
 msgstr "Rinomina/Sposta:"
@@ -690,6 +795,10 @@ msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ""
 "Potrebbero volerci più di 5 min. a seconda della potenza del riscaldatore."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "Avvia calibrazione MPC per:"
+
 msgid "Temp (°C)"
 msgstr "Temperatura (°C)"
 
@@ -732,19 +841,27 @@ msgstr "Interroga finecorsa"
 msgid "Invalid position"
 msgstr "Posizione non valida"
 
-msgid "Failed to initialize"
-msgstr "Inizializzazione fallita"
-
 msgid "Interface"
 msgstr "Interfaccia"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Nessun dispositivo di rete trovato"
+msgid "Add Network"
+msgstr "Aggiungi rete"
+
+msgid "Failed to initialize"
+msgstr "Inizializzazione fallita"
+
+#, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr ""
+"Questo pannello richiede NetworkManager e GObject introspection bindings"
 
 #, fuzzy
 msgid "No network devices available"
 msgstr "Nessun dispositivo di rete disponibile"
+
+msgid "Hostname"
+msgstr "Hostname"
 
 msgid "Connected"
 msgstr "Connesso"
@@ -768,12 +885,25 @@ msgstr "Rimuovi rete"
 msgid "User"
 msgstr "Utente"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Rete nascosta"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Nome rete (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Apri"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "Connessione a %s"
 
-msgid "Hostname"
-msgstr "Hostname"
+#, fuzzy
+msgid "No network devices have been found"
+msgstr "Nessun dispositivo di rete trovato"
 
 msgid "Notification log empty"
 msgstr "Log notifiche vuoto"
@@ -808,6 +938,10 @@ msgstr "Lunghezza Extra De-Retrazione"
 msgid "Unretract Speed"
 msgstr "Velocità De-Retrazione"
 
+#, fuzzy
+msgid "System language"
+msgstr "Lingua di sistema"
+
 msgid "Printer Connections"
 msgstr "Connessioni Stampante"
 
@@ -825,15 +959,6 @@ msgstr "Sei sicuro di voler spegnere il sistema?"
 
 msgid "Accept"
 msgstr "Accetta"
-
-msgid "Host"
-msgstr "Host"
-
-msgid "Printer"
-msgstr "Stampante"
-
-msgid "Both"
-msgstr "Entrambi"
 
 msgid "Initializing printer..."
 msgstr "Inizializzazione stampante..."
@@ -1134,6 +1259,26 @@ msgstr "Klipper sta tentando di avviarsi"
 
 msgid "Klipper has shutdown"
 msgstr "Klipper si è spento"
+
+#, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Add-on loaded"
+msgstr[1] "Add-ons loaded"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on failed to load"
+msgstr[1] "Add-ons konnten nicht geladen werden"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Accensione:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Spegnimento:"
 
 #, fuzzy
 msgid "Waiting for Moonraker connection to close"
