@@ -115,6 +115,9 @@ class Panel(ScreenPanel):
         self.profiles[profile]["row"].get_style_context().add_class("button_active")
         self.update_graph(profile=profile)
         self.buttons["clear"].set_sensitive(True)
+        for widgets in self.profiles.values():
+            if widgets["save"] is not None:
+                widgets["save"].set_sensitive(True)
 
     def on_profile_toggled(self, widget, profile):
         if widget.get_active() and profile != self.active_mesh:
@@ -168,6 +171,7 @@ class Panel(ScreenPanel):
             "delete": self._gtk.Button("delete", None, "color2", self.bts),
         }
         buttons["save"].connect("clicked", self.send_save_mesh, profile)
+        buttons["save"].set_sensitive(self.active_mesh is not None)
         buttons["delete"].connect("clicked", self.send_remove_mesh, profile)
 
         for b in buttons.values():
@@ -254,6 +258,9 @@ class Panel(ScreenPanel):
         self.profiles[""]["name"].set_active(True)
         self.update_graph()
         self.buttons["clear"].set_sensitive(False)
+        for widgets in self.profiles.values():
+            if widgets["save"] is not None:
+                widgets["save"].set_sensitive(False)
         self.remove_create()
 
     def _get_position(self, profile):
@@ -332,6 +339,8 @@ class Panel(ScreenPanel):
         )
 
     def send_save_mesh(self, widget, profile):
+        if self.active_mesh is None:
+            return
         self._screen._confirm_send_action(
             widget,
             _("Overwrite %(target)s mesh profile with %(source)s?")
@@ -344,11 +353,16 @@ class Panel(ScreenPanel):
         )
 
     def send_remove_mesh(self, widget, profile):
+        def on_confirm():
+            self.pending_removals.add(profile)
+            if profile == self.active_mesh:
+                self.send_clear_mesh(None)
+            self.remove_profile(profile)
+
         self._screen._confirm_send_action(
             widget,
             _("Delete mesh profile?") + "\n\n" + GLib.markup_escape_text(profile),
             "printer.gcode.script",
             {"script": KlippyGcodes.bed_mesh_remove(profile)},
+            on_confirm=on_confirm,
         )
-        self.pending_removals.add(profile)
-        self.remove_profile(profile)
