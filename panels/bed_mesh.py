@@ -83,9 +83,9 @@ class Panel(ScreenPanel):
         self.content.add(self.labels["main_grid"])
 
     def activate(self):
-        self.load_meshes()
         with contextlib.suppress(KeyError):
             self.activate_mesh(self._printer.get_stat("bed_mesh", "profile_name"))
+        self.load_meshes()
         GLib.idle_add(self._scroll_to_active)
 
     def _scroll_to_active(self):
@@ -99,9 +99,6 @@ class Panel(ScreenPanel):
         if not profile:
             logging.info("Clearing active profile")
             self._clear_profile()
-            return
-        if profile in self.pending_removals:
-            # Stale status: we are deleting this profile; do not re-add it.
             return
         if self.active_mesh is not None:
             self.profiles[self.active_mesh]["row"].get_style_context().remove_class("button_active")
@@ -211,13 +208,22 @@ class Panel(ScreenPanel):
 
     def load_meshes(self):
         bm_profiles = self._printer.get_stat("bed_mesh", "profiles")
+        self.pending_removals = {p for p in self.pending_removals if p in bm_profiles}
         for prof in bm_profiles:
             if prof not in self.profiles and prof not in self.pending_removals:
                 self.add_profile(prof)
+        # Klipper keeps a deleted profile's mesh loaded, so its row stays until another
+        # mesh is loaded or the mesh is cleared, matching Mainsail and Fluidd.
         for prof in list(self.profiles):
-            if prof and prof not in bm_profiles:
+            if not prof or prof == self.active_mesh:
+                continue
+            if prof not in bm_profiles or prof in self.pending_removals:
                 self.remove_profile(prof)
-        self.pending_removals = {p for p in self.pending_removals if p in bm_profiles}
+        for prof, widgets in self.profiles.items():
+            if widgets["delete"] is not None:
+                widgets["delete"].set_sensitive(
+                    prof in bm_profiles and prof not in self.pending_removals
+                )
 
     def process_update(self, action, data):
         if action != "notify_status_update":
@@ -307,6 +313,7 @@ class Panel(ScreenPanel):
 
     def create_profile(self, widget):
         name = self.labels["profile_name"].get_text()
+        self.pending_removals.discard(name)
         if self.active_mesh is None:
             self.calibrate_mesh(widget)
 
@@ -350,14 +357,13 @@ class Panel(ScreenPanel):
             },
             "printer.gcode.script",
             {"script": KlippyGcodes.bed_mesh_save(profile)},
+            on_confirm=lambda: self.pending_removals.discard(profile),
         )
 
     def send_remove_mesh(self, widget, profile):
         def on_confirm():
             self.pending_removals.add(profile)
-            if profile == self.active_mesh:
-                self.send_clear_mesh(None)
-            self.remove_profile(profile)
+            self.load_meshes()
 
         self._screen._confirm_send_action(
             widget,
