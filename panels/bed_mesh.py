@@ -273,7 +273,10 @@ class Panel(ScreenPanel):
         if profile == "":
             return 0
         real = [p for p in self.profiles if p]
-        ordered = (["default"] if "default" in self.profiles else []) + sorted(real)
+        ordered = sorted(real)
+        # "default" is always listed first (before the other sorted profiles)
+        if "default" in ordered:
+            ordered = ["default"] + [p for p in ordered if p != "default"]
         return ordered.index(profile) + 1
 
     def show_create_profile(self, widget):
