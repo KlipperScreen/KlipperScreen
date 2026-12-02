@@ -186,6 +186,9 @@ class Panel(ScreenPanel):
             self.timeFormat = "%Y-%m-%d %I:%M %p"
         self.active_spool_id = None
         SpoolmanSpool.theme_path = screen.theme
+        # The icon SVG is cached at class level; drop it so a theme switch
+        # (which reinitializes this panel) picks up the new theme's spool.svg.
+        SpoolmanSpool._spool_icon = None
         GObject.type_register(SpoolmanSpool)
         self._filters = {}
         self._model = Gtk.TreeStore(SpoolmanSpool.__gtype__)

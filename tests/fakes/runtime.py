@@ -674,107 +674,23 @@ class FakeScreen:
         with open(os.path.join(_REPO_ROOT, "styles", "base.conf")) as _cf:
             self.gtk.color_list = json.load(_cf).get("graph_colors", {})
 
-        # Style/theme state.  These stay empty until the preview tool calls
-        # load_base_styles() + change_theme() (see below); the base color_list
-        # above is enough for panel construction, and tests that don't preview
-        # never install a style provider so their layout is unchanged.
-        self.style_options = {}
-        self.base_css = ""
-        from gi.repository import Gtk
+        # Theme/style handling is delegated to the real ThemeManager so the
+        # preview harness renders with production CSS and cannot drift from
+        # screen.py.  Not applied from __init__ on purpose: installing a style
+        # provider would change every existing test's layout, and only the
+        # preview tool needs the theme applied.
+        from ks_includes.theme_manager import ThemeManager
 
-        self.style_provider = Gtk.CssProvider()
+        self.theme_manager = ThemeManager(self)
 
-    # --- theme / style: mirrors Screen.load_base_styles + change_theme so the
-    # preview tool renders the panel with the real theme CSS instead of bare
-    # Adwaita.  Not called from __init__ on purpose: installing a style provider
-    # would change every existing test's layout, and only the preview tool needs
-    # the theme applied. ---
+    # --- theme / style: thin delegates to ThemeManager (constructed in
+    # __init__), so the preview tool renders the panel with the real theme CSS
+    # instead of bare Adwaita. ---
     def load_base_styles(self):
-        import pathlib
-
-        import gi
-
-        gi.require_version("Gtk", "3.0")
-        from gi.repository import Gdk, Gtk
-
-        base_conf_path = os.path.join(_REPO_ROOT, "styles", "base.conf")
-        with open(base_conf_path) as _f:
-            self.style_options = json.load(_f)
-        self.gtk.color_list = self.style_options["graph_colors"]
-        base_css_path = os.path.join(_REPO_ROOT, "styles", "base.css")
-        self.base_css = pathlib.Path(base_css_path).read_text()
-        self.base_css = self.base_css.replace("KS_FONT_SIZE", f"{self.gtk.font_size}")
-        self.base_css = self.customize_graph_colors(self.base_css)
-        self.style_provider.load_from_data(self.base_css.encode())
-        Gtk.StyleContext.add_provider_for_screen(
-            Gdk.Screen.get_default(),
-            self.style_provider,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
-        )
-
-    def load_custom_theme(self, theme_name):
-        import pathlib
-
-        theme_dir = os.path.join(_REPO_ROOT, "styles", theme_name)
-        theme_css_path = os.path.join(theme_dir, "style.css")
-        theme_conf_path = os.path.join(theme_dir, "style.conf")
-
-        theme_css = ""
-        theme_options = {}
-
-        if os.path.exists(theme_css_path):
-            theme_css = pathlib.Path(theme_css_path).read_text()
-        if os.path.exists(theme_conf_path):
-            with open(theme_conf_path) as _f:
-                theme_options = json.load(_f)
-        return theme_css, theme_options
-
-    def customize_graph_colors(self, css_data):
-        for category, category_data in self.style_options["graph_colors"].items():
-            for i, color in enumerate(category_data["colors"], start=0):
-                if category == "extruder":
-                    class_name = (
-                        f".graph_label_{category}{i}" if i > 0 else f".graph_label_{category}"
-                    )
-                elif category == "bed":
-                    class_name = f".graph_label_heater_{category}"
-                else:
-                    class_name = f".graph_label_{category}_{i + 1}"
-                css_data += f"\n{class_name} {{ border-left-color: #{color} }}"
-        return css_data
-
-    def update_style_provider(self, theme_css):
-        import gi
-
-        gi.require_version("Gtk", "3.0")
-        from gi.repository import Gdk, Gtk
-
-        css_data = self.base_css + self.customize_graph_colors(theme_css)
-        screen = Gdk.Screen.get_default()
-        if self.style_provider:
-            Gtk.StyleContext.remove_provider_for_screen(screen, self.style_provider)
-        self.style_provider = Gtk.CssProvider()
-        self.style_provider.load_from_data(css_data.encode())
-        Gtk.StyleContext.add_provider_for_screen(
-            screen,
-            self.style_provider,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
-        )
+        self.theme_manager.load_base_styles()
 
     def change_theme(self, theme_name=None):
-        if not theme_name:
-            theme_name = self._config.get_main_config().get("theme")
-        self.gtk.update_themedir(theme_name)
-        theme_css, theme_options = self.load_custom_theme(theme_name)
-        self.style_options.update(theme_options)
-        self.gtk.color_list = self.style_options["graph_colors"]
-        self.update_style_provider(theme_css)
-        self.reload_icon_theme()
-
-    def reload_icon_theme(self):
-        self.panels_reinit = list(self.panels)
-        if self.base_panel is not None:
-            self.base_panel.reload_icons()
+        self.theme_manager.change_theme(theme_name)
 
     # --- used by panels; provided for completeness ---
     def show_popup_message(self, *args, **kwargs):
