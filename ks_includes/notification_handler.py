@@ -134,6 +134,12 @@ class NotificationHandler:
         ):
             self._screen.show_popup_message(data, from_ws=True)
         elif "SAVE_CONFIG" in data and self._screen.printer.state == "ready":
+            if any(
+                getattr(self._screen.panels.get(name), "defer_save_config_prompt", False)
+                for name in self._screen._cur_panels
+            ):
+                # Defer the prompt; the panel asks when it is exited.
+                return
             script = {"script": "SAVE_CONFIG"}
             self._screen._confirm_send_action(
                 None,

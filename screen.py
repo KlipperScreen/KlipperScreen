@@ -316,7 +316,7 @@ class KlipperScreen(Gtk.ApplicationWindow):
         requested_updates = {
             "objects": {
                 "bed_mesh": ["profile_name", "mesh_max", "mesh_min", "probed_matrix", "profiles"],
-                "configfile": ["config", "warnings"],
+                "configfile": ["config", "warnings", "save_config_pending"],
                 "display_status": ["progress", "message"],
                 "fan": ["speed"],
                 "gcode_move": [
@@ -682,29 +682,36 @@ class KlipperScreen(Gtk.ApplicationWindow):
     def _remove_all_panels(self):
         logging.debug("Removing all panels")
         while len(self._cur_panels) > 0:
-            self._remove_current_panel()
+            self._remove_current_panel(prompt_save=False)
             del self._cur_panels[-1]
         self._cur_panels.clear()
         self.screensaver.close()
         gc.collect()
 
-    def _remove_current_panel(self):
+    def _remove_current_panel(self, prompt_save=True):
         if not self._cur_panels:
             return
-        if hasattr(self.panels[self._cur_panels[-1]], "deactivate"):
-            self.panels[self._cur_panels[-1]].deactivate()
-        self.base_panel.remove(self.panels[self._cur_panels[-1]].content)
+        panel = self.panels[self._cur_panels[-1]]
+        if prompt_save and panel.defer_save_config_prompt:
+            self.prompt_save_config()
+        if hasattr(panel, "deactivate"):
+            panel.deactivate()
+        self.base_panel.remove(panel.content)
 
-    def _menu_go_back(self, widget=None, home=False):
+    def _menu_go_back(self, widget=None, home=False, prompt_save=True):
         logging.info(f"#### Menu go {'home' if home else 'back'}")
         self.remove_keyboard()
         if len(self._cur_panels) <= 1:
             return
+        deferred = False
         while len(self._cur_panels) > 1:
-            self._remove_current_panel()
+            deferred = deferred or self.panels[self._cur_panels[-1]].defer_save_config_prompt
+            self._remove_current_panel(prompt_save=False)
             del self._cur_panels[-1]
             if not home:
                 break
+        if prompt_save and deferred:
+            self.prompt_save_config()
         self.attach_panel(self._cur_panels[-1])
 
     def check_dpms_state(self):
@@ -1170,6 +1177,19 @@ class KlipperScreen(Gtk.ApplicationWindow):
             method,
             params,
             on_confirm,
+        )
+
+    def prompt_save_config(self):
+        """Ask to save pending config changes, unless printing."""
+        if not self.printer or not self.printer.save_config_pending:
+            return
+        if self.printer.state != "ready":
+            return
+        self._confirm_send_action(
+            None,
+            _("Save configuration?") + "\n\n" + _("Klipper will reboot"),
+            "printer.gcode.script",
+            {"script": "SAVE_CONFIG"},
         )
 
     def _confirm_send_action_response(self, dialog, response_id, method, params, on_confirm=None):

@@ -12,6 +12,10 @@ from ks_includes.widgets.combo import ComboBoxPlus
 
 
 class ScreenPanel:
+    # Panels setting this True defer the "Save configuration?" prompt until
+    # the panel is exited (see prompt_save_config).
+    defer_save_config_prompt = False
+
     _screen = None
     _config = None
     _files = None

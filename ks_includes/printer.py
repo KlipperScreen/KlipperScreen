@@ -35,6 +35,7 @@ class Printer:
         self.temp_devices = self.sensors = None
         self.system_info = {}
         self.warnings = []
+        self.save_config_pending = False
 
     def reinit(self, printer_info, data):
         self.config = data["configfile"]["config"]
@@ -53,6 +54,7 @@ class Printer:
         self.stop_tempstore_updates()
         self.system_info.clear()
         self.warnings = []
+        self.save_config_pending = False
         self.active_spool_id = None
         self.active_spool = None
         self.active_spool_checked = False
@@ -126,6 +128,8 @@ class Printer:
                     self.config.update(data[x]["config"])
                 if "warnings" in data[x]:
                     self.warnings = data[x]["warnings"]
+                if "save_config_pending" in data[x]:
+                    self.save_config_pending = bool(data[x]["save_config_pending"])
             if x not in self.data:
                 self.data[x] = {}
             self.data[x].update(data[x])
