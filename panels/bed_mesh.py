@@ -83,9 +83,9 @@ class Panel(ScreenPanel):
         self.content.add(self.labels["main_grid"])
 
     def activate(self):
-        self.load_meshes()
         with contextlib.suppress(KeyError):
             self.activate_mesh(self._printer.get_stat("bed_mesh", "profile_name"))
+        self.load_meshes()
         GLib.idle_add(self._scroll_to_active)
 
     def _scroll_to_active(self):
@@ -100,9 +100,6 @@ class Panel(ScreenPanel):
             logging.info("Clearing active profile")
             self._clear_profile()
             return
-        if profile in self.pending_removals:
-            # Stale status: we are deleting this profile; do not re-add it.
-            return
         if self.active_mesh is not None:
             self.profiles[self.active_mesh]["row"].get_style_context().remove_class("button_active")
         if profile not in self.profiles:
@@ -115,6 +112,9 @@ class Panel(ScreenPanel):
         self.profiles[profile]["row"].get_style_context().add_class("button_active")
         self.update_graph(profile=profile)
         self.buttons["clear"].set_sensitive(True)
+        for widgets in self.profiles.values():
+            if widgets["save"] is not None:
+                widgets["save"].set_sensitive(True)
 
     def on_profile_toggled(self, widget, profile):
         if widget.get_active() and profile != self.active_mesh:
@@ -168,6 +168,7 @@ class Panel(ScreenPanel):
             "delete": self._gtk.Button("delete", None, "color2", self.bts),
         }
         buttons["save"].connect("clicked", self.send_save_mesh, profile)
+        buttons["save"].set_sensitive(self.active_mesh is not None)
         buttons["delete"].connect("clicked", self.send_remove_mesh, profile)
 
         for b in buttons.values():
@@ -207,13 +208,22 @@ class Panel(ScreenPanel):
 
     def load_meshes(self):
         bm_profiles = self._printer.get_stat("bed_mesh", "profiles")
+        self.pending_removals = {p for p in self.pending_removals if p in bm_profiles}
         for prof in bm_profiles:
             if prof not in self.profiles and prof not in self.pending_removals:
                 self.add_profile(prof)
+        # Klipper keeps a deleted profile's mesh loaded, so its row stays until another
+        # mesh is loaded or the mesh is cleared, matching Mainsail and Fluidd.
         for prof in list(self.profiles):
-            if prof and prof not in bm_profiles:
+            if not prof or prof == self.active_mesh:
+                continue
+            if prof not in bm_profiles or prof in self.pending_removals:
                 self.remove_profile(prof)
-        self.pending_removals = {p for p in self.pending_removals if p in bm_profiles}
+        for prof, widgets in self.profiles.items():
+            if widgets["delete"] is not None:
+                widgets["delete"].set_sensitive(
+                    prof in bm_profiles and prof not in self.pending_removals
+                )
 
     def process_update(self, action, data):
         if action != "notify_status_update":
@@ -254,13 +264,19 @@ class Panel(ScreenPanel):
         self.profiles[""]["name"].set_active(True)
         self.update_graph()
         self.buttons["clear"].set_sensitive(False)
+        for widgets in self.profiles.values():
+            if widgets["save"] is not None:
+                widgets["save"].set_sensitive(False)
         self.remove_create()
 
     def _get_position(self, profile):
         if profile == "":
             return 0
         real = [p for p in self.profiles if p]
-        ordered = (["default"] if "default" in self.profiles else []) + sorted(real)
+        ordered = sorted(real)
+        # "default" is always listed first (before the other sorted profiles)
+        if "default" in ordered:
+            ordered = ["default"] + [p for p in ordered if p != "default"]
         return ordered.index(profile) + 1
 
     def show_create_profile(self, widget):
@@ -300,6 +316,7 @@ class Panel(ScreenPanel):
 
     def create_profile(self, widget):
         name = self.labels["profile_name"].get_text()
+        self.pending_removals.discard(name)
         if self.active_mesh is None:
             self.calibrate_mesh(widget)
 
@@ -332,6 +349,8 @@ class Panel(ScreenPanel):
         )
 
     def send_save_mesh(self, widget, profile):
+        if self.active_mesh is None:
+            return
         self._screen._confirm_send_action(
             widget,
             _("Overwrite %(target)s mesh profile with %(source)s?")
@@ -341,14 +360,18 @@ class Panel(ScreenPanel):
             },
             "printer.gcode.script",
             {"script": KlippyGcodes.bed_mesh_save(profile)},
+            on_confirm=lambda: self.pending_removals.discard(profile),
         )
 
     def send_remove_mesh(self, widget, profile):
+        def on_confirm():
+            self.pending_removals.add(profile)
+            self.load_meshes()
+
         self._screen._confirm_send_action(
             widget,
             _("Delete mesh profile?") + "\n\n" + GLib.markup_escape_text(profile),
             "printer.gcode.script",
             {"script": KlippyGcodes.bed_mesh_remove(profile)},
+            on_confirm=on_confirm,
         )
-        self.pending_removals.add(profile)
-        self.remove_profile(profile)
