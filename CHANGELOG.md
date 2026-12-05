@@ -4,6 +4,7 @@ Probably all versions contain changes regarding documentation, translation, fixe
 
 #### Next release
 * Replace sdbus_block backend with async libnm with fallback.
+* show z_thermal_adjust sensor temperature
 
 ## v0.4.8  (Oct 25, 2026)
 * show the natural language name for translations

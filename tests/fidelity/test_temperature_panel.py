@@ -11,7 +11,7 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 import pytest
-from fakes.runtime import FakeScreen
+from fakes.runtime import FakePrinter, FakeScreen, build_printer
 from gi.repository import Gtk
 
 pytestmark = pytest.mark.fidelity
@@ -50,6 +50,34 @@ def test_extruder_bed_and_chamber_produce_three_device_rows():
         w for w in _walk(grid) if isinstance(w, Gtk.Button) and w.get_image() is not None
     ]
     assert len(name_buttons) == 3
+
+
+def test_z_thermal_adjust_is_rendered_as_a_device_row():
+    config, data = build_printer()
+    config["z_thermal_adjust"] = {
+        "sensor_type": "Generic 3950",
+        "sensor_pin": "PF5",
+        "min_temp": "-30",
+        "max_temp": "300",
+        "temp_coeff": "0.012",
+        "z_adjust_off_above": "1",
+    }
+    printer = FakePrinter(config, data)
+    printer.data["z_thermal_adjust"]["temperature"] = 35.2
+
+    screen = FakeScreen(width=800, height=480, printer=printer)
+    from panels.temperature import Panel
+
+    panel = Panel(screen, "Temperature")
+
+    # The singleton [z_thermal_adjust] section must be picked up as a read-only
+    # temperature device, alongside extruder + heater_bed + chamber.
+    assert "z_thermal_adjust" in panel.devices, panel.devices
+    assert not printer.device_has_target("z_thermal_adjust")
+
+    grid = _device_grid(panel)
+    # 4 device rows (extruder, bed, chamber, z_thermal_adjust) -> 2 + 4*2 = 10.
+    assert len(grid.get_children()) == 10, len(grid.get_children())
 
 
 def test_idle_state_enables_preheat():

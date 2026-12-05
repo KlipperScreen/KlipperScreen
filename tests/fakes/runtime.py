@@ -341,9 +341,10 @@ class FakePrinter:
                 "heater_generic",
                 "temperature_sensor",
                 "temperature_fan",
+                "z_thermal_adjust",
             ):
                 self.data[x] = {"temperature": 0}
-                if section != "temperature_sensor":
+                if section not in ("temperature_sensor", "z_thermal_adjust"):
                     self.data[x]["target"] = 0
         self.tools = sorted(self.tools)
 
@@ -352,7 +353,11 @@ class FakePrinter:
         if self.temp_devices is None:
             devices = [d for d in self.tools if not d.startswith("extruder_stepper")]
             self.temp_devices = (
-                devices + self.get_heaters() + self.get_temp_sensors() + self.get_temp_fans()
+                devices
+                + self.get_heaters()
+                + self.get_temp_sensors()
+                + self.get_temp_fans()
+                + self.get_z_thermal_adjust()
             )
         return self.temp_devices
 
@@ -387,6 +392,11 @@ class FakePrinter:
 
     def get_temp_sensors(self):
         return self.get_config_section_list("temperature_sensor")
+
+    def get_z_thermal_adjust(self):
+        if self.config_section_exists("z_thermal_adjust"):
+            return ["z_thermal_adjust"]
+        return []
 
     def get_temp_fans(self):
         return self.get_config_section_list("temperature_fan")

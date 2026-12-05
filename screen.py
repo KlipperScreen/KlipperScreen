@@ -374,6 +374,8 @@ class KlipperScreen(Gtk.ApplicationWindow):
             requested_updates["objects"][h] = ["target", "temperature", "power"]
         for t in self.printer.get_temp_sensors():
             requested_updates["objects"][t] = ["temperature"]
+        for t in self.printer.get_z_thermal_adjust():
+            requested_updates["objects"][t] = ["temperature"]
         for f in self.printer.get_temp_fans():
             requested_updates["objects"][f] = ["target", "temperature"]
         for f in self.printer.get_fans():

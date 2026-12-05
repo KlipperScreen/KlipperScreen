@@ -76,9 +76,10 @@ class Printer:
                 "heater_generic",
                 "temperature_sensor",
                 "temperature_fan",
+                "z_thermal_adjust",
             ):
                 self.data[x] = {"temperature": 0}
-                if section != "temperature_sensor":
+                if section not in ("temperature_sensor", "z_thermal_adjust"):
                     self.data[x]["target"] = 0
                 self.tempdevcount += 1
             elif section in ("fan", "controller_fan", "heater_fan", "fan_generic"):
@@ -235,6 +236,11 @@ class Printer:
     def get_temp_sensors(self):
         return self.get_config_section_list("temperature_sensor")
 
+    def get_z_thermal_adjust(self):
+        if self.config_section_exists("z_thermal_adjust"):
+            return ["z_thermal_adjust"]
+        return []
+
     def get_filament_sensors(self):
         if self.sensors is None:
             self.sensors = list(self.get_config_section_list("filament_switch_sensor "))
@@ -384,7 +390,11 @@ class Printer:
         if self.temp_devices is None:
             devices = [device for device in self.tools if not device.startswith("extruder_stepper")]
             self.temp_devices = (
-                devices + self.get_heaters() + self.get_temp_sensors() + self.get_temp_fans()
+                devices
+                + self.get_heaters()
+                + self.get_temp_sensors()
+                + self.get_temp_fans()
+                + self.get_z_thermal_adjust()
             )
         return self.temp_devices
 
