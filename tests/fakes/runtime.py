@@ -361,9 +361,6 @@ class FakePrinter:
             )
         return self.temp_devices
 
-    def get_temp_store_devices(self):
-        return list(self.tempstore)
-
     def get_temp_store(self, device, section=False, results=0):
         if device not in self.tempstore:
             return False

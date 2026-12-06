@@ -138,9 +138,6 @@ class KlipperScreenLoggingHandler(logging.handlers.RotatingFileHandler):
         }
         self.log_start()
 
-    def set_rollover_info(self, name, item):
-        self.rollover_info[name] = item
-
     def doRollover(self):
         super(KlipperScreenLoggingHandler, self).doRollover()
         self.log_start()

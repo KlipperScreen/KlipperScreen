@@ -22,10 +22,6 @@ class MoonrakerApi:
         logging.debug(f"Sending printer.gcode.script: {script}")
         return self._ws.send_method("printer.gcode.script", {"script": script}, callback, *args)
 
-    def get_file_dir(self, path="gcodes", callback=None, *args):
-        logging.debug(f"Sending server.files.directory {path}")
-        return self._ws.send_method("server.files.list", {"path": path}, callback, *args)
-
     def get_file_list(self, callback=None, *args):
         logging.debug("Sending server.files.list")
         return self._ws.send_method("server.files.list", {}, callback, *args)
@@ -62,14 +58,6 @@ class MoonrakerApi:
     def print_cancel(self, callback=None, *args):
         logging.debug("Sending printer.print.cancel")
         return self._ws.send_method("printer.print.cancel", {}, callback, *args)
-
-    def print_pause(self, callback=None, *args):
-        logging.debug("Sending printer.print.pause")
-        return self._ws.send_method("printer.print.pause", {}, callback, *args)
-
-    def print_resume(self, callback=None, *args):
-        logging.debug("Sending printer.print.resume")
-        return self._ws.send_method("printer.print.resume", {}, callback, *args)
 
     def print_start(self, filename, callback=None, *args):
         logging.debug("Sending printer.print.start")

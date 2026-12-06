@@ -188,19 +188,6 @@ class Panel(ScreenPanel):
             None, "printer.gcode.script", {"script": KlippyGcodes.set_led_color(name, color_data)}
         )
 
-    @staticmethod
-    def parse_presets(presets_data) -> {}:
-        parsed = {}
-        for i, preset in enumerate(presets_data.values()):
-            name = i if preset["name"] == "" else preset["name"].lower()
-            parsed[name] = []
-            for color in ["red", "green", "blue", "white"]:
-                if color not in preset or preset[color] is None:
-                    parsed[name].append(0)
-                    continue
-                parsed[name].append(preset[color] / 255)
-        return parsed
-
 
 class ColorPreviewArea(Gtk.DrawingArea):
     color = [0, 0, 0]

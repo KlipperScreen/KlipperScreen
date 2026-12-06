@@ -355,9 +355,6 @@ class Printer:
             return self.config[pin]["value"]
         return 0
 
-    def get_temp_store_devices(self):
-        return list(self.tempstore)
-
     def device_has_target(self, device):
         return device in self.data and "target" in self.data[device]
 

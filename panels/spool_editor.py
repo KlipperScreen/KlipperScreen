@@ -273,14 +273,6 @@ class Panel(ScreenPanel):
         box.pack_start(info_box, True, True, 0)
         return box
 
-    @staticmethod
-    def _format_entry_weight(value):
-        if value is None:
-            return ""
-        if float(value).is_integer():
-            return str(int(value))
-        return f"{value:.2f}".rstrip("0").rstrip(".")
-
     def _submit_entry(self, value):
         if self.spool is None:
             return
