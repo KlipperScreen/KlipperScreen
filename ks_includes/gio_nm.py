@@ -105,6 +105,16 @@ class NetworkManagerClient:
     SCAN_BACKOFF = 20
     CONNECT_TIMEOUT = 90
 
+    @property
+    def scan_state(self):
+        return self._scan_state
+
+    @scan_state.setter
+    def scan_state(self, value):
+        if value != self._scan_state:
+            logging.debug("Wi-Fi scan state: %s -> %s", self._scan_state, value)
+        self._scan_state = value
+
     def __init__(
         self,
         on_snapshot: Callable[[NetworkSnapshot], None],
@@ -129,7 +139,7 @@ class NetworkManagerClient:
         self.scan_requested = False
         self.scan_after_ready = False
         self.scan_in_flight = False
-        self.scan_state = "IDLE"
+        self._scan_state = "IDLE"
         self.scan_baseline = -1
         self.next_scan_at = 0.0
         self.pending = set()
