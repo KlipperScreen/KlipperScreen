@@ -12,7 +12,10 @@ class KlippyGcodes:
     def set_ext_temp(temp, tool=0):
         if tool is None:
             return f"M104 S{temp}"
-        return f"M104 T{tool} S{temp}"
+        # Name the heater instead of sending M104 T<n>: firmware that overrides M104 (e.g. AFC,
+        # which reads T as a lane map) can send T<n> to a different hotend. extruder<n> is the
+        # heater stock Klipper's M104 T<n> targets.
+        return KlippyGcodes.set_heater_temp(f"extruder{tool}" if tool else "extruder", temp)
 
     @staticmethod
     def set_heater_temp(heater, temp):
