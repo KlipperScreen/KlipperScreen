@@ -14,7 +14,6 @@ class ObjectMap(Gtk.DrawingArea):
         self.set_vexpand(True)
         # self.get_style_context().add_class('objectmap')
         self.printer = printer
-        self.max_length = 0
         self.connect("draw", self.draw_graph)
         self.add_events(Gdk.EventMask.TOUCH_MASK)
         self.add_events(Gdk.EventMask.BUTTON_PRESS_MASK)

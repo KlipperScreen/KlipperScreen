@@ -14,7 +14,6 @@ class Panel(ScreenPanel):
     def __init__(self, screen, title):
         title = title or _("Fan")
         super().__init__(screen, title)
-        self.fan_speed = {}
         self.devices = {}
         # Create a grid for all devices
         self.labels["devices"] = Gtk.Grid(valign=Gtk.Align.CENTER)

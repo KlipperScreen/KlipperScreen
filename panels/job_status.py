@@ -33,7 +33,6 @@ class Panel(ScreenPanel):
         self.filename_label = {"complete": "Filename"}
         self.filename = ""
         self.prev_pos = None
-        self.prev_gpos = None
         self.can_close = False
         self.flow_timeout = None
         self.animation_timeout = None
