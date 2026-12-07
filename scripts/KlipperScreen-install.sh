@@ -219,8 +219,9 @@ create_virtualenv()
     else
         pip --disable-pip-version-check install -r "${KSPATH}/scripts/KlipperScreen-requirements.txt"
     fi
-    if [ $? -gt 0 ]; then
-        echo_error "Error: pip install exited with status code $?"
+    pip_status=$?
+    if [ "$pip_status" -gt 0 ]; then
+        echo_error "Error: pip install exited with status code $pip_status"
         echo_text "Trying again with new tools..."
         sudo apt install -y build-essential cmake libsystemd-dev
         if [[ "$(uname -m)" =~ armv[67]l ]]; then
