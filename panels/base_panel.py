@@ -489,7 +489,8 @@ class BasePanel(ScreenPanel):
                             "error trying to show the updater button the dialog might be closed"
                         )
                         self._screen.state.updating = False
-                        for dialog in self._screen.dialogs:
+                        self.update_dialog = None
+                        for dialog in list(self._screen.dialogs):
                             self._gtk.remove_dialog(dialog)
             return
         if action != "notify_status_update" or self._printer is None:
@@ -756,6 +757,7 @@ class BasePanel(ScreenPanel):
             self.close_update_timer = None
         self._screen.state.updating = False
         self._gtk.remove_dialog(dialog)
+        self.update_dialog = None
         self._screen._menu_go_back(home=True)
 
     def unblock_update_dialog(self):

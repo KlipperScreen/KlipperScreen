@@ -355,7 +355,8 @@ class KlippyGtk:
         if not isinstance(dialog, Gtk.Dialog):
             logging.error(f"Invalid dialog: {dialog}")
             return
-        if self.screen.state.updating:
+        if self.screen.state.updating and dialog == self.screen.base_panel.update_dialog:
+            # Only the update dialog is protected while an update is running
             return
         if dialog == self.screen.confirm:
             self.screen.confirm = None
