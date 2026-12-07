@@ -127,9 +127,6 @@ class KlippyWebsocket(threading.Thread):
         if "method" in response and "on_message" in self._callback:
             args = (response["method"], response["params"][0] if "params" in response else {})
             GLib.idle_add(self._callback["on_message"], *args, priority=GLib.PRIORITY_HIGH_IDLE)
-        if self.closing:
-            timer = threading.Timer(2, self.ws.close)
-            timer.start()
         return
 
     def send_method(self, method, params=None, callback=None, *args):
