@@ -124,6 +124,21 @@ class KlipperScreenConfig:
             for printer in printers
         ]
 
+        for printer in self.printers:
+            name, options = next(iter(printer.items()))
+            port = options["moonraker_port"]
+            try:
+                port_number = int(port)
+            except (TypeError, ValueError):
+                port_number = None
+            if port_number is None or not 1 <= port_number <= 65535:
+                msg = (
+                    f'Unable to parse "moonraker_port" from [printer {name}]\n'
+                    f"Expected an integer between 1 and 65535 but got: {port}"
+                )
+                logging.error(msg)
+                self.errors.append(msg)
+
         conf_printers_debug = copy.deepcopy(self.printers)
         for printer in conf_printers_debug:
             name = list(printer)[0]
