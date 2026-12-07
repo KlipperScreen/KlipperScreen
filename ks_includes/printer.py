@@ -31,7 +31,6 @@ class Printer:
         self.spoolman = False
         self.active_spool_id = None
         self.active_spool = None
-        self.active_spool_checked = False
         self.temp_devices = self.sensors = None
         self.system_info = {}
         self.warnings = []
@@ -57,7 +56,6 @@ class Printer:
         self.save_config_pending = False
         self.active_spool_id = None
         self.active_spool = None
-        self.active_spool_checked = False
 
         for x in self.config.keys():
             # Support for hiding devices by name
