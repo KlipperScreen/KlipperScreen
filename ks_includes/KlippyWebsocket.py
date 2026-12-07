@@ -110,7 +110,11 @@ class KlippyWebsocket(threading.Thread):
 
     def on_message(self, *args):
         message = args[1] if len(args) == 2 else args[0]
-        response = json.loads(message)
+        try:
+            response = json.loads(message)
+        except json.JSONDecodeError:
+            logging.debug("Websocket: Invalid JSON received: %s", message)
+            return
         if "id" in response and response["id"] in self.callback_table:
             with self._lock:
                 entry = self.callback_table.pop(response["id"], None)
