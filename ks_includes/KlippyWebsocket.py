@@ -141,7 +141,14 @@ class KlippyWebsocket(threading.Thread):
                 self.callback_table[req_id] = [callback, method, params, [*args]]
 
         data = {"jsonrpc": "2.0", "method": method, "params": params, "id": req_id}
-        self.ws.send(json.dumps(data))
+        try:
+            self.ws.send(json.dumps(data))
+        except Exception as e:
+            logging.error("Websocket Send Error: %s", e)
+            with self._lock:
+                self.callback_table.pop(req_id, None)
+            self.connected = False
+            return False
         return True
 
     def on_open(self, *args):
