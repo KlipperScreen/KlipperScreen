@@ -177,7 +177,7 @@ def setup_logging(log_file):
         listener = logging.handlers.QueueListener(queue, stdout_hdlr)
     listener.start()
 
-    def logging_exception_handler(ex_type, value, tb, thread_identifier=None):
+    def logging_exception_handler(ex_type, value, tb):
         logging.exception(
             f"Uncaught exception {ex_type}: {value}\n"
             + "\n".join([str(x) for x in [*traceback.format_tb(tb)]])
