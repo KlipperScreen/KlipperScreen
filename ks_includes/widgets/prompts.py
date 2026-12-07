@@ -35,7 +35,11 @@ class Prompt:
             self.buttons = []
             return
         elif data.startswith("prompt_text"):
-            self.text = data.replace("prompt_text ", "")
+            # every prompt_text adds a line, like in Mainsail and Fluidd
+            text = data[len("prompt_text") :]
+            if text.startswith(" "):
+                text = text[1:]
+            self.text = f"{self.text}\n{text}" if self.text else text
             return
         elif data.startswith("prompt_button "):
             data = data.replace("prompt_button ", "")
