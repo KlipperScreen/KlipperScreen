@@ -14,11 +14,6 @@ from ks_includes.MoonrakerApi import MoonrakerApi
 
 
 class KlippyWebsocket(threading.Thread):
-    _req_id = 0
-    connected = False
-    connecting = False
-    _lock = threading.Lock()
-
     @staticmethod
     def _format_error(error):
         if not error:
@@ -49,6 +44,10 @@ class KlippyWebsocket(threading.Thread):
 
     def __init__(self, callback, host, port, api_key, path="", ssl=None):
         threading.Thread.__init__(self)
+        self._req_id = 0
+        self.connected = False
+        self.connecting = False
+        self._lock = threading.Lock()
         self._wst = None
         self.ws_url = None
         self._callback = callback

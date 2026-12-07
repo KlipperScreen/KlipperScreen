@@ -15,13 +15,12 @@ from ks_includes.MoonrakerApi import MoonrakerApi
 
 
 class KlippyUDS(threading.Thread):
-    _req_id = 0
-    connected = False
-    connecting = False
-    _lock = threading.Lock()
-
     def __init__(self, callback, socket_path, port=None, path="", ssl=None):
         threading.Thread.__init__(self)
+        self._req_id = 0
+        self.connected = False
+        self.connecting = False
+        self._lock = threading.Lock()
         self._wst = None
         self._callback = callback
         self.api = MoonrakerApi(self)
