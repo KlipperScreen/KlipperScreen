@@ -74,9 +74,13 @@ class KlippyUDS(threading.Thread):
         self.callback_table.clear()
         if self.sock is not None:
             try:
+                self.sock.shutdown(socket.SHUT_RDWR)
+            except OSError as e:
+                logging.debug("UDS shutdown error (socket already closed?): %s", e)
+            try:
                 self.sock.close()
-            except Exception:
-                pass
+            except Exception as e:
+                logging.debug("UDS socket close error: %s", e)
 
     def _listen(self):
         while not self.closing:
