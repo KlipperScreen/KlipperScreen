@@ -413,7 +413,7 @@ class KlipperScreen(Gtk.ApplicationWindow):
                     self._menu_go_back(home=True)
                 else:
                     self._remove_all_panels()
-                    for dialog in self.dialogs:
+                    for dialog in list(self.dialogs):
                         self.gtk.remove_dialog(dialog)
             else:
                 self._remove_current_panel()
