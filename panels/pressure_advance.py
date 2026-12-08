@@ -26,7 +26,7 @@ class Panel(ScreenPanel):
                 "units": _("mm"),
                 "option": "pressure_advance",
                 "value": 0,
-                "digits": 2,
+                "digits": 3,
                 "maxval": 1,
             },
             {
