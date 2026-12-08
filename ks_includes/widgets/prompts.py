@@ -35,10 +35,7 @@ class Prompt:
             self.buttons = []
             return
         elif data.startswith("prompt_text"):
-            # every prompt_text adds a line, like in Mainsail and Fluidd
-            text = data[len("prompt_text") :]
-            if text.startswith(" "):
-                text = text[1:]
+            text = data[len("prompt_text") :].lstrip()
             self.text = f"{self.text}\n{text}" if self.text else text
             return
         elif data.startswith("prompt_button "):
