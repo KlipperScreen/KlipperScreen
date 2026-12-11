@@ -35,7 +35,8 @@ class Prompt:
             self.buttons = []
             return
         elif data.startswith("prompt_text"):
-            self.text = data.replace("prompt_text ", "")
+            text = data[len("prompt_text") :].lstrip()
+            self.text = f"{self.text}\n{text}" if self.text else text
             return
         elif data.startswith("prompt_button "):
             data = data.replace("prompt_button ", "")
