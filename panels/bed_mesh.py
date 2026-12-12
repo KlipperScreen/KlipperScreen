@@ -1,5 +1,7 @@
 import contextlib
 import logging
+import math
+import re
 
 import gi
 
@@ -10,6 +12,29 @@ from ks_includes.KlippyGcodes import KlippyGcodes
 from ks_includes.screen_panel import ScreenPanel
 from ks_includes.widgets.bedmap import BedMap
 
+# Two Klipper message formats: current builds report bed coordinates with
+# "probe: at X,Y bed will contact at z=Z"; Klipper <= v0.13 reports gcode
+# coordinates with "probe at X,Y is z=Z" (converted below).  The "// " prefix
+# is optional because Moonraker may forward it verbatim.
+_PROBE_AT_RE = re.compile(
+    r"^(?:\s*//\s*)?probe: at (-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)"
+    r" bed will contact at z=(-?\d+(?:\.\d+)?)"
+)
+_PROBE_LEGACY_RE = re.compile(
+    r"^(?:\s*//\s*)?probe at (-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)"
+    r" is z=(-?\d+(?:\.\d+)?)"
+)
+# Points farther than this from a grid position are not mesh points (strays
+# like Z_TILT_ADJUST/QUAD_GANTRY_LEVEL or zero-reference probes).
+_PROBE_POS_TOL = 0.01
+
+
+def _has_probe_matrix(matrix):
+    # Klipper populates the matrix only at the end of calibration (an unloaded
+    # mesh is [[]]), so a non-empty matrix means the mesh is complete.  This is
+    # a backup signal; the BED_MESH_CALIBRATE response is authoritative.
+    return bool(matrix) and any(matrix)
+
 
 class Panel(ScreenPanel):
     defer_save_config_prompt = True
@@ -19,6 +44,10 @@ class Panel(ScreenPanel):
         super().__init__(screen, title)
         self.show_create = False
         self.active_mesh = None
+        self.calibrating = False
+        self._probe_offsets = (0.0, 0.0, 0.0)
+        self._live_grid = None
+        self._partial_mesh = None
         self.profile_group = None
         section = self._printer.get_config_section("bed_mesh")
         self.mesh_radius = section["mesh_radius"] if "mesh_radius" in section else None
@@ -133,7 +162,7 @@ class Panel(ScreenPanel):
         else:
             return self._printer.get_config_section(f"bed_mesh {profile}")
 
-    def update_graph(self, widget=None, profile=None):
+    def _set_map_transform(self):
         if self.ks_printer_cfg is not None:
             invert_x = self._config.get_config()["main"].getboolean("invert_x", False)
             invert_y = self._config.get_config()["main"].getboolean("invert_y", False)
@@ -143,6 +172,9 @@ class Panel(ScreenPanel):
                 rotation = 0
             self.labels["map"].set_rotation(rotation)
             logging.info(f"Inversion X: {invert_x} Y: {invert_y} Rotation: {rotation}")
+
+    def update_graph(self, widget=None, profile=None):
+        self._set_map_transform()
         self.labels["map"].update_bm(self.retrieve_bm(profile), self.mesh_radius)
         self.labels["map"].queue_draw()
 
@@ -228,12 +260,102 @@ class Panel(ScreenPanel):
                 )
 
     def process_update(self, action, data):
+        if action == "notify_gcode_response":
+            self._handle_probe_response(data)
+            return
         if action != "notify_status_update":
             return
         if "bed_mesh" in data:
+            if self.calibrating and (
+                _has_probe_matrix(data["bed_mesh"].get("probed_matrix"))
+                or _has_probe_matrix(data["bed_mesh"].get("mesh_matrix"))
+            ):
+                self._end_calibration()
             if "profile_name" in data["bed_mesh"]:
                 self.activate_mesh(data["bed_mesh"]["profile_name"])
             self.load_meshes()
+
+    def _handle_probe_response(self, data):
+        if not self.calibrating or self._live_grid is None:
+            return
+        # Z_TILT_ADJUST/QUAD_GANTRY_LEVEL probe points are not part of the
+        # mesh; _probe_to_cell() rejects them and the final mesh replaces any
+        # leftovers.
+        match = _PROBE_AT_RE.match(data)
+        if match is not None:
+            x, y, z = (float(group) for group in match.groups())
+        else:
+            match = _PROBE_LEGACY_RE.match(data)
+            if match is None:
+                return
+            x, y, z = (float(group) for group in match.groups())
+            # Klipper <= v0.13 reports gcode positions; convert them to bed
+            # coordinates so the cells line up with the final mesh.
+            offset_x, offset_y, offset_z = self._probe_offsets
+            x += offset_x
+            y += offset_y
+            z -= offset_z
+        cell = self._probe_to_cell(x, y)
+        if cell is None:
+            return
+        # Repeated samples and tolerance retries land on the same cell, so the
+        # latest measurement wins.
+        self._partial_mesh[cell[0]][cell[1]] = z
+        self._show_partial_mesh()
+
+    def _probe_to_cell(self, x, y):
+        """Map a bed coordinate to its (row, column) in the partial mesh.
+
+        Rows ascending-y, columns ascending-x (Klipper's probed_matrix
+        orientation).  Returns None for points outside the grid, too far from a
+        grid position to be a mesh point, or outside the circle on a round bed.
+        """
+        grid = self._live_grid
+        col = round((x - grid["min_x"]) / grid["x_dist"])
+        row = round((y - grid["min_y"]) / grid["y_dist"])
+        if not 0 <= row < grid["y_count"] or not 0 <= col < grid["x_count"]:
+            return None
+        # Reject points not sitting on the grid: a stray probe between two grid
+        # points would otherwise be rounded into that cell.
+        grid_x = grid["min_x"] + col * grid["x_dist"]
+        grid_y = grid["min_y"] + row * grid["y_dist"]
+        if abs(x - grid_x) > _PROBE_POS_TOL or abs(y - grid_y) > _PROBE_POS_TOL:
+            return None
+        if grid["radius"] is not None:
+            origin_x, origin_y = grid["origin"]
+            # +0.01: positions are rounded to 0.001mm, so an edge point can
+            # compute just outside the circle.
+            if math.hypot(x - origin_x, y - origin_y) > grid["radius"] + 0.01:
+                return None
+        return row, col
+
+    def _show_partial_mesh(self):
+        # update_bm() consumes the inversion flags, so re-apply the transform
+        # before every update (same as update_graph()) to keep repeats consistent.
+        self._set_map_transform()
+        self.labels["map"].update_bm(
+            {
+                "probed_matrix": self._partial_mesh,
+                "mesh_min": (self._live_grid["min_x"], self._live_grid["min_y"]),
+                "mesh_max": (self._live_grid["max_x"], self._live_grid["max_y"]),
+            },
+            self.mesh_radius,
+        )
+        self.labels["map"].queue_draw()
+
+    def _get_probe_offsets(self):
+        """Probe x/y/z offsets used to convert legacy probe positions.
+
+        Klipper exposes them only through the probe device's config section;
+        only one probe device can exist, so this is just a fallback chain.
+        """
+        for section in ("probe", "bltouch", "probe_eddy_current"):
+            config = self._printer.get_config_section(section)
+            if config:
+                return tuple(
+                    float(config.get(key, 0.0)) for key in ("x_offset", "y_offset", "z_offset")
+                )
+        return (0.0, 0.0, 0.0)
 
     def remove_create(self):
         if self.show_create is False:
@@ -328,19 +450,178 @@ class Panel(ScreenPanel):
         self.remove_create()
 
     def calibrate_mesh(self, widget):
-        widget.set_sensitive(False)
-        self._screen.show_popup_message(_("Calibrating"), level=1)
+        # Sent all at once (Klipper queues them in order); each response
+        # advances the placeholder to the stage running next.
+        steps = []
         if self._printer.get_stat("toolhead", "homed_axes") != "xyz":
-            self._screen._ws.api.gcode_script("G28")
+            steps.append(("G28", _("Homing")))
         if "Z_TILT_ADJUST" in self._printer.available_commands and not bool(
             self._printer.get_stat("z_tilt", "applied")
         ):
-            self._screen._ws.api.gcode_script("Z_TILT_ADJUST")
+            steps.append(("Z_TILT_ADJUST", _("Leveling")))
         if "QUAD_GANTRY_LEVEL" in self._printer.available_commands and not bool(
             self._printer.get_stat("quad_gantry_level", "applied")
         ):
-            self._screen._ws.api.gcode_script("QUAD_GANTRY_LEVEL")
-        self._screen._send_action(widget, "printer.gcode.script", {"script": "BED_MESH_CALIBRATE"})
+            steps.append(("QUAD_GANTRY_LEVEL", _("Leveling")))
+        steps.append(("BED_MESH_CALIBRATE", _("Calibrating")))
+        self._start_calibration(steps[0][1])
+        widget.set_sensitive(False)
+        for index in range(len(steps) - 1):
+            # widget=None keeps the button busy until BED_MESH_CALIBRATE ends.
+            next_stage = steps[index + 1][1]
+            self._screen._send_action(
+                None,
+                "printer.gcode.script",
+                {"script": steps[index][0]},
+                response_callback=lambda result, stage=next_stage: self._advance_stage(stage),
+            )
+        self._screen._send_action(
+            widget,
+            "printer.gcode.script",
+            {"script": "BED_MESH_CALIBRATE"},
+            response_callback=self._calibration_response,
+        )
+
+    def _start_calibration(self, stage):
+        self.calibrating = True
+        self._probe_offsets = self._get_probe_offsets()
+        # Rebuild from scratch; a previous run's cells must not be reused.
+        self._live_grid = self._build_live_grid()
+        if self._live_grid is None:
+            self._partial_mesh = None
+        else:
+            self._partial_mesh = [
+                [None] * self._live_grid["x_count"] for _ in range(self._live_grid["y_count"])
+            ]
+        # Placeholder names the stage about to run until the first probe point
+        # replaces it with the partial mesh.
+        self.labels["map"].calibrating = stage
+        self.labels["map"].update_bm(None)
+        self._set_map_transform()
+        self.labels["map"].queue_draw()
+
+    def _advance_stage(self, stage):
+        # Responses arriving after the calibration ended are stale.
+        if not self.calibrating:
+            return
+        self.labels["map"].calibrating = stage
+        self.labels["map"].queue_draw()
+
+    def _calibration_response(self, result):
+        # An "error" key means the script failed and no mesh status will arrive.
+        self._end_calibration(failed=isinstance(result, dict) and "error" in result)
+
+    def _end_calibration(self, failed=False):
+        if not self.calibrating:
+            return
+        self.calibrating = False
+        self._live_grid = None
+        self._partial_mesh = None
+        self.labels["map"].calibrating = None
+        if failed:
+            # On failure nothing replaces the partial mesh; on success the final
+            # mesh status arrives via process_update().
+            self.labels["map"].update_bm(None)
+            self.labels["map"].queue_draw()
+
+    def _build_live_grid(self):
+        """Grid geometry of BED_MESH_CALIBRATE, derived from the bed_mesh config.
+
+        Mirrors Klipper's _init_mesh_config()/generate_points(): mesh_radius
+        (with mesh_origin) beats mesh_min/mesh_max; counts come from probe_count
+        or round_probe_count; spacings are floored to 0.01mm.  Round beds probe
+        only the grid points inside the circle; the rest stay None.
+
+        Returns None for a missing/degenerate config.  These are the statically
+        configured bounds; adaptive meshing or runtime BED_MESH_CALIBRATE params
+        can shift the effective probing area (known limitation).
+        """
+        section = self._printer.get_config_section("bed_mesh")
+        if not section:
+            return None
+        try:
+            if "mesh_radius" in section:
+                # round bed
+                radius = math.floor(float(section["mesh_radius"]) * 10) / 10
+                if radius <= 0:
+                    return None
+                count = int(section.get("round_probe_count", 5))
+                if count < 3 or count % 2 == 0:
+                    return None
+                origin = (
+                    tuple(self._csv_to_array(section["mesh_origin"]))
+                    if "mesh_origin" in section
+                    else (0.0, 0.0)
+                )
+                if len(origin) != 2:
+                    return None
+                spacing = math.floor(2 * radius / (count - 1) * 100) / 100
+                if spacing < 1:
+                    return None
+                new_r = (count // 2) * spacing
+                return {
+                    "x_count": count,
+                    "y_count": count,
+                    # Outermost axis points sit on the circle edge (always
+                    # probed), so this matches the bounds the final mesh reports.
+                    "min_x": origin[0] - new_r,
+                    "min_y": origin[1] - new_r,
+                    "max_x": origin[0] + new_r,
+                    "max_y": origin[1] + new_r,
+                    "x_dist": spacing,
+                    "y_dist": spacing,
+                    "radius": radius,
+                    "origin": origin,
+                }
+            # rectangular bed
+            x_count, y_count = self._parse_probe_count(section.get("probe_count", 3))
+            if x_count is None:
+                return None
+            mesh_min = self._csv_to_array(section["mesh_min"])
+            mesh_max = self._csv_to_array(section["mesh_max"])
+            if len(mesh_min) != 2 or len(mesh_max) != 2:
+                return None
+            min_x, min_y = mesh_min
+            max_x, max_y = mesh_max
+            if max_x <= min_x or max_y <= min_y:
+                return None
+            x_dist = math.floor((max_x - min_x) / (x_count - 1) * 100) / 100
+            y_dist = math.floor((max_y - min_y) / (y_count - 1) * 100) / 100
+            if x_dist < 1 or y_dist < 1:
+                return None
+            return {
+                "x_count": x_count,
+                "y_count": y_count,
+                "min_x": min_x,
+                "min_y": min_y,
+                # Spacings are floored, so this can be below the configured mesh_max.
+                "max_x": min_x + x_dist * (x_count - 1),
+                "max_y": min_y + y_dist * (y_count - 1),
+                "x_dist": x_dist,
+                "y_dist": y_dist,
+                "radius": None,
+                "origin": None,
+            }
+        except (KeyError, ValueError, IndexError, TypeError):
+            return None
+
+    @staticmethod
+    def _parse_probe_count(value):
+        # Klipper's parse_config_pair(): "3" -> (3, 3), "3,5" -> (3, 5);
+        # anything else (or a count below 3) is a config error.
+        try:
+            parts = [int(part) for part in str(value).split(",")]
+        except ValueError:
+            return None, None
+        if len(parts) == 1:
+            parts *= 2
+        if len(parts) != 2 or parts[0] < 3 or parts[1] < 3:
+            return None, None
+        return parts
+
+    @staticmethod
+    def _csv_to_array(string):
+        return [float(i.strip()) for i in string.split(",")]
 
     def send_clear_mesh(self, widget):
         self._screen._send_action(widget, "printer.gcode.script", {"script": "BED_MESH_CLEAR"})
