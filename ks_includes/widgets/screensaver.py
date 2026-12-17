@@ -24,6 +24,9 @@ class ScreenSaver:
         if self.screensaver_timeout is not None:
             GLib.source_remove(self.screensaver_timeout)
             self.screensaver_timeout = None
+        if self.screen.use_dpms and not self.screen.wayland:
+            # X11 DPMS owns blanking
+            return
         if self.printer and self.printer.state in ("printing", "paused"):
             use_screensaver = self.config.get_main_config().get("screen_blanking_printing") != "off"
         else:

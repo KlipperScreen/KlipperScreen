@@ -760,10 +760,9 @@ class KlipperScreen(Gtk.ApplicationWindow):
                 self.blanking_time = abs(int(time))
             except Exception as exc:
                 logging.exception(exc)
+        self.screensaver.reset_timeout()
         if self.use_dpms and not self.wayland:
             self.set_dpms_timeout()
-        else:
-            self.screensaver.reset_timeout()
         logging.debug(f"Blanking timeout: {time}")
 
     def show_printer_select(self, widget=None):
