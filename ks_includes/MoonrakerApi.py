@@ -46,11 +46,15 @@ class MoonrakerApi:
         return self._ws.send_method("printer.objects.subscribe", updates)
 
     def power_device_off(self, devices, callback=None, *args):
+        if not devices:
+            return False
         result = {item: None for item in devices}
         logging.debug(f"Sending machine.device_power.off: {result}")
         return self._ws.send_method("machine.device_power.off", result, callback, *args)
 
     def power_device_on(self, devices, callback=None, *args):
+        if not devices:
+            return False
         result = {item: None for item in devices}
         logging.debug(f"Sending machine.device_power.on: {result}")
         return self._ws.send_method("machine.device_power.on", result, callback, *args)
