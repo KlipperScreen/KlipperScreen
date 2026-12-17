@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 16:42-0300\n"
-"PO-Revision-Date: 2025-03-15 11:32+0000\n"
+"PO-Revision-Date: 2026-12-10 19:51+0000\n"
 "Last-Translator: Giadej <Giadej@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/klipperscreen/"
 "klipperscreen/it/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid "Main Menu"
 msgstr "Menu principale"
@@ -52,16 +52,16 @@ msgid "Fan"
 msgstr "Ventola"
 
 msgid "Leds"
-msgstr "Leds"
+msgstr "Led"
 
 msgid "Macros"
-msgstr "Macros"
+msgstr "Macro"
 
 msgid "Pins"
 msgstr "Pins"
 
 msgid "Power"
-msgstr "Power"
+msgstr "Alimentazione"
 
 msgid "Camera"
 msgstr "Camera"
@@ -70,7 +70,7 @@ msgid "Console"
 msgstr "Console"
 
 msgid "Update"
-msgstr "Aggiorna"
+msgstr "Aggiornamento"
 
 msgid "Input Shaper"
 msgstr "Input Shaper"
@@ -106,10 +106,10 @@ msgid "Home XY"
 msgstr "Home XY"
 
 msgid "Quad Gantry Level"
-msgstr "Quad Gantry Level"
+msgstr "Quad-Gantry-Level"
 
 msgid "Z Tilt"
-msgstr "Z Tilt"
+msgstr "Z-Tilt"
 
 msgid "Print Control"
 msgstr "Controllo Stampa"
@@ -120,9 +120,8 @@ msgstr "Blocca"
 msgid "Menu"
 msgstr "Menù"
 
-#, fuzzy
 msgid "Appearance"
-msgstr "Appearance"
+msgstr "Aspetto"
 
 msgid "Icon Theme"
 msgstr "Tema icone"
@@ -154,9 +153,8 @@ msgstr "Filamento Usato"
 msgid "Slicer"
 msgstr "Slicer"
 
-#, fuzzy
 msgid "Display"
-msgstr "Display"
+msgstr "Schermo"
 
 msgid "Screen Power Off Time"
 msgstr "Tempo spegnimento Schermo"
@@ -176,15 +174,12 @@ msgstr "24 ore"
 msgid "Disable for 12hs with am / pm"
 msgstr "Disattiva am/pm per formato 12 ore"
 
-#, fuzzy
 msgid "Behaviour"
 msgstr "Comportamento"
 
-#, fuzzy
 msgid "Action bar Shortcut"
-msgstr "Scorciatoia barra delle azioni"
+msgstr "Scorciatoia barra azioni"
 
-#, fuzzy
 msgid "LEDs"
 msgstr "LED"
 
@@ -215,21 +210,17 @@ msgstr "Conferma Arresto di Emergenza"
 msgid "Asks for confirmation before stopping"
 msgstr "Chiedi conferma prima di interrompere"
 
-#, fuzzy
 msgid "Shutdown Action"
-msgstr "Azione di spegnimento"
+msgstr "Procedura di arresto"
 
-#, fuzzy
 msgid ""
 "Skips the confirmation and shuts down the selected target. Always asks while "
 "printing"
 msgstr ""
-"Salta la conferma e spegne il target selezionato. Chiede sempre durante la "
-"stampa"
+"Salta conferma e spegne la destinazione scelta. Chiede conferma se in stampa"
 
-#, fuzzy
 msgid "Ask"
-msgstr "Fragen"
+msgstr "Chiedi"
 
 msgid "Host"
 msgstr "Host"
@@ -240,17 +231,14 @@ msgstr "Stampante"
 msgid "Both"
 msgstr "Entrambi"
 
-#, fuzzy
 msgid "Restart Action"
-msgstr "Riavvia azione"
+msgstr "Azione di riavvio"
 
-#, fuzzy
 msgid ""
 "Skips the confirmation and restarts the selected target. Always asks while "
 "printing"
 msgstr ""
-"Salta la conferma e riavvia il target selezionato. Chiede sempre durante la "
-"stampa"
+"Salta conferma e spegne la destinazione scelta. Chiede conferma se in stampa"
 
 msgid "Hide sensors in Temp."
 msgstr "Nascondi sensori in Temp."
@@ -294,37 +282,32 @@ msgstr "Mostra cursore"
 msgid "For mouse control or to verify touchscreen accuracy"
 msgstr "Per controllo mouse o verifica accuratezza touchscreen"
 
-#, fuzzy
 msgid "Screen wake delay"
-msgstr "Ritardo di risveglio schermo"
+msgstr "Ritardo riattivazione schermo"
 
-#, fuzzy
 msgid "Helps to prevent unwanted touchs during screen wake up"
 msgstr ""
-"Aiuta a prevenire tocchi indesiderati durante il risveglio dello schermo"
+"Aiuta a prevenire tocchi involontari durante la riattivazione dello schermo"
 
 msgid "second"
 msgid_plural "seconds"
 msgstr[0] "secondo"
 msgstr[1] "secondi"
 
-#, fuzzy
 msgid "Others"
 msgstr "Altri"
 
-#, fuzzy
 msgid "Enable Add-ons"
 msgstr "Abilita Add-ons"
 
-#, fuzzy
 msgid ""
 "Runs third-party code from the addons folder at startup. Add-ons are not "
 "provided or reviewed by the KlipperScreen developers. Takes effect after a "
 "restart."
 msgstr ""
-"Führt beim Start Drittanbieter-Code aus dem Addons-Ordner aus. Add-ons "
-"werden nicht von den KlipperScreen-Entwicklern bereitgestellt oder geprüft. "
-"Gilt nach einem Neustart."
+"Esegue codice di terze parti dalla cartella addons all'avvio. Gli add-on non "
+"sono forniti né verificati dagli sviluppatori di KlipperScreen. Richiede un "
+"riavvio."
 
 msgid "Invert X"
 msgstr "Inverti X"
@@ -360,31 +343,27 @@ msgstr "Password non valida"
 msgid "Insufficient privileges"
 msgstr "Privilegi insufficienti"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%s is not managed by NetworkManager"
 msgstr "%s non è gestito da NetworkManager"
 
-#, fuzzy
 msgid "Scan timed out"
-msgstr "Scan scaduto"
+msgstr "Tempo di ricerca scaduto"
 
 msgid "Network not found"
 msgstr "Rete non trovata"
 
-#, fuzzy
 msgid "Connection timed out"
 msgstr "Connessione scaduta"
 
 msgid "Connection failed"
 msgstr "Connessione fallita"
 
-#, fuzzy
 msgid "Invalid network name"
 msgstr "Nome rete non valido"
 
-#, fuzzy
 msgid "Invalid security type"
-msgstr "无效的安全类型"
+msgstr "Tipo di protezione non valido"
 
 msgid "Network disconnected"
 msgstr "Rete disconnessa"
@@ -412,9 +391,8 @@ msgstr "Tipo di sicurezza sconosciuto"
 msgid "Couldn't add network"
 msgstr "Impossibile aggiungere la rete"
 
-#, fuzzy
 msgid "Failed to delete"
-msgstr "Eliminazione non riuscita"
+msgstr "Impossibile eliminare"
 
 msgid "Starting WiFi Association"
 msgstr "Avvio Associazione WiFi"
@@ -431,9 +409,8 @@ msgstr "Rete connessa"
 msgid "No mesh has been loaded"
 msgstr "Nessuna besh_mesh caricata"
 
-#, fuzzy
 msgid "Invalid Number"
-msgstr "Numero non valido"
+msgstr "Valore non valido"
 
 msgid "Password"
 msgstr "Password"
@@ -483,7 +460,6 @@ msgstr "Calibra"
 msgid "Clear"
 msgstr "Pulisci"
 
-#, fuzzy
 msgid "None"
 msgstr "Nessuno"
 
@@ -496,11 +472,10 @@ msgstr "Salva"
 msgid "Calibrating"
 msgstr "Calibrazione"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Overwrite %(target)s mesh profile with %(source)s?"
 msgstr "Sovrascrivere profilo mesh %(target)s con %(source)s?"
 
-#, fuzzy
 msgid "Delete mesh profile?"
 msgstr "Elimina profilo mesh?"
 
@@ -615,13 +590,12 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Diametro Ugello"
 
-#, fuzzy
 msgid ""
 "\n"
 "Last Duration"
 msgstr ""
 "\n"
-"Ultima durata"
+"Durata ultima stampa"
 
 msgid "Rename/Move:"
 msgstr "Rinomina/Sposta:"
@@ -795,7 +769,6 @@ msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ""
 "Potrebbero volerci più di 5 min. a seconda della potenza del riscaldatore."
 
-#, fuzzy
 msgid "Initiate an MPC calibration for:"
 msgstr "Avvia calibrazione MPC per:"
 
@@ -829,34 +802,27 @@ msgstr "Solo per il pannello \"move\""
 msgid "Z Speed (mm/s)"
 msgstr "Velocità Z(mm/s)"
 
-#, fuzzy
 msgid "Advanced Move"
 msgstr "Movimento avanzato"
 
-#, fuzzy
 msgid "Query Endstops"
 msgstr "Interroga finecorsa"
 
-#, fuzzy
 msgid "Invalid position"
 msgstr "Posizione non valida"
 
 msgid "Interface"
 msgstr "Interfaccia"
 
-#, fuzzy
 msgid "Add Network"
 msgstr "Aggiungi rete"
 
 msgid "Failed to initialize"
 msgstr "Inizializzazione fallita"
 
-#, fuzzy
 msgid "This panel needs NetworkManager and its GObject introspection bindings"
-msgstr ""
-"Questo pannello richiede NetworkManager e GObject introspection bindings"
+msgstr "Questo pannello richiede NetworkManager e i binding GObject"
 
-#, fuzzy
 msgid "No network devices available"
 msgstr "Nessun dispositivo di rete disponibile"
 
@@ -885,15 +851,12 @@ msgstr "Rimuovi rete"
 msgid "User"
 msgstr "Utente"
 
-#, fuzzy
 msgid "Hidden network"
 msgstr "Rete nascosta"
 
-#, fuzzy
 msgid "Network name (SSID)"
 msgstr "Nome rete (SSID)"
 
-#, fuzzy
 msgid "Open"
 msgstr "Apri"
 
@@ -901,7 +864,6 @@ msgstr "Apri"
 msgid "Connecting to %s"
 msgstr "Connessione a %s"
 
-#, fuzzy
 msgid "No network devices have been found"
 msgstr "Nessun dispositivo di rete trovato"
 
@@ -909,13 +871,13 @@ msgid "Notification log empty"
 msgstr "Log notifiche vuoto"
 
 msgid "Pressure advance"
-msgstr "Pressure advance"
+msgstr "Pressure Advance"
 
 msgid "Current"
 msgstr "Attuale"
 
 msgid "Smooth time"
-msgstr "Smooth time"
+msgstr "Smooth Time"
 
 msgid "s"
 msgstr "s"
@@ -938,7 +900,6 @@ msgstr "Lunghezza Extra De-Retrazione"
 msgid "Unretract Speed"
 msgstr "Velocità De-Retrazione"
 
-#, fuzzy
 msgid "System language"
 msgstr "Lingua di sistema"
 
@@ -981,85 +942,66 @@ msgstr "Riprova"
 msgid "Power On Printer"
 msgstr "Accendi la stampante"
 
-#, fuzzy
 msgid "Spool editor"
 msgstr "Editor bobine"
 
-#, fuzzy
 msgid "No spool selected"
 msgstr "Nessuna bobina selezionata"
 
-#, fuzzy
 msgid "Measured weight"
 msgstr "Peso misurato"
 
-#, fuzzy
 msgid "Remaining weight"
 msgstr "Peso rimanente"
 
-#, fuzzy
 msgid "Initial weight"
 msgstr "Peso iniziale"
 
-#, fuzzy
 msgid "Empty weight"
-msgstr "Peso vuoto"
+msgstr "Peso bobina vuota"
 
-#, fuzzy
 msgid "Invalid weight"
 msgstr "Peso non valido"
 
-#, fuzzy
 msgid "Restore"
 msgstr "Ripristina"
 
-#, fuzzy
 msgid "No"
 msgstr "No"
 
-#, fuzzy
 msgid "Yes"
 msgstr "Sì"
 
-#, fuzzy
 msgid "Vendor"
-msgstr "Vendor"
+msgstr "Produttore"
 
 msgid "Material"
 msgstr "Materiale"
 
-#, fuzzy
 msgid "Used"
 msgstr "Usato"
 
-#, fuzzy
 msgid "Location"
 msgstr "Posizione"
 
 msgid "Archived"
 msgstr "Archiviato"
 
-#, fuzzy
 msgid "Price"
 msgstr "Prezzo"
 
-#, fuzzy
 msgid "Comment"
 msgstr "Commento"
 
-#, fuzzy
 msgid "Measured weight is below empty spool weight"
 msgstr "Il peso misurato è inferiore al peso della bobina vuota"
 
-#, fuzzy
 msgid "Value must be positive"
 msgstr "Il valore deve essere positivo"
 
-#, fuzzy
 msgid "Error updating filament weight"
-msgstr "Errore nell'aggiornamento del peso del filamento"
+msgstr "Impossibile aggiornare il peso del filamento"
 
-#, fuzzy
 msgid "Filament weight updated"
 msgstr "Peso del filamento aggiornato"
 
@@ -1069,9 +1011,8 @@ msgstr "ID"
 msgid "Filter"
 msgstr "Filtro"
 
-#, fuzzy
 msgid "Remaining length"
-msgstr "Lunghezza rimanente"
+msgstr "Lunghezza residua"
 
 msgid "Error trying to fetch spools"
 msgstr "Errore nel tentativo di recuperare le bobine"
@@ -1088,15 +1029,12 @@ msgstr "Errore nel settaggio della bobina attiva"
 msgid "No info available"
 msgstr "Informazioni non disponibili"
 
-#, fuzzy
 msgid "Disk"
 msgstr "Disco"
 
-#, fuzzy
 msgid "Cores"
 msgstr "Nuclei"
 
-#, fuzzy
 msgid "IP Address"
 msgstr "Indirizzo IP"
 
@@ -1130,7 +1068,6 @@ msgstr "Controllo aggiornamenti in corso, attendere..."
 msgid "Not working or not configured"
 msgstr "Non funzionante o non configurato"
 
-#, fuzzy
 msgid "Are you sure?"
 msgstr "Sei sicuro?"
 
@@ -1181,7 +1118,7 @@ msgid "Up To Date"
 msgstr "Aggiornato"
 
 msgid "Probe Offset"
-msgstr "Probe Offset"
+msgstr "Offset Sonda"
 
 msgid "Saved"
 msgstr "Salvato"
@@ -1198,7 +1135,6 @@ msgstr "Abbassa Ugello"
 msgid "Abort"
 msgstr "Interrompi"
 
-#, fuzzy
 msgid "Calibration commands not available yet"
 msgstr "Comandi di calibrazione non ancora disponibili"
 
@@ -1217,11 +1153,9 @@ msgstr "Minimo:"
 msgid "System:"
 msgstr "Sistema:"
 
-#, fuzzy
 msgid "Waiting connection closure"
-msgstr "In attesa della chiusura della connessione"
+msgstr "Chiusura connessione in corso"
 
-#, fuzzy
 msgid "Initializing KlipperScreen"
 msgstr "Inizializzazione di KlipperScreen"
 
@@ -1231,11 +1165,9 @@ msgstr "Fornire il KlipperScreen.log quando si chiede aiuto.\n"
 msgid "Close"
 msgstr "Chiudi"
 
-#, fuzzy
 msgid "DPMS has failed and has been disabled"
-msgstr "DPMS non riuscito ed è stato disabilitato"
+msgstr "DPMS non riuscito, funzione disabilitata"
 
-#, fuzzy
 msgid "Moonraker Connected"
 msgstr "Moonraker Connesso"
 
@@ -1260,37 +1192,30 @@ msgstr "Klipper sta tentando di avviarsi"
 msgid "Klipper has shutdown"
 msgstr "Klipper si è spento"
 
-#, fuzzy
 msgid "Add-on loaded"
 msgid_plural "Add-ons loaded"
-msgstr[0] "Add-on loaded"
-msgstr[1] "Add-ons loaded"
+msgstr[0] "Add-on caricato"
+msgstr[1] "Add-on caricati"
 
-#, fuzzy
 msgid "Add-on failed to load"
 msgid_plural "Add-ons failed to load"
-msgstr[0] "Add-on failed to load"
-msgstr[1] "Add-ons konnten nicht geladen werden"
+msgstr[0] "Caricamento add-on non riuscito"
+msgstr[1] "Caricamento degli add-on non riuscito"
 
-#, fuzzy
 msgid "Powering on:"
 msgstr "Accensione:"
 
-#, fuzzy
 msgid "Powering off:"
 msgstr "Spegnimento:"
 
-#, fuzzy
 msgid "Waiting for Moonraker connection to close"
-msgstr "In attesa che la connessione Moonraker si chiuda"
+msgstr "Attesa chiusura connessione Moonraker"
 
 msgid "Moonraker: connected"
 msgstr "Moonraker: connesso"
 
-#, fuzzy
 msgid "Initializing Klipper Connection"
 msgstr "Inizializzazione connessione Klipper"
 
-#, fuzzy
 msgid "Klipper not responding after multiple attempts"
-msgstr "Klipper non risponde dopo vari tentativi"
+msgstr "Nessuna risposta da Klipper dopo vari tentativi"

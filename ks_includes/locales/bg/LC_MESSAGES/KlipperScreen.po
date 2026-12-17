@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 16:42-0300\n"
-"PO-Revision-Date: 2026-06-24 07:01+0000\n"
-"Last-Translator: Niolay Danov <nikdan@abv.bg>\n"
+"PO-Revision-Date: 2026-12-13 07:51+0000\n"
+"Last-Translator: Niolay Danov <nikdan@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/klipperscreen/"
 "klipperscreen/bg/>\n"
 "Language: bg\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Main Menu"
 msgstr "Главно меню"
@@ -124,7 +124,6 @@ msgstr "Заключване"
 msgid "Menu"
 msgstr "Меню"
 
-#, fuzzy
 msgid "Appearance"
 msgstr "Външен вид"
 
@@ -158,7 +157,6 @@ msgstr "Използване на филамента"
 msgid "Slicer"
 msgstr "Слайсер"
 
-#, fuzzy
 msgid "Display"
 msgstr "Дисплей"
 
@@ -182,7 +180,6 @@ msgstr "24 часово време"
 msgid "Disable for 12hs with am / pm"
 msgstr "Деактивирайте за 12 часа с am / pm"
 
-#, fuzzy
 msgid "Behaviour"
 msgstr "Поведение"
 
@@ -219,11 +216,9 @@ msgstr "Потвърдете аварийно спиране"
 msgid "Asks for confirmation before stopping"
 msgstr "Иска потвърждение преди спиране"
 
-#, fuzzy
 msgid "Shutdown Action"
 msgstr "Действие при изключване"
 
-#, fuzzy
 msgid ""
 "Skips the confirmation and shuts down the selected target. Always asks while "
 "printing"
@@ -231,7 +226,6 @@ msgstr ""
 "Пропуска потвърждението и изключва избраната цел. Винаги пита по време на "
 "печат."
 
-#, fuzzy
 msgid "Ask"
 msgstr "Попитай"
 
@@ -244,11 +238,9 @@ msgstr "Принтер"
 msgid "Both"
 msgstr "И двете"
 
-#, fuzzy
 msgid "Restart Action"
-msgstr "Рестартиране на действие"
+msgstr "Рестартиране на задачата"
 
-#, fuzzy
 msgid ""
 "Skips the confirmation and restarts the selected target. Always asks while "
 "printing"
@@ -310,15 +302,12 @@ msgid_plural "seconds"
 msgstr[0] "секунда"
 msgstr[1] "секунди"
 
-#, fuzzy
 msgid "Others"
 msgstr "Други"
 
-#, fuzzy
 msgid "Enable Add-ons"
 msgstr "Включи добавки"
 
-#, fuzzy
 msgid ""
 "Runs third-party code from the addons folder at startup. Add-ons are not "
 "provided or reviewed by the KlipperScreen developers. Takes effect after a "
@@ -362,29 +351,25 @@ msgstr "Грешна парола"
 msgid "Insufficient privileges"
 msgstr "Недостатъчни привилегии"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%s is not managed by NetworkManager"
 msgstr "%s не се управлява от NetworkManager"
 
-#, fuzzy
 msgid "Scan timed out"
 msgstr "Сканирането изтече"
 
 msgid "Network not found"
 msgstr "Мрежата не е намерена"
 
-#, fuzzy
 msgid "Connection timed out"
 msgstr "Времето за свързване изтече"
 
 msgid "Connection failed"
 msgstr "Връзката е неуспешна"
 
-#, fuzzy
 msgid "Invalid network name"
 msgstr "Невалидно мрежово име"
 
-#, fuzzy
 msgid "Invalid security type"
 msgstr "Невалиден тип сигурност"
 
@@ -414,7 +399,6 @@ msgstr "Неизвестен тип защита"
 msgid "Couldn't add network"
 msgstr "Неуспешно добавяне на мрежа"
 
-#, fuzzy
 msgid "Failed to delete"
 msgstr "Неуспешно изтриване"
 
@@ -484,7 +468,6 @@ msgstr "Калибриране"
 msgid "Clear"
 msgstr "Изчисти"
 
-#, fuzzy
 msgid "None"
 msgstr "Няма"
 
@@ -497,11 +480,10 @@ msgstr "Запиши"
 msgid "Calibrating"
 msgstr "Калибриране"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Overwrite %(target)s mesh profile with %(source)s?"
 msgstr "Презаписване на mesh профила %(target)s с %(source)s?"
 
-#, fuzzy
 msgid "Delete mesh profile?"
 msgstr "Изтриване на мрежов профил?"
 
@@ -616,7 +598,6 @@ msgstr "г"
 msgid "Nozzle diameter"
 msgstr "Диаметър на дюзата"
 
-#, fuzzy
 msgid ""
 "\n"
 "Last Duration"
@@ -796,7 +777,6 @@ msgid "It may take more than 5 minutes depending on the heater power."
 msgstr ""
 "Може да отнеме повече от 5 минути в зависимост от мощността на нагревателя."
 
-#, fuzzy
 msgid "Initiate an MPC calibration for:"
 msgstr "Стартирай MPC калибровка за:"
 
@@ -842,17 +822,15 @@ msgstr "Невалидна позиция"
 msgid "Interface"
 msgstr "Интерфейс"
 
-#, fuzzy
 msgid "Add Network"
 msgstr "Добави мрежа"
 
 msgid "Failed to initialize"
 msgstr "Неуспешно инициализиране"
 
-#, fuzzy
 msgid "This panel needs NetworkManager and its GObject introspection bindings"
 msgstr ""
-"Този панел изисква NetworkManager и неговите GObject introspection bindings"
+"Този панел изисква NetworkManager и неговите връзки за GObject-интроспекция."
 
 msgid "No network devices available"
 msgstr "Няма налични мрежови устройства"
@@ -882,15 +860,12 @@ msgstr "Премахване на мрежата"
 msgid "User"
 msgstr "Потребител"
 
-#, fuzzy
 msgid "Hidden network"
 msgstr "Скрита мрежа"
 
-#, fuzzy
 msgid "Network name (SSID)"
 msgstr "Име на мрежа (SSID)"
 
-#, fuzzy
 msgid "Open"
 msgstr "Отвори"
 
@@ -934,7 +909,6 @@ msgstr "Отмяна на прибиране на допълнителната �
 msgid "Unretract Speed"
 msgstr "Скорост на оттегляне"
 
-#, fuzzy
 msgid "System language"
 msgstr "Системен език"
 
@@ -1227,23 +1201,19 @@ msgstr "Klipper е готов"
 msgid "Klipper has shutdown"
 msgstr "Klipper се изключи"
 
-#, fuzzy
 msgid "Add-on loaded"
 msgid_plural "Add-ons loaded"
-msgstr[0] "Add-on зареден"
+msgstr[0] "Добавките са заредени"
 msgstr[1] "Добавки заредени"
 
-#, fuzzy
 msgid "Add-on failed to load"
 msgid_plural "Add-ons failed to load"
-msgstr[0] "Add-on не се зареди"
+msgstr[0] "Добавките не са заредени"
 msgstr[1] "Добавките не заредиха"
 
-#, fuzzy
 msgid "Powering on:"
 msgstr "Включване:"
 
-#, fuzzy
 msgid "Powering off:"
 msgstr "Изключване:"
 
