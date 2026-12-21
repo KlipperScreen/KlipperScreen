@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 16:42-0300\n"
-"PO-Revision-Date: 2024-04-13 16:48+0000\n"
-"Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
+"PO-Revision-Date: 2026-12-21 06:13+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/klipperscreen/"
 "klipperscreen/sv/>\n"
 "Language: sv\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Main Menu"
 msgstr "Huvudmeny"
@@ -37,7 +38,6 @@ msgstr "Mer"
 msgid "Print"
 msgstr "Skriv ut"
 
-#, fuzzy
 msgid "Gcodes"
 msgstr "G-koder"
 
@@ -119,21 +119,18 @@ msgstr "Z Lutning"
 msgid "Print Control"
 msgstr "Utskriftskontroll"
 
-#, fuzzy
 msgid "Lock"
 msgstr "Lås"
 
 msgid "Menu"
 msgstr "Meny"
 
-#, fuzzy
 msgid "Appearance"
 msgstr "Utseende"
 
 msgid "Icon Theme"
 msgstr "Ikon tema"
 
-#, fuzzy
 msgid "Changes how the interface looks"
 msgstr "Ändrar hur gränssnittet ser ut"
 
@@ -146,7 +143,6 @@ msgstr "Skriver ut"
 msgid "Estimated Time Method"
 msgstr "Beräknad tidsmetod"
 
-#, fuzzy
 msgid "Changes how the time remaining is calculated"
 msgstr "Ändrar hur återstående tid beräknas"
 
@@ -162,49 +158,41 @@ msgstr "Filament används"
 msgid "Slicer"
 msgstr "Slicer"
 
-#, fuzzy
 msgid "Display"
 msgstr "Display"
 
 msgid "Screen Power Off Time"
 msgstr "Avstängningstid för skärmen"
 
-#, fuzzy
 msgid "Timeout for screen black-out or power-off"
-msgstr "Tidsgräns för skärmavstängning eller avstängning"
+msgstr "Tidsgräns för att släcka skärmen eller stänga av den"
 
 msgid "Never"
 msgstr "Aldrig"
 
-#, fuzzy
 msgid "Timeout for screen black-out or power-off during printing"
-msgstr "Tidsgräns för skärmavstängning eller avstängning under utskrift"
+msgstr "Tidsgräns för att släcka eller stänga av skärmen under utskrift"
 
 msgid "24 Hour Time"
 msgstr "24 timmars tid"
 
-#, fuzzy
 msgid "Disable for 12hs with am / pm"
-msgstr "Inaktivera i 12 timmar med am/pm"
+msgstr "Inaktivera i 12 timmar med fm/em"
 
-#, fuzzy
 msgid "Behaviour"
 msgstr "Beteende"
 
-#, fuzzy
 msgid "Action bar Shortcut"
-msgstr "Snabbväg åtgärdsfält"
+msgstr "Genväg i åtgärdsfältet"
 
-#, fuzzy
 msgid "LEDs"
-msgstr "LED-lampor"
+msgstr "LED"
 
 msgid "Font Size"
 msgstr "Textstorlek"
 
-#, fuzzy
 msgid "Inversely affects the icon size"
-msgstr "Påverkar ikonstorleken omvänt"
+msgstr "Påverkar ikonstorleken i omvänd riktning"
 
 msgid "Small"
 msgstr "Liten"
@@ -224,23 +212,19 @@ msgstr "Maximal"
 msgid "Confirm Emergency Stop"
 msgstr "Bekräfta nödstopp"
 
-#, fuzzy
 msgid "Asks for confirmation before stopping"
-msgstr "Be om bekräftelse innan stopp"
+msgstr "Frågar efter bekräftelse före stopp"
 
-#, fuzzy
 msgid "Shutdown Action"
 msgstr "Avstängningsåtgärd"
 
-#, fuzzy
 msgid ""
 "Skips the confirmation and shuts down the selected target. Always asks while "
 "printing"
 msgstr ""
-"Hoppar över bekräftelsen och stänger av markerade mål. Frågar alltid under "
+"Hoppar över bekräftelsen och stänger av det valda målet. Frågar alltid under "
 "utskrift"
 
-#, fuzzy
 msgid "Ask"
 msgstr "Fråga"
 
@@ -250,15 +234,12 @@ msgstr "Värd"
 msgid "Printer"
 msgstr "Skrivare"
 
-#, fuzzy
 msgid "Both"
 msgstr "Båda"
 
-#, fuzzy
 msgid "Restart Action"
-msgstr "Starta om åtgärd"
+msgstr "Omstartsåtgärd"
 
-#, fuzzy
 msgid ""
 "Skips the confirmation and restarts the selected target. Always asks while "
 "printing"
@@ -269,83 +250,69 @@ msgstr ""
 msgid "Hide sensors in Temp."
 msgstr "Dölj sensorer i Temp."
 
-#, fuzzy
 msgid "Show only devices that are able to be set"
 msgstr "Visa endast enheter som kan ställas in"
 
 msgid "Screen DPMS"
 msgstr "Skärm DPMS"
 
-#, fuzzy
 msgid "Enable screen power management"
-msgstr "Aktivera skärmströmhantering"
+msgstr "Aktivera skärmens strömhantering"
 
-#, fuzzy
 msgid "Not all screens support this"
 msgstr "Inte alla skärmar stöder detta"
 
 msgid "Auto-close notifications"
 msgstr "Automatisk stängning av aviseringar"
 
-#, fuzzy
 msgid "Close messages after a timeout"
-msgstr "Stäng meddelanden efter en tidsgräns"
+msgstr "Stäng meddelanden efter angiven tid"
 
 msgid "Show Heater Power"
 msgstr "Visa kraft värmare"
 
-#, fuzzy
 msgid "Current percentage and graph line"
-msgstr "Nuvarande procent och grafisk linje"
+msgstr "Aktuell procent och graflinje"
 
 msgid "Show Scrollbars Buttons"
 msgstr "Visa rullningslistknappar"
 
-#, fuzzy
 msgid "Useful for un-responsive touchscreens"
-msgstr "Användbart för reaktionslösa pekskärmar"
+msgstr "Användbart för pekskärmar som inte svarar"
 
 msgid "Auto-open Extrude On Pause"
 msgstr "Autoöppna Extrude vid paus"
 
-#, fuzzy
 msgid "Show cursor"
 msgstr "Visa markör"
 
-#, fuzzy
 msgid "For mouse control or to verify touchscreen accuracy"
-msgstr "För muskontroll eller för att verifiera pekskärmsnoggrannhet"
+msgstr "För musstyrning eller för att kontrollera pekskärmens precision"
 
-#, fuzzy
 msgid "Screen wake delay"
-msgstr "Skärmväckningsfördröjning"
+msgstr "Fördröjning innan skärmen vaknar"
 
-#, fuzzy
 msgid "Helps to prevent unwanted touchs during screen wake up"
-msgstr "Hjälper till att förhindra oönskade tryckningar vid skärmväckning"
+msgstr "Hjälper till att förhindra oavsiktliga tryck när skärmen vaknar"
 
-#, fuzzy
 msgid "second"
 msgid_plural "seconds"
 msgstr[0] "sekund"
 msgstr[1] "sekunder"
 
-#, fuzzy
 msgid "Others"
 msgstr "Övriga"
 
-#, fuzzy
 msgid "Enable Add-ons"
 msgstr "Aktivera tillägg"
 
-#, fuzzy
 msgid ""
 "Runs third-party code from the addons folder at startup. Add-ons are not "
 "provided or reviewed by the KlipperScreen developers. Takes effect after a "
 "restart."
 msgstr ""
-"Kör tredjeparts kod från mappen addons vid start. Tillägg tillhandahålls "
-"inte eller granskas inte av KlipperScreen-utvecklarna. Träder i kraft efter "
+"Kör kod från tredje part i mappen addons vid start. KlipperScreens "
+"utvecklare tillhandahåller eller granskar inte tilläggen. Börjar gälla efter "
 "omstart."
 
 msgid "Invert X"
@@ -379,45 +346,36 @@ msgstr[1] "minuter"
 msgid "Invalid password"
 msgstr "Felaktigt lösenord"
 
-#, fuzzy
 msgid "Insufficient privileges"
 msgstr "Otillräckliga behörigheter"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%s is not managed by NetworkManager"
 msgstr "%s hanteras inte av NetworkManager"
 
-#, fuzzy
 msgid "Scan timed out"
-msgstr "Skanningen tog för lång tid"
+msgstr "Skanningen överskred tidsgränsen"
 
-#, fuzzy
 msgid "Network not found"
-msgstr "Nätverk ej hittat"
+msgstr "Nätverket hittades inte"
 
-#, fuzzy
 msgid "Connection timed out"
-msgstr "Anslutning timeout"
+msgstr "Anslutningen överskred tidsgränsen"
 
-#, fuzzy
 msgid "Connection failed"
 msgstr "Anslutning misslyckades"
 
-#, fuzzy
 msgid "Invalid network name"
 msgstr "Ogiltigt nätverksnamn"
 
-#, fuzzy
 msgid "Invalid security type"
 msgstr "Ogiltig säkerhetstyp"
 
-#, fuzzy
 msgid "Network disconnected"
-msgstr "Nätverk frånkopplat"
+msgstr "Frånkopplad från nätverket"
 
-#, fuzzy
 msgid "Temperature too low to extrude"
-msgstr "Temperaturen för låg för att extrudera"
+msgstr "Temperaturen är för låg för extrudering"
 
 msgid "Klipper will reboot"
 msgstr "Klipper kommer att starta om"
@@ -428,57 +386,46 @@ msgstr "Spara konfigurationen?"
 msgid "Are you sure you want to run Emergency Stop?"
 msgstr "Är du säker på att du vill köra Nödstopp?"
 
-#, fuzzy
 msgid "day"
 msgid_plural "days"
 msgstr[0] "dag"
 msgstr[1] "dagar"
 
-#, fuzzy
 msgid "Unknown security type"
 msgstr "Okänd säkerhetstyp"
 
-#, fuzzy
 msgid "Couldn't add network"
 msgstr "Kunde inte lägga till nätverk"
 
-#, fuzzy
 msgid "Failed to delete"
 msgstr "Kunde inte ta bort"
 
 msgid "Starting WiFi Association"
 msgstr "Startar WiFi Association"
 
-#, fuzzy
 msgid "Connecting"
 msgstr "Ansluter"
 
-#, fuzzy
 msgid "Getting IP address"
 msgstr "Hämtar IP-adress"
 
-#, fuzzy
 msgid "Network connected"
-msgstr "Nätverk anslutet"
+msgstr "Ansluten till nätverket"
 
 msgid "No mesh has been loaded"
 msgstr "Ingen mesh har laddats"
 
-#, fuzzy
 msgid "Invalid Number"
-msgstr "Ogiltigt nummer"
+msgstr "Ogiltigt tal"
 
-#, fuzzy
 msgid "Password"
 msgstr "Lösenord"
 
-#, fuzzy
 msgid "Unlock"
 msgstr "Lås upp"
 
-#, fuzzy
 msgid "Unlock failed"
-msgstr "Uplåsning misslyckades"
+msgstr "Upplåsningen misslyckades"
 
 msgid "Are you sure do you want to exclude the object?"
 msgstr "Är du säker på att du vill utesluta objektet?"
@@ -495,19 +442,15 @@ msgstr "Inaktivera motorer"
 msgid "Screws Adjust"
 msgstr "Skruvar Justera"
 
-#, fuzzy
 msgid "Rotation invalid"
-msgstr "Rotation ogiltig"
+msgstr "Ogiltig rotation"
 
-#, fuzzy
 msgid "This panel supports up-to 9 screws in a 3x3 Grid"
-msgstr "Detta panel stöder upp till 9 skruvar i ett 3x3-rutnät"
+msgstr "Den här panelen stöder upp till 9 skruvar i ett 3 × 3-rutnät"
 
-#, fuzzy
 msgid "It's possible that the configuration is not correct"
 msgstr "Det är möjligt att konfigurationen inte är korrekt"
 
-#, fuzzy
 msgid "Screws not used:"
 msgstr "Skruvar som inte används:"
 
@@ -523,7 +466,6 @@ msgstr "Kalibrera"
 msgid "Clear"
 msgstr "Rensa"
 
-#, fuzzy
 msgid "None"
 msgstr "Ingen"
 
@@ -536,11 +478,10 @@ msgstr "Spara"
 msgid "Calibrating"
 msgstr "Kalibrerar"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Overwrite %(target)s mesh profile with %(source)s?"
-msgstr "Överskriv %(target)s meshprofil med %(source)s?"
+msgstr "Skriv över höjdkartan %(target)s med %(source)s?"
 
-#, fuzzy
 msgid "Delete mesh profile?"
 msgstr "Ta bort meshprofil?"
 
@@ -553,7 +494,6 @@ msgstr "Auto-scrolla"
 msgid "Send"
 msgstr "Skicka"
 
-#, fuzzy
 msgid "Example"
 msgstr "Exempel"
 
@@ -578,9 +518,8 @@ msgstr "Tryckförflyttning"
 msgid "Retraction"
 msgstr "Indragning"
 
-#, fuzzy
 msgid "Extruders"
-msgstr "Extruderare"
+msgstr "Extrudrar"
 
 msgid "Distance (mm)"
 msgstr "Avstånd (mm)"
@@ -642,33 +581,27 @@ msgstr "Avbryt"
 msgid "Modified"
 msgstr "Ändrad"
 
-#, fuzzy
 msgid "Layer Height"
 msgstr "Lagerhöjd"
 
-#, fuzzy
 msgid "Filament"
 msgstr "Filament"
 
-#, fuzzy
 msgid "Estimated Time"
 msgstr "Uppskattad tid"
 
-#, fuzzy
 msgid "g"
 msgstr "g"
 
-#, fuzzy
 msgid "Nozzle diameter"
-msgstr "Mondiameter"
+msgstr "Munstycksdiameter"
 
-#, fuzzy
 msgid ""
 "\n"
 "Last Duration"
 msgstr ""
 "\n"
-"Senaste tid"
+"Senaste varaktighet"
 
 msgid "Rename/Move:"
 msgstr "Byt namn/flytta:"
@@ -697,7 +630,6 @@ msgstr "Auto-kalibrera"
 msgid "Calibrated"
 msgstr "Kalibrerad"
 
-#, fuzzy
 msgid "Job Status"
 msgstr "Jobbstatus"
 
@@ -797,7 +729,6 @@ msgstr "Är du säker på att du vill starta om denna utskrift?"
 msgid "Cancel Print"
 msgstr "Avbryt utskrift"
 
-#, fuzzy
 msgid "Working"
 msgstr "Arbetar"
 
@@ -822,9 +753,8 @@ msgstr "Vilar"
 msgid "Max Acceleration"
 msgstr "Max acceleration"
 
-#, fuzzy
 msgid "Minimum Cruise Ratio"
-msgstr "Minsta krympningsförhållande"
+msgstr "Minsta förhållande för marschhastighet"
 
 msgid "Max Velocity"
 msgstr "Max Hastighet"
@@ -844,14 +774,12 @@ msgstr "Initiera en PID-kalibrering för:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "Det kan ta mer än 5 minuter beroende på värmarens effekt."
 
-#, fuzzy
 msgid "Initiate an MPC calibration for:"
 msgstr "Starta en MPC-kalibrering för:"
 
 msgid "Temp (°C)"
 msgstr "Temperatur (°C)"
 
-#, fuzzy
 msgid "Invalid temperature"
 msgstr "Ogiltig temperatur"
 
@@ -864,52 +792,44 @@ msgstr "Är du säker på att du vill inaktivera motorer?"
 msgid "Move Distance (mm)"
 msgstr "Förflyttningsavstånd (mm)"
 
-#, fuzzy
 msgid "This will affect screw positions and mesh graph"
-msgstr "Detta påverkar skruvpositioner och mesh-graf"
+msgstr "Detta påverkar skruvpositionerna och höjdkartans diagram"
 
-#, fuzzy
 msgid "Swaps buttons if they are on top of each other, affects other panels"
-msgstr "Växlar knappar om de ligger ovanpå varandra, påverkar andra paneler"
+msgstr "Byter plats på knappar som överlappar varandra. Påverkar andra paneler"
 
 msgid "XY Speed (mm/s)"
 msgstr "XY-hastighet (mm/s)"
 
-#, fuzzy
 msgid "Only for the move panel"
-msgstr "Endast för flyttningspanelen"
+msgstr "Endast för förflyttningspanelen"
 
 msgid "Z Speed (mm/s)"
 msgstr "Z hastighet (mm/s)"
 
-#, fuzzy
 msgid "Advanced Move"
-msgstr "Avancerad rörelse"
+msgstr "Avancerad förflyttning"
 
-#, fuzzy
 msgid "Query Endstops"
-msgstr "Fråga ändlägesbrytare"
+msgstr "Fråga efter ändlägesbrytarnas status"
 
-#, fuzzy
 msgid "Invalid position"
 msgstr "Ogiltig position"
 
 msgid "Interface"
 msgstr "Gränssnitt"
 
-#, fuzzy
 msgid "Add Network"
 msgstr "Lägg till nätverk"
 
-#, fuzzy
 msgid "Failed to initialize"
-msgstr "Misslyckades att initiera"
+msgstr "Initieringen misslyckades"
 
-#, fuzzy
 msgid "This panel needs NetworkManager and its GObject introspection bindings"
-msgstr "Detta panel kräver NetworkManager och GObject introspection bindings"
+msgstr ""
+"Den här panelen kräver NetworkManager och dess GObject-"
+"introspektionsbindningar"
 
-#, fuzzy
 msgid "No network devices available"
 msgstr "Inga nätverksenheter tillgängliga"
 
@@ -926,67 +846,54 @@ msgstr "Kanal"
 msgid "Do you want to forget or disconnect %s?"
 msgstr "Vill du glömma bort eller koppla bort %s?"
 
-#, fuzzy
 msgid "Forget"
-msgstr "Glömma bort"
+msgstr "Glöm"
 
-#, fuzzy
 msgid "Disconnect"
 msgstr "Koppla bort"
 
-#, fuzzy
 msgid "Remove network"
 msgstr "Ta bort nätverk"
 
-#, fuzzy
 msgid "User"
 msgstr "Användare"
 
-#, fuzzy
 msgid "Hidden network"
 msgstr "Dolt nätverk"
 
-#, fuzzy
 msgid "Network name (SSID)"
 msgstr "Nätverksnamn (SSID)"
 
-#, fuzzy
 msgid "Open"
-msgstr "Öppna"
+msgstr "Öppet nätverk"
 
 #, python-format
 msgid "Connecting to %s"
 msgstr "Ansluter till %s"
 
-#, fuzzy
 msgid "No network devices have been found"
 msgstr "Inga nätverksenheter hittades"
 
 msgid "Notification log empty"
 msgstr "Aviseringsloggen tom"
 
-#, fuzzy
 msgid "Pressure advance"
-msgstr "Tryckförskjutning"
+msgstr "Tryckkompensering"
 
-#, fuzzy
 msgid "Current"
 msgstr "Nuvarande"
 
-#, fuzzy
 msgid "Smooth time"
-msgstr "Jämn tid"
+msgstr "Utjämningstid"
 
-#, fuzzy
 msgid "s"
 msgstr "s"
 
 msgid "Printer Select"
 msgstr "Välj skrivare"
 
-#, fuzzy
 msgid "Please wait"
-msgstr "Vänligen vänta"
+msgstr "Vänta"
 
 msgid "Retraction Length"
 msgstr "Indragningslängd"
@@ -1000,7 +907,6 @@ msgstr "Dra tillbaka, extra längd"
 msgid "Unretract Speed"
 msgstr "Dra tillbaka Hastighet"
 
-#, fuzzy
 msgid "System language"
 msgstr "Systemspråk"
 
@@ -1010,7 +916,6 @@ msgstr "Skrivaranslutningar"
 msgid "Shutdown"
 msgstr "Stänga av"
 
-#, fuzzy
 msgid "Emergency Stop"
 msgstr "Nödstop"
 
@@ -1044,87 +949,68 @@ msgstr "Försök igen"
 msgid "Power On Printer"
 msgstr "Slå på skrivaren"
 
-#, fuzzy
 msgid "Spool editor"
 msgstr "Spoleeditor"
 
-#, fuzzy
 msgid "No spool selected"
 msgstr "Ingen spole vald"
 
-#, fuzzy
 msgid "Measured weight"
-msgstr "Mätt vikt"
+msgstr "Uppmätt vikt"
 
-#, fuzzy
 msgid "Remaining weight"
 msgstr "Återstående vikt"
 
-#, fuzzy
 msgid "Initial weight"
 msgstr "Ursprunglig vikt"
 
-#, fuzzy
 msgid "Empty weight"
-msgstr "Tom vikt"
+msgstr "Tom spoles vikt"
 
-#, fuzzy
 msgid "Invalid weight"
 msgstr "Ogiltig vikt"
 
-#, fuzzy
 msgid "Restore"
 msgstr "Återställ"
 
-#, fuzzy
 msgid "No"
 msgstr "Nej"
 
-#, fuzzy
 msgid "Yes"
 msgstr "Ja"
 
-#, fuzzy
 msgid "Vendor"
 msgstr "Tillverkare"
 
 msgid "Material"
 msgstr "Material"
 
-#, fuzzy
 msgid "Used"
 msgstr "Använd"
 
-#, fuzzy
 msgid "Location"
 msgstr "Plats"
 
 msgid "Archived"
 msgstr "Arkiverad"
 
-#, fuzzy
 msgid "Price"
 msgstr "Pris"
 
-#, fuzzy
 msgid "Comment"
 msgstr "Kommentar"
 
-#, fuzzy
 msgid "Measured weight is below empty spool weight"
-msgstr "Mätt vikt är lägre än tom spolvikt"
+msgstr "Den uppmätta vikten är lägre än den tomma spolens vikt"
 
-#, fuzzy
 msgid "Value must be positive"
 msgstr "Värdet måste vara positivt"
 
-#, fuzzy
 msgid "Error updating filament weight"
 msgstr "Fel vid uppdatering av filamentvikt"
 
-#, fuzzy
 msgid "Filament weight updated"
-msgstr "Filamentvikt uppdaterad"
+msgstr "Filamentvikten har uppdaterats"
 
 msgid "ID"
 msgstr "ID"
@@ -1132,42 +1018,33 @@ msgstr "ID"
 msgid "Filter"
 msgstr "Filter"
 
-#, fuzzy
 msgid "Remaining length"
 msgstr "Återstående längd"
 
-#, fuzzy
 msgid "Error trying to fetch spools"
 msgstr "Fel vid hämtning av spolar"
 
 msgid "All"
 msgstr "Alla"
 
-#, fuzzy
 msgid "Error clearing active spool"
 msgstr "Fel vid rensning av aktiv spole"
 
-#, fuzzy
 msgid "Error setting active spool"
 msgstr "Fel vid inställning av aktiv spole"
 
-#, fuzzy
 msgid "No info available"
 msgstr "Ingen information tillgänglig"
 
-#, fuzzy
 msgid "Disk"
 msgstr "Disk"
 
-#, fuzzy
 msgid "Cores"
 msgstr "Kärnor"
 
-#, fuzzy
 msgid "IP Address"
 msgstr "IP-adress"
 
-#, fuzzy
 msgid "Memory"
 msgstr "Minne"
 
@@ -1198,7 +1075,6 @@ msgstr "Söker efter uppdateringar, vänta..."
 msgid "Not working or not configured"
 msgstr "Fungerar inte eller inte konfigurerad"
 
-#, fuzzy
 msgid "Are you sure?"
 msgstr "Är du säker?"
 
@@ -1266,34 +1142,27 @@ msgstr "Sänk munstycket"
 msgid "Abort"
 msgstr "Avbryt"
 
-#, fuzzy
 msgid "Calibration commands not available yet"
 msgstr "Kalibreringskommandon är inte tillgängliga ännu"
 
-#, fuzzy
 msgid "Error: Couldn't get a position to probe"
-msgstr "Fel: Kunde inte få en position att sondera"
+msgstr "Fel: Kunde inte hitta en position för sondering"
 
 msgid "Failed, adjust position first"
 msgstr "Misslyckades, justera positionen först"
 
-#, fuzzy
 msgid "The system doesn't meet the minimum requirement"
 msgstr "Systemet uppfyller inte minimikraven"
 
-#, fuzzy
 msgid "Minimum:"
-msgstr "Minsta:"
+msgstr "Minimum:"
 
-#, fuzzy
 msgid "System:"
 msgstr "System:"
 
-#, fuzzy
 msgid "Waiting connection closure"
-msgstr "Väntar på att anslutning stängs"
+msgstr "Väntar på att anslutningen ska stängas"
 
-#, fuzzy
 msgid "Initializing KlipperScreen"
 msgstr "Initierar KlipperScreen"
 
@@ -1303,11 +1172,9 @@ msgstr "Ange KlipperScreen.log när du ber om hjälp.\n"
 msgid "Close"
 msgstr "Stäng"
 
-#, fuzzy
 msgid "DPMS has failed and has been disabled"
-msgstr "DPMS har misslyckats och har inaktiverats"
+msgstr "DPMS fungerade inte och har inaktiverats"
 
-#, fuzzy
 msgid "Moonraker Connected"
 msgstr "Moonraker ansluten"
 
@@ -1332,37 +1199,30 @@ msgstr "Klipper försöker starta"
 msgid "Klipper has shutdown"
 msgstr "Klipper har stängts av"
 
-#, fuzzy
 msgid "Add-on loaded"
 msgid_plural "Add-ons loaded"
 msgstr[0] "Add-on laddat"
 msgstr[1] "Add-ons inlästa"
 
-#, fuzzy
 msgid "Add-on failed to load"
 msgid_plural "Add-ons failed to load"
 msgstr[0] "Add-on kunde inte laddas"
 msgstr[1] "Tillägg kunde inte laddas"
 
-#, fuzzy
 msgid "Powering on:"
-msgstr "Strömsätter:"
+msgstr "Slår på strömmen:"
 
-#, fuzzy
 msgid "Powering off:"
-msgstr "Stänger av:"
+msgstr "Stänger av strömmen:"
 
-#, fuzzy
 msgid "Waiting for Moonraker connection to close"
-msgstr "Väntar på att Moonraker-anslutning stängs"
+msgstr "Väntar på att anslutningen till Moonraker ska stängas"
 
 msgid "Moonraker: connected"
 msgstr "Moonraker: ansluten"
 
-#, fuzzy
 msgid "Initializing Klipper Connection"
-msgstr "Initierar Klipper-anslutning"
+msgstr "Initierar anslutningen till Klipper"
 
-#, fuzzy
 msgid "Klipper not responding after multiple attempts"
 msgstr "Klipper svarar inte efter flera försök"
