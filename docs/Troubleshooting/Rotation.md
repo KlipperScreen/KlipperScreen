@@ -118,7 +118,7 @@ here are some examples:
     grep -H . /sys/class/drm/card*-*/status | grep :connected
     ```
 
-    you will get somthing like:
+    you will get something like:
     ```bash
     /sys/class/drm/card0-HDMI-A-1/status:connected
     ```
