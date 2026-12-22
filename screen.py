@@ -899,6 +899,9 @@ class KlipperScreen(Gtk.ApplicationWindow):
         self.spoolman_api.get_active_spool_id(lambda result: self.set_active_spool_details(result))
 
     def set_active_spool_details(self, spool_id=None):
+        if spool_id is None:
+            self._apply_spool_data(None, None)
+            return
         self.spoolman_api.get_spool_details(spool_id, lambda r: self._apply_spool_data(spool_id, r))
 
     def _apply_spool_data(self, spool_id, result):
