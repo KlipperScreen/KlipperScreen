@@ -432,7 +432,11 @@ class FakePrinter:
 
     def get_macro(self, macro):
         return next(
-            (self.config[key] for key in self.config.keys() if key.find(macro) > -1),
+            (
+                self.config[section]
+                for section in self.get_config_section_list("gcode_macro ")
+                if section[12:].strip() == macro
+            ),
             False,
         )
 

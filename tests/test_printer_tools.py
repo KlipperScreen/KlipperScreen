@@ -56,6 +56,18 @@ class ZThermalAdjustTest(unittest.TestCase):
         self.assertNotIn("z_thermal_adjust", printer.get_temp_devices())
 
 
+class GcodeMacroTest(unittest.TestCase):
+    def test_macro_is_not_hidden_by_a_longer_name(self):
+        printer = make_printer(["gcode_macro BED_MESH_CALIBRATE", "gcode_macro BED_MESH"])
+        printer.config["gcode_macro BED_MESH_CALIBRATE"]["rename_existing"] = "_BED_MESH_CALIBRATE"
+        self.assertEqual(printer.get_gcode_macros(), ["BED_MESH"])
+
+    def test_macro_returns_its_own_section(self):
+        printer = make_printer(["gcode_macro UNLOAD", "gcode_macro   LOAD"])
+        printer.config["gcode_macro   LOAD"]["gcode"] = "load"
+        self.assertEqual(printer.get_macro("LOAD"), {"gcode": "load"})
+
+
 class NaturalSortKeyTest(unittest.TestCase):
     def test_panel_devices_are_ordered_by_number(self):
         devices = [
