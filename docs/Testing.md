@@ -43,7 +43,7 @@ The matrix (`test_panels_fit_matrix`) drives `preview_panel.build_and_measure`
 for every panel × resolution × font. Its `fits` is the **host-min** signal —
 `main_grid`'s minimum preferred size fits the resolution. `check_fit` violations
 are reported for reference but are **not** the gate, because compressible /
-ellided containers (a homogeneous grid squeezing, an ellipsized combobox) are
+elided containers (a homogeneous grid squeezing, an ellipsized combobox) are
 handled, not unreachable — gating on them would false-fail healthy panels such
 as `zcalibrate` and `job_status`.
 

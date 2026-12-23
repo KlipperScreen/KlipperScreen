@@ -19,7 +19,7 @@ It's strongly suggested to read Klipper documentation about [Bed level](https://
 ### Probe (`PROBE_CALIBRATE`)
 Available when a probe is defined. (BL-Touch is a probe)
 
-KlipperScreen will try to position the probe in the correct place before sendind a `PROBE_CALIBRATE`
+KlipperScreen will try to position the probe in the correct place before sending a `PROBE_CALIBRATE`
 
 ??? info "Search order to select location"
 
