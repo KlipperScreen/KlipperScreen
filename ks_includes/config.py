@@ -950,10 +950,10 @@ class KlipperScreenConfig:
         extra_sections.extend([i for i in self.config.sections() if i.startswith("spoolman")])
         for section in extra_sections:
             for item in self.config.options(section):
-                try:
-                    value = self.config[section].getboolean(item, fallback=True)
-                except (ValueError, TypeError):
-                    value = self.config[section].get(item)
+                value = self.config[section].get(item)
+                # getboolean() would also turn the numbers 1 and 0 into True and False
+                if self.is_bool(value):
+                    value = value.lower() == "true"
                 if value is False or (
                     value is not None
                     and self.user_cfg is not None
