@@ -210,6 +210,7 @@ class KlipperScreenConfig:
                     "only_heaters",
                     "show_cursor",
                     "confirm_estop",
+                    "confirm_disable_motors",
                     "autoclose_popups",
                     "use_dpms",
                     "use_default_menu",
@@ -456,6 +457,16 @@ class KlipperScreenConfig:
                     "type": "binary",
                     "tooltip": _("Asks for confirmation before stopping"),
                     "value": "False",
+                }
+            },
+            {
+                "confirm_disable_motors": {
+                    "category": _("Behaviour"),
+                    "section": "main",
+                    "name": _("Confirm Disable Motors"),
+                    "type": "binary",
+                    "tooltip": _("Asks for confirmation before disabling motors in the Move panel"),
+                    "value": "True",
                 }
             },
             {
