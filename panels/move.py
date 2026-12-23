@@ -46,14 +46,7 @@ class Panel(ScreenPanel):
         self.buttons["z+"].connect("clicked", self.move, "Z", "+")
         self.buttons["z-"].connect("clicked", self.move, "Z", "-")
         self.buttons["home"].connect("clicked", self.home)
-        script = {"script": "M18"}
-        self.buttons["motors_off"].connect(
-            "clicked",
-            self._screen._confirm_send_action,
-            _("Are you sure you wish to disable motors?"),
-            "printer.gcode.script",
-            script,
-        )
+        self.buttons["motors_off"].connect("clicked", self.disable_motors)
         self.buttons["switch_toolhead"].connect("clicked", self.switch_toolhead)
         adjust = self._gtk.Button("settings", None, "color2", 1, Gtk.PositionType.LEFT, 1)
         adjust.connect("clicked", self.load_menu, "options", _("Settings"))
@@ -270,6 +263,18 @@ class Panel(ScreenPanel):
         )
         self.labels[f"{distance}"].get_style_context().add_class("horizontal_togglebuttons_active")
         self.distance = distance
+
+    def disable_motors(self, widget):
+        script = {"script": "M18"}
+        if self._config.get_main_config().getboolean("confirm_disable_motors", True):
+            self._screen._confirm_send_action(
+                widget,
+                _("Are you sure you wish to disable motors?"),
+                "printer.gcode.script",
+                script,
+            )
+        else:
+            self._screen._send_action(widget, "printer.gcode.script", script)
 
     def move(self, widget, axis, direction):
         axis = axis.lower()
