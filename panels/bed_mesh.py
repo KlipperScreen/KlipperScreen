@@ -7,6 +7,7 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk, Pango
 
 from ks_includes.KlippyGcodes import KlippyGcodes
+from ks_includes.KlippyGtk import find_widget
 from ks_includes.screen_panel import ScreenPanel
 from ks_includes.widgets.bedmap import BedMap
 
@@ -38,6 +39,7 @@ class Panel(ScreenPanel):
         self.buttons["add"].connect("clicked", self.show_create_profile)
         self.buttons["clear"].connect("clicked", self.send_clear_mesh)
         self.buttons["calib"].connect("clicked", self.calibrate_mesh)
+        self.buttons["calib"].connect("notify::sensitive", self.update_calibrate_label)
 
         topbar = Gtk.Box(spacing=5, hexpand=True, vexpand=False)
         topbar.add(self.buttons["add"])
@@ -341,6 +343,12 @@ class Panel(ScreenPanel):
         ):
             self._screen._ws.api.gcode_script("QUAD_GANTRY_LEVEL")
         self._screen._send_action(widget, "printer.gcode.script", {"script": "BED_MESH_CALIBRATE"})
+
+    @staticmethod
+    def update_calibrate_label(button, *args):
+        # Gtk.Button.set_label() would rebuild the content and lose the spinner
+        text = _("Calibrate") if button.get_sensitive() else _("Calibrating")
+        find_widget(button, Gtk.Label).set_text(" " + text)
 
     def send_clear_mesh(self, widget):
         self._screen._send_action(widget, "printer.gcode.script", {"script": "BED_MESH_CLEAR"})
