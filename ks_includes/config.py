@@ -460,16 +460,6 @@ class KlipperScreenConfig:
                 }
             },
             {
-                "confirm_disable_motors": {
-                    "category": _("Behaviour"),
-                    "section": "main",
-                    "name": _("Confirm Disable Motors"),
-                    "type": "binary",
-                    "tooltip": _("Asks for confirmation before disabling motors in the Move panel"),
-                    "value": "True",
-                }
-            },
-            {
                 "shutdown_action": {
                     "category": _("Behaviour"),
                     "section": "main",
@@ -660,6 +650,14 @@ class KlipperScreenConfig:
                     "name": _("Z Move Speed (mm/s)"),
                     "type": None,
                     "value": "10",
+                }
+            },
+            {
+                "confirm_disable_motors": {
+                    "section": "main",
+                    "name": _("Confirm Disable Motors"),
+                    "type": None,
+                    "value": "True",
                 }
             },
             {"print_sort_dir": {"section": "main", "type": None, "value": "name_asc"}},
