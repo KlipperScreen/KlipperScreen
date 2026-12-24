@@ -227,7 +227,7 @@ class Panel(ScreenPanel):
         self._screen._ws.api.gcode_script(command)
 
     def _move_to_position(self, x, y):
-        if not x or not y:
+        if x is None or y is None:
             self._screen.show_popup_message(_("Error: Couldn't get a position to probe"))
             return
         logging.info(f"Lifting Z: {self.z_hop}mm {self.z_hop_speed}mm/s")
@@ -239,7 +239,7 @@ class Panel(ScreenPanel):
         if self.ks_printer_cfg is not None:
             x = self.ks_printer_cfg.getfloat("calibrate_x_position", None)
             y = self.ks_printer_cfg.getfloat("calibrate_y_position", None)
-            if x and y:
+            if x is not None and y is not None:
                 logging.debug(f"Using KS configured position: {x}, {y}")
                 return x, y
 
