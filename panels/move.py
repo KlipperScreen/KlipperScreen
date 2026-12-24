@@ -206,6 +206,15 @@ class Panel(ScreenPanel):
                     "step": 1,
                 }
             },
+            {
+                "confirm_disable_motors": {
+                    "section": "main",
+                    "name": _("Confirm Disable Motors"),
+                    "type": "binary",
+                    "tooltip": _("Asks for confirmation before disabling motors"),
+                    "value": "True",
+                }
+            },
         ]
 
         self.labels["options_menu"] = self._gtk.ScrolledWindow()
