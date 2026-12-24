@@ -513,7 +513,7 @@ class Panel(ScreenPanel):
         if response_id == Gtk.ResponseType.APPLY:
             self.menu_item_clicked(None, {"panel": "exclude"})
             return
-        if response_id == Gtk.ResponseType.CANCEL:
+        if response_id != Gtk.ResponseType.OK:
             self.enable_button("pause", "cancel")
             return
         logging.debug("Canceling print")
