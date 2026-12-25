@@ -660,6 +660,14 @@ class KlipperScreenConfig:
                     "value": "True",
                 }
             },
+            {
+                "hide_archived": {
+                    "section": "spoolman",
+                    "name": _("Hide Archived Spools"),
+                    "type": None,
+                    "value": "True",
+                }
+            },
             {"print_sort_dir": {"section": "main", "type": None, "value": "name_asc"}},
             {"print_view": {"section": "main", "type": None, "value": "thumbs"}},
             {
@@ -954,18 +962,19 @@ class KlipperScreenConfig:
                     save_config.add_section(opt["section"])
                 save_config.set(opt["section"], name, str(curval))
 
+        # extra_sections holds options with variable names like macros or devices
+        # that can't be pre-declared in configurable_options.
+        # They are boolean toggles only, and they will not be in the main settings.
         extra_sections = [i for i in self.config.sections() if i.startswith("displayed_macros")]
         extra_sections.extend([i for i in self.config.sections() if i.startswith("graph")])
-        extra_sections.extend([i for i in self.config.sections() if i.startswith("spoolman")])
         for section in extra_sections:
             for item in self.config.options(section):
-                try:
-                    value = self.config[section].getboolean(item, fallback=True)
-                except (ValueError, TypeError):
-                    value = self.config[section].get(item)
+                value = self.config[section].get(item)
+                if not self.is_bool(value):
+                    continue
+                value = value.lower() == "true"
                 if value is False or (
-                    value is not None
-                    and self.user_cfg is not None
+                    self.user_cfg is not None
                     and section in self.user_cfg.sections()
                     and str(value) != self.user_cfg[section].get(item, str(value))
                 ):
