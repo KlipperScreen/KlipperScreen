@@ -3,7 +3,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from datetime import datetime
 
-from gi.repository import Gtk, Pango
+from gi.repository import GLib, Gtk, Pango
 
 from ks_includes.screen_panel import ScreenPanel
 from ks_includes.widgets.keypad import Keypad
@@ -73,7 +73,7 @@ class Panel(ScreenPanel):
 
         title_box.pack_start(icon, False, False, 0)
         title = Gtk.Label(halign=Gtk.Align.START, wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR)
-        title.set_markup(f"<big><b>{self._get_display_name()}</b></big>")
+        title.set_markup(f"<big><b>{GLib.markup_escape_text(self._get_display_name())}</b></big>")
         title_box.pack_start(title, False, False, 0)
 
         buttons = self._build_measurement_details_box()

@@ -307,6 +307,7 @@ class Panel(ScreenPanel):
         name = Gtk.Label(
             hexpand=True, halign=Gtk.Align.START, wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR
         )
+        ssid = GLib.markup_escape_text(ssid)
         if connected_bssid is not None and bssid == connected_bssid:
             ssid += " (" + _("Connected") + ")"
             name.set_markup(f"<big><b>{ssid}</b></big>")
@@ -430,7 +431,9 @@ class Panel(ScreenPanel):
             return
         label = Gtk.Label(wrap=True, vexpand=True)
         label.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
-        label.set_markup(_("Do you want to forget or disconnect %s?") % ssid)
+        label.set_markup(
+            _("Do you want to forget or disconnect %s?") % GLib.markup_escape_text(ssid)
+        )
         buttons = [
             {"name": _("Forget"), "response": Gtk.ResponseType.OK, "style": "dialog-warning"},
             {"name": _("Cancel"), "response": Gtk.ResponseType.CANCEL, "style": "dialog-error"},
@@ -734,7 +737,7 @@ class Panel(ScreenPanel):
             f"{net['BSSID']}"
             "</small>"
         )
-        ssid = net["SSID"]
+        ssid = GLib.markup_escape_text(net["SSID"])
         if connected_bssid is not None and net["BSSID"] == connected_bssid:
             self.networks[net["BSSID"]]["name"].set_markup(
                 f"<big><b>{ssid} ({_('Connected')})</b></big>"
