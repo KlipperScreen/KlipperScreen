@@ -374,7 +374,8 @@ class BasePanel(ScreenPanel):
     def set_spoolman_refresh(self):
         if self.spoolman_update is None:
             rate = self._config.get_config().getfloat("spoolman", "sync_rate", fallback=20)
-            self.spoolman_update = GLib.timeout_add_seconds(int(rate), self.fetch_spoolman)
+            # 0 or negative would create an immediate/busy timeout loop; 1s minimum
+            self.spoolman_update = GLib.timeout_add_seconds(max(1, int(rate)), self.fetch_spoolman)
 
     def get_printer_state(self):
         printing = self._printer and self._printer.state in {"printing", "paused"}
@@ -740,7 +741,7 @@ class BasePanel(ScreenPanel):
                 low_limit = self._config.get_config().getfloat(
                     "spoolman", "spool_low_limit", fallback=20.0
                 )
-            self.spoolman_low_limit = low_limit
+            self.spoolman_low_limit = max(0.0, low_limit)
         else:
             self.titlebar_items = []
             ScreenPanel.hidden_sensors = []
