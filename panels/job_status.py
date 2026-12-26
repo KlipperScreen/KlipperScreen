@@ -194,7 +194,7 @@ class Panel(ScreenPanel):
             )
             self.buttons["extruder"][extruder].set_halign(Gtk.Align.START)
 
-        self.labels["temp_grid"] = Gtk.Grid(column_homogeneous=True)
+        self.labels["temp_grid"] = Gtk.Grid()
         nlimit = 2 if self._screen.width <= 500 else 3
         n = 0
         if nlimit > 2 and len(self._printer.get_tools()) == 2:
@@ -568,8 +568,14 @@ class Panel(ScreenPanel):
                 )
                 if x in self.buttons["extruder"]:
                     self.buttons["extruder"][x].set_label(self.labels[x].get_text())
+                    find_widget(self.buttons["extruder"][x], Gtk.Label).set_ellipsize(
+                        Pango.EllipsizeMode.END
+                    )
                 elif x in self.buttons["heater"]:
                     self.buttons["heater"][x].set_label(self.labels[x].get_text())
+                    find_widget(self.buttons["heater"][x], Gtk.Label).set_ellipsize(
+                        Pango.EllipsizeMode.END
+                    )
 
         if "display_status" in data and "message" in data["display_status"]:
             if data["display_status"]["message"]:
