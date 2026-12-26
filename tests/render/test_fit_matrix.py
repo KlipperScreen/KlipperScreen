@@ -27,10 +27,12 @@ Panels that do not yet fit are recorded as skipped TODO tests rather than live
 failures (see below).
 """
 
+import preview_panel
 import pytest
-from fakes.runtime import FakeScreen
+from fakes.runtime import FakeConfig, FakePrinter, FakeScreen, build_printer
 from preview_panel import FONT_SIZES, RESOLUTIONS, build_and_measure
 
+from ks_includes.screen_panel import ScreenPanel
 from panels.base_panel import BasePanel
 from panels.temperature import Panel
 from render.fit import realize
@@ -186,6 +188,33 @@ def test_metric_detects_genuine_overflow(weston, glib_pump):
     assert not _host_fits(host, 100, 100), "host should overflow at 100x100"
 
     window.destroy()
+
+
+def test_job_status_sensor_leaves_room_for_heaters(weston, monkeypatch):
+    """A titlebar sensor fits next to two heaters and only takes the width it needs."""
+    config, data = build_printer()
+    del config["heater_generic chamber"]
+    config["temperature_sensor CM4"] = {}
+    printer = FakePrinter(config=config, data=data)
+    monkeypatch.setattr(preview_panel, "_build_printer", lambda extruders: printer)
+    printer_cfg = FakeConfig("[printer main]\ntitlebar_items = CM4").get_config()["printer main"]
+    monkeypatch.setattr(FakeConfig, "get_printer_config", lambda self, name: printer_cfg)
+    monkeypatch.setattr(ScreenPanel, "ks_printer_cfg", None)
+    monkeypatch.setitem(
+        preview_panel.MOCK_STATE["live"], "temperature_sensor CM4", {"temperature": 41.0}
+    )
+
+    _, host, panel, window = preview_panel._build("job_status", 800, 480)
+    items = {**panel.buttons["extruder"], **panel.buttons["heater"]}
+    fits = _host_fits(host, 800, 480)
+    row_width = panel.labels["temp_grid"].get_preferred_width()[1]
+    item_widths = [button.get_preferred_width()[1] for button in items.values()]
+    panel.deactivate()
+    window.destroy()
+
+    assert list(items) == ["extruder", "heater_bed", "temperature_sensor CM4"]
+    assert fits
+    assert row_width == sum(item_widths)
 
 
 # --- Panels not yet covered (skipped TODOs) ----------------------------
