@@ -19,6 +19,7 @@ class BedMap(Gtk.DrawingArea):
         self.mesh_min = [0, 0]
         self.mesh_max = [0, 0]
         self.mesh_radius = 0
+        self.calibrating = None
 
     def update_bm(self, bm, radius=None):
         if not bm:
@@ -103,9 +104,10 @@ class BedMap(Gtk.DrawingArea):
         ctx.set_font_size(self.font_size)
 
         if self.bm is None:
+            text = self.calibrating or _("No mesh has been loaded")
             ctx.move_to(self.font_spacing, height / 2)
             ctx.set_source_rgb(0.5, 0.5, 0.5)
-            ctx.show_text(_("No mesh has been loaded"))
+            ctx.show_text(text)
             ctx.stroke()
             return
 
@@ -142,8 +144,9 @@ class BedMap(Gtk.DrawingArea):
         for i, row in enumerate(self.bm):
             ty = gheight / rows * i
             by = ty + gheight / rows
-            column: float
             for j, column in enumerate(row):
+                if column is None:
+                    continue
                 if self.mesh_radius > 0 and self.round_bed_skip(i, j, row, rows, columns):
                     continue
                 lx = (gwidth / columns * j) + self.font_size * 2.2

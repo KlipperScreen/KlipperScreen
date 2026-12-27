@@ -1123,13 +1123,28 @@ class KlipperScreen(Gtk.ApplicationWindow):
             if on_confirm is not None:
                 on_confirm()
 
-    def _send_action(self, widget, method, params):
+    def _send_action(self, widget, method, params, response_callback=None):
         logging.info(f"{method}: {params}")
         if isinstance(widget, Gtk.Button):
             self.gtk.Button_busy(widget, True)
-            self._ws.send_method(method, params, self.enable_widget, widget)
+            if response_callback is None:
+                self._ws.send_method(method, params, self.enable_widget, widget)
+            else:
+                self._ws.send_method(
+                    method, params, self._action_response, response_callback, widget
+                )
+        elif response_callback is not None:
+            self._ws.send_method(method, params, self._action_response, response_callback)
         else:
             self._ws.send_method(method, params)
+
+    def _action_response(self, result, method, params, response_callback, *widgets):
+        try:
+            response_callback(result)
+        finally:
+            # Re-enable even if the callback raises, so a bug can't
+            # leave the button stuck disabled.
+            self.enable_widget(*widgets)
 
     def enable_widget(self, *args):
         for x in args:
