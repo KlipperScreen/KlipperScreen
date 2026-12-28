@@ -1,4 +1,8 @@
+import json
 import logging
+
+# Currencies with a symbol of their own, others are shown with their code
+CURRENCY_SYMBOLS = {"EUR": "€", "GBP": "£", "JPY": "¥", "USD": "$"}
 
 
 class SpoolmanAPI:
@@ -6,6 +10,7 @@ class SpoolmanAPI:
 
     def __init__(self, client):
         self._client = client
+        self.currency = None
 
     def _send_request(self, method, params, callback):
         """Send a JSON-RPC request via Moonraker with callback."""
@@ -100,6 +105,31 @@ class SpoolmanAPI:
         """Fetch the full list of spools."""
         query = f"allow_archived={str(allow_archived).lower()}"
         self._make_request("GET", "/v1/spool", callback, query=query)
+
+    def load_currency(self, callback):
+        """Fetch the currency that is configured in Spoolman."""
+
+        def handle(setting):
+            try:
+                # Spoolman stores the value of a setting as JSON: "\"EUR\""
+                currency = json.loads(setting["value"])
+            except (KeyError, TypeError, ValueError):
+                logging.warning(f"Spoolman: unexpected currency setting: {setting}")
+                return
+            if isinstance(currency, str) and currency.isalpha():
+                self.currency = currency.upper()
+                callback()
+
+        self._make_request("GET", "/v1/setting/currency", handle)
+
+    def format_price(self, price):
+        """Format a price with the currency, if it is known."""
+        price = f"{float(price):.2f}"
+        if self.currency is None:
+            return price
+        if self.currency in CURRENCY_SYMBOLS:
+            return f"{CURRENCY_SYMBOLS[self.currency]}{price}"
+        return f"{self.currency} {price}"
 
     def update_spool(self, spool_id, payload, callback):
         """Update a spool."""

@@ -422,7 +422,8 @@ class Panel(ScreenPanel):
         if price is None and getattr(spool.filament, "price", None) is not None:
             price = spool.filament.price
         if price is not None:
-            result += f"{_('Price')}: <b>{float(price):.2f}</b>\n"
+            price = self._screen.spoolman_api.format_price(price)
+            result += f"{_('Price')}: <b>{price}</b>\n"
         if hasattr(spool, "remaining_weight"):
             result += f"{_('Remaining weight')}: <b>{round(spool.remaining_weight, 2)} g</b>\n"
         if hasattr(spool, "remaining_length"):
@@ -496,12 +497,17 @@ class Panel(ScreenPanel):
         self.load_spools()
 
     def load_spools(self, *args):
+        self._screen.spoolman_api.load_currency(self._load_currency_cb)
         hide_archived = self._config.get_config().getboolean(
             "spoolman", "hide_archived", fallback=True
         )
         self._screen.spoolman_api.load_all_spools(
             allow_archived=not hide_archived, callback=self._load_spools_cb
         )
+
+    def _load_currency_cb(self):
+        # The prices are formatted when the rows are drawn
+        self._treeview.queue_draw()
 
     def _load_spools_cb(self, spools):
         if spools is None:
