@@ -603,6 +603,12 @@ class _FakeSpoolmanAPI:
     def load_all_spools(self, allow_archived=False, callback=None):
         return []
 
+    def load_currency(self, callback):
+        return None
+
+    def format_price(self, price):
+        return f"{float(price):.2f}"
+
     def clear_active_spool(self, callback):
         return None
 

@@ -245,7 +245,8 @@ class Panel(ScreenPanel):
         location = getattr(self.spool, "location", None) or "-"
         last_used = self._format_last_used(getattr(self.spool, "last_used", None))
         archived = _("Yes") if getattr(self.spool, "archived", None) else _("No")
-        price = getattr(self.spool, "price", None) or "-"
+        price = getattr(self.spool, "price", None)
+        price = self._screen.spoolman_api.format_price(price) if price else "-"
         info_items = [
             (_("Vendor"), vendor),
             (_("Material"), material),
