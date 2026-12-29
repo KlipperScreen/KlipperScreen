@@ -22,6 +22,7 @@ from sdbus_async.networkmanager import (
 )
 
 from ks_includes import async_utils
+from ks_includes.wifi_security import personal_security
 
 NONE = 0  # The access point has no special security requirements.
 PAIR_WEP40 = 1  # 40/64-bit WEP is supported for pairwise/unicast encryption.
@@ -496,6 +497,19 @@ class SdbusNm:
         if security_type is None:
             return {"error": "network_not_found", "message": _("Network not found")}
 
+        personal = "WPA-PSK" in security_type or "WPA-SAE" in security_type
+        if personal:
+            nm_version = None
+            if "WPA-PSK" in security_type and "WPA-SAE" in security_type:
+                try:
+                    nm_version = await self.nm.version
+                except Exception:
+                    logging.info("Unable to read NetworkManager version; retaining SAE security")
+            try:
+                key_mgmt, pmf = personal_security(security_type, psk, nm_version)
+            except ValueError:
+                return {"error": "psk_invalid", "message": _("Invalid password")}
+
         if await self.is_known(ssid):
             await self.delete_network(ssid)
 
@@ -522,16 +536,13 @@ class SdbusNm:
             properties["802-11-wireless-security"] = {
                 "key-mgmt": ("s", "none"),
             }
-        elif "WPA-PSK" in security_type:
+        elif personal:
             properties["802-11-wireless-security"] = {
-                "key-mgmt": ("s", "wpa-psk"),
+                "key-mgmt": ("s", key_mgmt),
                 "psk": ("s", psk),
             }
-        elif "SAE" in security_type:
-            properties["802-11-wireless-security"] = {
-                "key-mgmt": ("s", "sae"),
-                "psk": ("s", psk),
-            }
+            if pmf is not None:
+                properties["802-11-wireless-security"]["pmf"] = ("i", pmf)
         elif "WPA3-B192" in security_type:
             properties["802-11-wireless-security"] = {
                 "key-mgmt": ("s", "wpa-eap-suite-b-192"),
