@@ -1,5 +1,3 @@
-import logging
-
 import gi
 
 gi.require_version("Gtk", "3.0")
@@ -21,34 +19,55 @@ class Panel(ScreenPanel):
         )
         self.current_object.connect("clicked", self.exclude_current)
         self.current_object.set_vexpand(False)
-        self.excluded_objects = self._printer.get_stat("exclude_object", "excluded_objects")
-        logging.info(f"Excluded: {self.excluded_objects}")
-        self.objects = self._printer.get_stat("exclude_object", "objects")
+        self.objects = []
+        self.excluded_objects = []
         self.labels["map"] = None
-        for obj in self.objects:
-            logging.info(f"Adding {obj['name']}")
-            self.add_object(obj["name"])
-
-        scroll = self._gtk.ScrolledWindow()
-        scroll.add(self.object_list)
-
-        grid = Gtk.Grid(column_homogeneous=True)
-        grid.attach(self.current_object, 0, 0, 2, 1)
-        grid.attach(Gtk.Separator(), 0, 1, 2, 1)
-
-        if self.objects and "polygon" in self.objects[0]:
-            self.labels["map"] = ObjectMap(self._screen, self._printer, self._gtk.font_size)
-            if self._screen.vertical_mode:
-                grid.attach(self.labels["map"], 0, 2, 2, 1)
-                grid.attach(scroll, 0, 3, 2, 1)
-            else:
-                grid.attach(self.labels["map"], 0, 2, 1, 1)
-                grid.attach(scroll, 1, 2, 1, 1)
-        else:
-            grid.attach(scroll, 0, 2, 2, 1)
-
-        self.content.add(grid)
+        self.scroll = self._gtk.ScrolledWindow()
+        self.scroll.add(self.object_list)
+        self.grid = Gtk.Grid(column_homogeneous=True)
+        self.grid.attach(self.current_object, 0, 0, 2, 1)
+        self.grid.attach(Gtk.Separator(), 0, 1, 2, 1)
+        self.grid.attach(self.scroll, 0, 2, 2, 1)
+        self.content.add(self.grid)
+        self.update_objects(self._printer.get_stat("exclude_object"))
         self.content.show_all()
+
+    def update_objects(self, status):
+        objects = status.get("objects", self.objects)
+        excluded = status.get("excluded_objects", self.excluded_objects)
+        if objects != self.objects:
+            self.objects = objects
+            self.update_layout()
+        elif excluded == self.excluded_objects:
+            return
+
+        self.excluded_objects = excluded
+        for button in self.object_list.get_children():
+            button.destroy()
+        self.buttons.clear()
+        for obj in self.objects:
+            self.add_object(obj["name"])
+        self.object_list.show_all()
+        self.update_graph()
+
+    def update_layout(self):
+        # ObjectMap caches its bounds. Recreate it when the geometry changes.
+        if self.labels["map"] is not None:
+            self.labels["map"].destroy()
+            self.labels["map"] = None
+        self.grid.remove(self.scroll)
+        if not self.objects or not all(obj.get("polygon") for obj in self.objects):
+            self.grid.attach(self.scroll, 0, 2, 2, 1)
+            return
+
+        self.labels["map"] = ObjectMap(self._screen, self._printer, self._gtk.font_size)
+        self.labels["map"].show()
+        if self._screen.vertical_mode:
+            self.grid.attach(self.labels["map"], 0, 2, 2, 1)
+            self.grid.attach(self.scroll, 0, 3, 2, 1)
+        else:
+            self.grid.attach(self.labels["map"], 0, 2, 1, 1)
+            self.grid.attach(self.scroll, 1, 2, 1, 1)
 
     def add_object(self, name):
         if name not in self.buttons and name not in self.excluded_objects:
@@ -85,35 +104,18 @@ class Panel(ScreenPanel):
         self.exclude_object(widget, f"{current}")
 
     def process_update(self, action, data):
-        if action == "notify_status_update":
-            if "exclude_object" in data:
-                if "object" in data["exclude_object"]:  # Update objects
-                    self.objects = data["exclude_object"]["objects"]
-                    logging.info(f"Objects: {data['exclude_object']['objects']}")
-                    for obj in self.buttons:
-                        self.object_list.remove(self.buttons[obj])
-                    self.buttons = {}
-                    for obj in self.objects:
-                        logging.info(f"Adding {obj['name']}")
-                        self.add_object(obj["name"])
-                    self.content.show_all()
-                if "current_object" in data["exclude_object"]:  # Update objects
-                    # Update current objects
-                    if data["exclude_object"]["current_object"]:
-                        self.current_object.set_label(
-                            f"{data['exclude_object']['current_object'].replace('_', ' ')}"
-                        )
-                    self.update_graph()
-                if "excluded_objects" in data["exclude_object"]:  # Update objects
-                    # Update excluded objects
-                    logging.info(f"Excluded objects: {data['exclude_object']['excluded_objects']}")
-                    self.excluded_objects = data["exclude_object"]["excluded_objects"]
-                    for name in self.excluded_objects:
-                        if name in self.buttons:
-                            self.object_list.remove(self.buttons[name])
-                    self.update_graph()
-                    if len(self.excluded_objects) == len(self.objects):
-                        self._screen._menu_go_back()
+        if action == "notify_status_update" and "exclude_object" in data:
+            status = data["exclude_object"]
+            self.update_objects(status)
+            if "current_object" in status:
+                self.current_object.set_label((status["current_object"] or "").replace("_", " "))
+                self.update_graph()
+            if (
+                "excluded_objects" in status
+                and self.objects
+                and len(self.excluded_objects) == len(self.objects)
+            ):
+                self._screen._menu_go_back()
         elif action == "notify_gcode_response" and "Excluding object" in data:
             self._screen.show_popup_message(data, level=1)
             self.update_graph()
