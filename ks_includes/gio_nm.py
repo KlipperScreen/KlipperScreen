@@ -8,6 +8,8 @@ import gi
 gi.require_version("NM", "1.0")
 from gi.repository import NM, Gio, GLib, GObject
 
+from ks_includes.wifi_security import personal_security
+
 
 @dataclass(frozen=True)
 class WirelessDevice:
@@ -854,12 +856,6 @@ class NetworkManagerClient:
         encryption = security_type if hidden else ap.security
         if hidden and encryption not in ("Open", "WPA-PSK", "WPA-SAE", "802.1x"):
             raise ValueError(_("Invalid security type"))
-        if "WPA-PSK" in encryption and not (
-            8 <= len(psk) <= 63
-            or len(psk) == 64
-            and all(character in "0123456789abcdefABCDEF" for character in psk)
-        ):
-            raise ValueError(_("Invalid password"))
         connection = NM.SimpleConnection.new()
         settings = NM.SettingConnection.new()
         settings.set_property(NM.SETTING_CONNECTION_ID, ssid)
@@ -896,9 +892,17 @@ class NetworkManagerClient:
             security.set_property(NM.SETTING_WIRELESS_SECURITY_WEP_KEY0, psk)
             security.set_property(NM.SETTING_WIRELESS_SECURITY_AUTH_ALG, "shared")
         else:
-            key_mgmt = "sae" if "WPA-SAE" in encryption else "wpa-psk"
+            nm_version = None
+            if "WPA-PSK" in encryption and "WPA-SAE" in encryption:
+                try:
+                    nm_version = self.client.get_version() if self.client is not None else None
+                except Exception:
+                    logging.info("Unable to read NetworkManager version; retaining SAE security")
+            key_mgmt, pmf = personal_security(encryption, psk, nm_version)
             security.set_property(NM.SETTING_WIRELESS_SECURITY_KEY_MGMT, key_mgmt)
             security.set_property(NM.SETTING_WIRELESS_SECURITY_PSK, psk)
+            if pmf is not None:
+                security.set_property(NM.SETTING_WIRELESS_SECURITY_PMF, pmf)
         if encryption != "Open":
             connection.add_setting(security)
         for setting_type in (NM.SettingIP4Config, NM.SettingIP6Config):

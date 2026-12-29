@@ -28,6 +28,45 @@ If you lose network connection after installing Network-Manager, follow these st
 
 The initial scan may take a while, first be patient before assuming it's an issue. and check with other tools like `nmtui`
 
+## WPA2/WPA3 Personal networks
+
+For a WPA2/WPA3 transition network, KlipperScreen uses NetworkManager's
+`wpa-psk` profile with optional Protected Management Frames (PMF) on
+NetworkManager 1.32 and later. This is **not WPA2-only**: NetworkManager and
+the Wi-Fi supplicant negotiate SAE (WPA3) when supported by the access point,
+client and password, while retaining PSK compatibility for older clients.
+Optional PMF is explicitly set for these profiles rather than inheriting a
+daemon default that might disable it.
+Protocol and cipher lists are left unrestricted; KlipperScreen does not
+implement an authentication-failure retry that switches to a weaker protocol.
+
+WPA3-only networks use `sae` with required PMF and never fall back to PSK.
+The same applies when explicitly adding a hidden WPA3 network, or when a
+transition network's password cannot be represented as a WPA-PSK credential.
+A 64-character password on a network advertising SAE is kept as a literal
+SAE password, including when it consists entirely of hexadecimal digits.
+On PSK-only networks, 64 hexadecimal digits still represent a raw PSK.
+A raw PSK is not an SAE password: it cannot be used to negotiate WPA3, and
+many NetworkManager versions cannot exclude SAE from a transition profile
+containing such a key. Use the original passphrase for transition networks.
+
+Before NetworkManager 1.32, `wpa-psk` cannot negotiate SAE. For transition
+networks with a passphrase, KlipperScreen therefore retains explicit `sae`
+rather than silently selecting WPA2. An unavailable or unrecognized daemon
+version is handled the same way. These systems require WPA3 support to
+connect this way; upgrading NetworkManager enables compatible negotiation.
+NetworkManager before 1.22 can force PMF off even for SAE profiles; upgrade
+these versions before relying on WPA3.
+
+Existing saved profiles are not automatically migrated. If a previously saved
+SAE-only profile cannot connect with an older client, recreate it after
+upgrading. To check the **actually negotiated** protocol, inspect the
+supplicant's status or the router's client information: a profile's
+`key-mgmt` and the scan's advertised security do not prove which protocol is
+in use. WPA3 also requires compatible driver, firmware and supplicant support.
+Selection is delegated to NetworkManager/supplicant; KlipperScreen does not
+reimplement Android's access-point selection or Transition Disable policy.
+
 ## Permission error
 Usually permissions are set with the installer, try to update and then re-run the installer and reboot
 
