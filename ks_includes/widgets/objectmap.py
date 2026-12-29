@@ -26,7 +26,6 @@ class ObjectMap(Gtk.DrawingArea):
         self.margin_bottom = self.font_size * 2
         self.objects = self.printer.get_stat("exclude_object", "objects")
         self.current_object = self.printer.get_stat("current_object", "current_object")
-        self.excluded_objects = self.printer.get_stat("exclude_object", "excluded_objects")
         self.min_x = self.min_y = 99999999
         self.max_x = self.max_y = 0
 
@@ -58,7 +57,7 @@ class ObjectMap(Gtk.DrawingArea):
                 obj_max_y = max(obj_max_y, point[1])
             if obj_min_x < x < obj_max_x and obj_min_y < y < obj_max_y:
                 logging.info(f"TOUCHED object it's: {obj['name']}")
-                if obj["name"] not in self.excluded_objects:
+                if obj["name"] not in self.printer.get_stat("exclude_object", "excluded_objects"):
                     self.exclude_object(obj["name"])
                 break
 
